@@ -1,0 +1,125 @@
+{
+  "items": [
+    {
+      "id": "ctb-limit-1e5",
+      "type": "mcq",
+      "difficulty": 1,
+      "lessonId": "ct-complexity",
+      "tags": ["복잡도"],
+      "stem": "시간 제한 1초, $N \\le 100{,}000$ 인 문제를 받았다. 파이썬으로 통과를 기대할 수 있는 풀이는?",
+      "choices": [
+        "이중 반복문으로 모든 쌍을 확인하는 $O(N^2)$ 풀이",
+        "정렬한 뒤 한 번 훑는 $O(N\\log N)$ 풀이",
+        "모든 부분집합을 만드는 $O(2^N)$ 풀이",
+        "$N \\times N$ 2차원 DP 표를 채우는 풀이"
+      ],
+      "answer": [1],
+      "explanation": "$N=10^5$ 에서 $O(N^2)=10^{10}$ 이라 파이썬 기준선 $10^7$ 을 한참 넘는다. $O(N\\log N)\\approx 1.7\\times10^6$ 이라 여유가 있다. 2차원 DP 는 시간뿐 아니라 메모리도 $10^{10}$ 칸이라 불가능하다."
+    },
+    {
+      "id": "ctb-n-25",
+      "type": "mcq",
+      "difficulty": 2,
+      "lessonId": "ct-complexity",
+      "tags": ["복잡도", "유형판별"],
+      "stem": "문제의 입력 제한이 $N \\le 20$ 으로 유난히 작다. 출제자가 유도하는 풀이로 가장 가능성이 높은 것은?",
+      "choices": [
+        "$O(N\\log N)$ 정렬 기반 그리디",
+        "$O(2^N)$ 부분집합 완전탐색 또는 비트마스크",
+        "$O(\\log N)$ 이분탐색",
+        "$O(N)$ 투 포인터"
+      ],
+      "answer": [1],
+      "explanation": "$2^{20}\\approx10^6$ 으로 충분히 돌아간다. $N$ 을 이렇게 작게 잡은 것은 '전부 다 해봐도 된다'는 신호다. 반대로 $O(N)$ 이면 굳이 20 으로 제한할 이유가 없다."
+    },
+    {
+      "id": "ctb-hidden-on2",
+      "type": "multi",
+      "difficulty": 2,
+      "lessonId": "ct-python-io",
+      "tags": ["파이썬", "복잡도"],
+      "stem": "반복문 안에서 쓰면 전체를 $O(N^2)$ 으로 만들어 버리는 것을 모두 고르시오.",
+      "choices": [
+        "`my_list.pop(0)`",
+        "`x in my_set`",
+        "`x in my_list`",
+        "`result += \"abc\"` (문자열 누적)",
+        "`my_deque.popleft()`"
+      ],
+      "answer": [0, 2, 3],
+      "explanation": "리스트의 맨 앞 삭제와 선형 탐색은 각각 $O(N)$ 이고, 문자열은 불변이라 `+=` 마다 새 객체를 만든다. 셋의 `in` 과 덱의 `popleft` 는 $O(1)$ 이다."
+    },
+    {
+      "id": "ctb-2d-init",
+      "type": "short",
+      "difficulty": 2,
+      "lessonId": "ct-python-io",
+      "tags": ["파이썬", "함정"],
+      "stem": "`board = [[0] * m] * n` 으로 만든 2차원 배열에서 `board[0][0] = 1` 을 했더니 모든 행의 첫 칸이 1 이 되었다. 이 문제를 피하려면 어떤 문법으로 만들어야 하는가? (한 줄로 작성)",
+      "answer": [
+        "[[0] * m for _ in range(n)]",
+        "[[0]*m for _ in range(n)]",
+        "[[0 for _ in range(m)] for _ in range(n)]"
+      ],
+      "explanation": "바깥 `* n` 은 같은 리스트 객체의 참조를 n개 복사할 뿐이라 모든 행이 한 리스트를 가리킨다. 컴프리헨션은 매 반복마다 새 리스트를 만든다."
+    },
+    {
+      "id": "ctb-sort-mixed",
+      "type": "mcq",
+      "difficulty": 3,
+      "lessonId": "ct-python-io",
+      "tags": ["정렬"],
+      "stem": "`(이름, 점수)` 튜플 리스트를 **점수 내림차순, 점수가 같으면 이름 오름차순**으로 정렬하려 한다. 올바른 것은?",
+      "choices": [
+        "`p.sort(key=lambda x: (x[1], x[0]), reverse=True)`",
+        "`p.sort(key=lambda x: (-x[1], x[0]))`",
+        "`p.sort(key=lambda x: (x[1], -x[0]))`",
+        "`p.sort(key=lambda x: (-x[1], -x[0]))`"
+      ],
+      "answer": [1],
+      "explanation": "`reverse=True` 는 모든 기준을 한꺼번에 뒤집어 이름까지 내림차순이 된다. 방향이 섞일 때는 숫자 항목에만 음수를 씌운다. 문자열에는 `-` 를 쓸 수 없으므로 3·4번은 실행조차 되지 않는다."
+    },
+    {
+      "id": "ctb-code-prefix",
+      "type": "code",
+      "lang": "python",
+      "difficulty": 2,
+      "lessonId": "ct-python-io",
+      "tags": ["누적합", "구현"],
+      "entry": "solve",
+      "stem": "### 구간 합 구하기\n\n길이 $N$ 인 정수 배열 `arr` 과 질의 목록 `queries` 가 주어진다. 각 질의는 `[l, r]` 형태이며 **0-based 이고 양 끝을 포함**한다. 각 질의에 대한 구간 합을 순서대로 담은 리스트를 반환하시오.\n\n- $1 \\le N \\le 100{,}000$\n- 질의 개수 $\\le 100{,}000$\n\n질의마다 매번 더하면 $O(NQ)$ 라 시간 초과다. **누적합**을 미리 만들어 각 질의를 $O(1)$ 에 처리하시오.\n\n```\nsolve([1, 2, 3, 4, 5], [[0, 2], [1, 3], [4, 4]]) → [6, 9, 5]\n```",
+      "starter": "def solve(arr, queries):\n    # 누적합 pre 를 만들어 두면\n    # arr[l..r] 의 합 = pre[r + 1] - pre[l]\n    pre = [0] * (len(arr) + 1)\n    # TODO: pre 채우기\n\n    result = []\n    for l, r in queries:\n        pass  # TODO: 구간 합을 result 에 append\n    return result\n",
+      "tests": [
+        { "name": "예제", "args": [[1, 2, 3, 4, 5], [[0, 2], [1, 3], [4, 4]]], "expect": [6, 9, 5] },
+        { "name": "전체 구간", "args": [[3, 1, 4, 1, 5], [[0, 4]]], "expect": [14] },
+        { "name": "한 원소", "args": [[7], [[0, 0], [0, 0]]], "expect": [7, 7] },
+        { "name": "음수 포함", "args": [[-2, 5, -3, 4], [[0, 1], [1, 3], [2, 2]]], "expect": [3, 6, -3] },
+        { "name": "질의 없음", "args": [[1, 2, 3], []], "expect": [] }
+      ],
+      "model": "def solve(arr, queries):\n    pre = [0] * (len(arr) + 1)\n    for i, x in enumerate(arr):\n        pre[i + 1] = pre[i] + x\n    return [pre[r + 1] - pre[l] for l, r in queries]\n",
+      "explanation": "`pre[i]` 를 '앞에서 i개의 합'으로 정의하면 `arr[l..r]` 의 합이 `pre[r+1] - pre[l]` 로 떨어진다. 전처리 $O(N)$, 질의당 $O(1)$ 이라 총 $O(N+Q)$ 다. `pre` 의 길이를 $N+1$ 로 잡아야 `r = N-1` 일 때 인덱스가 넘치지 않는다.",
+      "hint": "pre[i+1] = pre[i] + arr[i] 로 앞에서부터 채운다."
+    },
+    {
+      "id": "ctb-code-dedupe",
+      "type": "code",
+      "lang": "python",
+      "difficulty": 2,
+      "lessonId": "ct-python-io",
+      "tags": ["set", "자료구조"],
+      "entry": "solve",
+      "stem": "### 처음 등장한 순서 유지하며 중복 제거\n\n정수 리스트에서 중복을 제거하되 **처음 등장한 순서를 유지**한 리스트를 반환하시오.\n\n- 리스트 길이 $\\le 200{,}000$\n\n`if x not in result` 로 확인하면 $O(N^2)$ 이라 시간 초과다. **집합으로 본 적 있는 값을 기억**하면서 한 번만 훑으시오.\n\n```\nsolve([3, 1, 3, 2, 1, 5]) → [3, 1, 2, 5]\n```",
+      "starter": "def solve(nums):\n    seen = set()\n    result = []\n    for x in nums:\n        pass  # TODO: 처음 보는 값이면 result 에 넣고 seen 에 기록\n    return result\n",
+      "tests": [
+        { "name": "예제", "args": [[3, 1, 3, 2, 1, 5]], "expect": [3, 1, 2, 5] },
+        { "name": "중복 없음", "args": [[1, 2, 3]], "expect": [1, 2, 3] },
+        { "name": "전부 같은 값", "args": [[9, 9, 9, 9]], "expect": [9] },
+        { "name": "빈 입력", "args": [[]], "expect": [] },
+        { "name": "음수와 0", "args": [[0, -1, 0, -1, 2]], "expect": [0, -1, 2] }
+      ],
+      "model": "def solve(nums):\n    seen = set()\n    result = []\n    for x in nums:\n        if x not in seen:\n            seen.add(x)\n            result.append(x)\n    return result\n",
+      "explanation": "집합의 `in` 은 해시 조회라 $O(1)$ 이므로 전체가 $O(N)$ 이 된다. 리스트에 `in` 을 쓰면 매번 처음부터 훑어 $O(N^2)$ 이 되는 것과 대비된다. 참고로 `list(dict.fromkeys(nums))` 도 같은 성질을 이용한 한 줄 풀이다.",
+      "hint": "seen 에 없으면 result.append 하고 seen.add 한다."
+    }
+  ]
+}

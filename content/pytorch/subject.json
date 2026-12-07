@@ -1,0 +1,42 @@
+{
+  "title": "PyTorch 실습",
+  "tagline": "텐서에서 학습 루프까지, 직접 짜면서 익힌다",
+  "about": "딥러닝 과목에서 배운 개념을 실제 코드로 옮기는 트랙이다. 텐서 조작과 자동미분에서 시작해 학습 루프를 손으로 짜 보고, 그 다음에 고수준 API 로 넘어간다. 마지막 챕터에서는 프로파일링·메모리·분산 학습까지 다뤄 실서비스 규모의 학습 코드를 책임질 수 있는 수준을 목표로 한다.",
+  "chapters": [
+    {
+      "id": "pt-tensor",
+      "title": "1. 텐서와 연산",
+      "desc": "생성·shape·브로드캐스팅·인덱싱, 넘파이와의 관계"
+    },
+    {
+      "id": "pt-autograd",
+      "title": "2. 자동미분",
+      "desc": "requires_grad, backward, 계산 그래프, detach"
+    },
+    {
+      "id": "pt-module",
+      "title": "3. 모델 정의",
+      "desc": "nn.Module, 레이어 조립, 파라미터 관리"
+    },
+    {
+      "id": "pt-training",
+      "title": "4. 학습 루프",
+      "desc": "손실·옵티마이저·zero_grad, 검증 분리"
+    },
+    {
+      "id": "pt-data",
+      "title": "5. 데이터 파이프라인",
+      "desc": "Dataset, DataLoader, 증강, 배치 구성"
+    },
+    {
+      "id": "pt-cnn",
+      "title": "6. CNN 실습",
+      "desc": "Conv2d, 이미지 분류 파이프라인"
+    },
+    {
+      "id": "pt-debug",
+      "title": "7. 디버깅 · 성능 · 분산",
+      "desc": "shape/OOM 진단, 프로파일링과 torch.compile, DDP·FSDP 분산 학습"
+    }
+  ]
+}

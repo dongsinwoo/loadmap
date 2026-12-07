@@ -1,0 +1,80 @@
+{
+  "chapterId": "la-determinant",
+  "items": [
+    {
+      "id": "la-d-q01",
+      "type": "mcq",
+      "stem": "행렬식의 기하적 의미로 가장 정확한 것은?",
+      "choices": [
+        "행렬의 크기",
+        "열들이 만드는 평행육면체의 부호 있는 부피",
+        "고유값의 합",
+        "행렬의 조건수"
+      ],
+      "answer": [1],
+      "explanation": "이 정의에서 $\\det(AB)=\\det A\\det B$(부피 배율의 곱), $\\det=0 \\iff$ 특이(납작해짐), 삼각행렬은 대각의 곱이 전부 자명하게 따라나온다. 고유값의 **합**은 대각합이고, 행렬식은 고유값의 **곱**이다.",
+      "difficulty": 1,
+      "lessonId": "la-determinant",
+      "tags": ["행렬식"]
+    },
+    {
+      "id": "la-d-q02",
+      "type": "mcq",
+      "stem": "다음 중 행렬식을 **변화시키지 않는** 행연산은?",
+      "choices": [
+        "두 행을 교환한다",
+        "한 행에 3을 곱한다",
+        "한 행의 2배를 다른 행에 더한다",
+        "한 행을 0으로 만든다"
+      ],
+      "answer": [2],
+      "explanation": "밑면과 높이가 그대로인 '기울이기'라 부피가 변하지 않는다. 이 성질 덕분에 가우스 소거로 행렬식을 $O(n^3)$ 에 계산할 수 있다. 행 교환은 부호 반전, 상수배는 그 배수만큼 변한다.",
+      "difficulty": 2,
+      "lessonId": "la-determinant",
+      "tags": ["행렬식", "행연산"]
+    },
+    {
+      "id": "la-d-q03",
+      "type": "mcq",
+      "stem": "$n\\times n$ 행렬의 행렬식을 실제로 계산할 때 표준 방법과 그 복잡도는?",
+      "choices": [
+        "여인수 전개, $O(n^3)$",
+        "여인수 전개, $O(n!)$ — 실용적",
+        "LU 분해 후 대각 성분의 곱, $O(n^3)$",
+        "크래머 공식, $O(n^2)$"
+      ],
+      "answer": [2],
+      "explanation": "소거는 행렬식을 보존하므로 $\\det A = (-1)^{교환횟수}\\prod u_{ii}$ 로 구한다. 여인수 전개는 $O(n!)$ 이라 $n=20$ 만 되어도 계산이 불가능하다.",
+      "difficulty": 2,
+      "lessonId": "la-determinant",
+      "tags": ["행렬식", "LU분해"]
+    },
+    {
+      "id": "la-d-q04",
+      "type": "mcq",
+      "stem": "극좌표 변환 $x=r\\cos\\theta$, $y=r\\sin\\theta$ 에서 $dx\\,dy = r\\,dr\\,d\\theta$ 인 이유는?",
+      "choices": [
+        "$r$ 이 반지름이라서",
+        "야코비 행렬의 행렬식이 $r$ 이고, 행렬식이 곧 부피(넓이) 배율이기 때문",
+        "삼각함수의 성질 때문",
+        "적분 구간이 바뀌기 때문"
+      ],
+      "answer": [1],
+      "explanation": "$J=\\begin{bmatrix}\\cos\\theta & -r\\sin\\theta\\\\ \\sin\\theta & r\\cos\\theta\\end{bmatrix}$ 의 행렬식은 $r(\\cos^2\\theta+\\sin^2\\theta)=r$ 이다. '행렬식 = 부피 배율'이라는 정의가 그대로 쓰이는 대표 사례다.",
+      "difficulty": 3,
+      "lessonId": "la-determinant",
+      "tags": ["야코비안"]
+    },
+    {
+      "id": "la-d-q05",
+      "type": "mcq",
+      "stem": "$\\det(A)=5$, $\\det(B)=3$ 인 $3\\times3$ 행렬에 대해 $\\det(2AB^{-1})$ 은?",
+      "choices": ["10/3", "40/3", "80/3", "8"],
+      "answer": [1],
+      "explanation": "$\\det(2AB^{-1}) = 2^3\\det(A)\\det(B)^{-1} = 8 \\cdot 5 \\cdot \\frac{1}{3} = \\frac{40}{3}$. 스칼라배는 $c^n$ 배가 된다는 점($n=3$)을 놓치기 쉽다.",
+      "difficulty": 3,
+      "lessonId": "la-determinant",
+      "tags": ["행렬식", "성질"]
+    }
+  ]
+}

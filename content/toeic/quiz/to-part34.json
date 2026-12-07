@@ -1,0 +1,325 @@
+{
+  "chapterId": "to-part34",
+  "items": [
+    {
+      "id": "to-p34-q01",
+      "type": "mcq",
+      "stem": "Part 3·4 에서 가장 중요한 기술로 꼽히는 것은?",
+      "choices": [
+        "지문을 통째로 받아쓰기",
+        "음성이 나오기 전에 선지를 미리 읽는 '선지 선독'",
+        "모든 단어를 정확히 듣기",
+        "메모를 최대한 많이 하기"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "미리 읽으면 '이 세 가지만 들으면 된다'가 되어 부담이 극적으로 줄어든다. 읽지 않고 들으면 무엇을 들어야 할지 모른 채 흘려보내게 된다. 시간이 부족하면 **질문만이라도** 읽는다.",
+      "difficulty": 1,
+      "lessonId": "to-part34",
+      "tags": [
+        "선지선독"
+      ]
+    },
+    {
+      "id": "to-p34-q02",
+      "type": "mcq",
+      "stem": "Part 3·4 에서 3개 문항의 답이 배치되는 순서는?",
+      "choices": [
+        "무작위",
+        "대화·담화에 나오는 순서대로 (앞=주제, 중=세부, 후=다음 행동)",
+        "역순",
+        "모두 후반부"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "이 성질 덕분에 '지금 몇 번 문제 구간인지' 알 수 있다. **1번 답을 놓쳤다고 앞으로 돌아가면 안 된다** — 이미 2번 구간이 지나가고 있기 때문이다.",
+      "difficulty": 2,
+      "lessonId": "to-part34",
+      "tags": [
+        "정보위치"
+      ]
+    },
+    {
+      "id": "to-p34-q03",
+      "type": "mcq",
+      "stem": "음성에서 'The elevator is out of order.' 라고 들렸다면 정답 선지로 가장 가능성이 높은 것은?",
+      "choices": [
+        "The elevator is out of order.",
+        "It is not working.",
+        "The order was placed.",
+        "There is an elevator."
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "**정답은 패러프레이징된다.** 지문의 표현을 그대로 쓴 선지는 오히려 함정인 경우가 많다. ③은 'order'라는 단어를 재사용한 전형적 유사 어휘 함정이다.",
+      "difficulty": 2,
+      "lessonId": "to-part34",
+      "tags": [
+        "패러프레이징"
+      ]
+    },
+    {
+      "id": "to-p34-q04",
+      "type": "mcq",
+      "stem": "시각 정보 연계 문제(Look at the graphic)에서 주의할 점은?",
+      "choices": [
+        "음성이 그래픽의 정보를 그대로 읽어준다",
+        "음성은 그래픽에 있는 항목을 직접 말하지 않고 다른 단서로 지칭하므로, 그래픽의 '다른 열'을 미리 확인해야 한다",
+        "그래픽은 무시해도 된다",
+        "그래픽만 보고 답할 수 있다"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "가격표가 주어지면 음성은 '$30짜리' 대신 '두 번째 옵션'이라고 말한다. **답을 찾을 열쇠가 되는 열이 무엇인지** 미리 파악해두는 것이 핵심이다.",
+      "difficulty": 3,
+      "lessonId": "to-part34",
+      "tags": [
+        "시각정보"
+      ]
+    },
+    {
+      "id": "to-p34-q05",
+      "type": "mcq",
+      "stem": "'What does the man mean when he says, \"I've been there twice\"?' 유형을 풀 때 필요한 것은?",
+      "choices": [
+        "인용된 문장의 사전적 의미",
+        "앞뒤 문장을 함께 들어 문맥상 함의를 파악하는 것",
+        "화자의 국적",
+        "문법 구조 분석"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "의도 파악 문제는 **문장 자체가 아니라 대화의 흐름**을 묻는다. '두 번 가봤다'는 맥락에 따라 '추천한다', '잘 안다', '또 가고 싶지 않다' 중 무엇이든 될 수 있다.",
+      "difficulty": 3,
+      "lessonId": "to-part34",
+      "tags": [
+        "의도파악"
+      ]
+    },
+    {
+      "id": "to-p34-q06",
+      "type": "mcq",
+      "stem": "LC 학습에서 '알아도 못 들었다'와 '몰라서 못 들었다'를 구분해야 하는 이유는?",
+      "choices": [
+        "구분할 필요 없다",
+        "전자는 소리 훈련(쉐도잉·연음), 후자는 어휘 학습이 필요해 처방이 다르기 때문",
+        "점수 계산이 달라서",
+        "시험 유형이 달라서"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "스크립트를 보고 '아는 단어인데 안 들렸다'면 발음·연음·속도 문제이고, '모르는 단어였다'면 어휘 문제다. **원인을 구분하지 않으면 잘못된 노력을 하게 된다.**",
+      "difficulty": 2,
+      "lessonId": "to-part34",
+      "tags": [
+        "학습법"
+      ]
+    },
+    {
+      "id": "to-p3x-01",
+      "type": "mcq",
+      "stem": "Part 3·4 에서 세트가 시작되기 전에 반드시 해야 할 일은?",
+      "choices": [
+        "선지를 모두 해석한다",
+        "질문을 먼저 읽고 무엇을 들을지 정한다",
+        "앞 문제를 검토한다",
+        "스크립트를 예상한다"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "질문 선독이 정답률을 좌우한다. 시간이 부족하면 선지는 건너뛰고 질문만 읽는다.",
+      "difficulty": 1,
+      "lessonId": "to-part34-types",
+      "tags": [
+        "전략"
+      ]
+    },
+    {
+      "id": "to-p3x-02",
+      "type": "mcq",
+      "stem": "대화의 3개 문항 중 '다음에 할 행동(What will the man do next?)'의 근거는 보통 어디에 있는가?",
+      "choices": [
+        "첫 문장",
+        "중반",
+        "마지막 1~2문장",
+        "선지 자체"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "문항 순서와 음성 순서가 일치한다. 1번은 첫머리, 2번은 중반, 3번은 마지막에 근거가 있다.",
+      "difficulty": 2,
+      "lessonId": "to-part34-types",
+      "tags": [
+        "전략"
+      ]
+    },
+    {
+      "id": "to-p3x-03",
+      "type": "mcq",
+      "stem": "음성에 'prescription', 'symptoms', 'appointment' 가 나왔다면 장소로 가장 알맞은 것은?",
+      "choices": [
+        "은행",
+        "병원",
+        "공항",
+        "호텔"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "장소·직업 문제는 직접 말해 주지 않고 어휘로 추론한다. boarding pass·gate 는 공항, checkout·aisle 은 상점이다.",
+      "difficulty": 2,
+      "lessonId": "to-part34-types",
+      "tags": [
+        "추론"
+      ]
+    },
+    {
+      "id": "to-p3x-04",
+      "type": "mcq",
+      "stem": "시각 자료(Look at the graphic) 문제를 풀 때의 원칙으로 옳은 것은?",
+      "choices": [
+        "음성이 정답 항목의 값을 그대로 말해 준다",
+        "질문이 묻는 열이 아닌 다른 열의 정보를 음성에서 듣고 표와 대조한다",
+        "표를 읽지 않아도 된다",
+        "선지를 먼저 외운다"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "질문이 '장소'를 물으면 음성은 '시간'이나 '세션명'을 말한다. 선독 때 어떤 열을 들어야 하는지 정해 두어야 한다.",
+      "difficulty": 3,
+      "lessonId": "to-part34-types",
+      "tags": [
+        "시각자료"
+      ]
+    },
+    {
+      "id": "to-p3x-05",
+      "type": "mcq",
+      "stem": "화자 의도 파악 문제(What does the woman mean when she says ~?)의 근거 위치는?",
+      "choices": [
+        "대화의 첫 문장",
+        "인용문 바로 앞뒤 문장",
+        "마지막 문장",
+        "선지"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "인용문만 보면 문자 그대로 해석해 오답을 고르게 된다. 앞뒤 문맥이 기능(재촉·거절·동의)을 결정한다.",
+      "difficulty": 3,
+      "lessonId": "to-part34-types",
+      "tags": [
+        "의도파악"
+      ]
+    },
+    {
+      "id": "to-p3x-06",
+      "type": "mcq",
+      "stem": "'Attention, all passengers' 로 시작하는 Part 4 담화의 유형은?",
+      "choices": [
+        "전화 메시지",
+        "공지·안내 방송",
+        "광고",
+        "뉴스"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "'Attention ~', 'May I have your attention' 은 공지 방송의 전형적 신호다. 대상·변경 사항·다음 조치가 문항이 된다.",
+      "difficulty": 1,
+      "lessonId": "to-part34-types",
+      "tags": [
+        "Part4"
+      ]
+    },
+    {
+      "id": "to-p3x-07",
+      "type": "mcq",
+      "stem": "다음 중 문제점(What is the problem?)을 알려 주는 신호어가 아닌 것은?",
+      "choices": [
+        "Unfortunately",
+        "I'm afraid",
+        "However",
+        "In addition"
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "In addition 은 정보를 추가하는 신호다. Unfortunately·I'm afraid·However·but 뒤에 문제점이 나온다.",
+      "difficulty": 2,
+      "lessonId": "to-part34-types",
+      "tags": [
+        "신호어"
+      ]
+    },
+    {
+      "id": "to-p3x-08",
+      "type": "mcq",
+      "stem": "음성의 'I'll email you the file this afternoon.' 에 대응하는 정답 선지로 알맞은 것은?",
+      "choices": [
+        "She will send a document.",
+        "She will call a client.",
+        "She will attend a meeting.",
+        "She will print a report."
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "구체적 표현이 상위 개념(send a document)으로 바뀌는 것이 TOEIC 패러프레이징의 기본이다.",
+      "difficulty": 2,
+      "lessonId": "to-part34-types",
+      "tags": [
+        "패러프레이징"
+      ]
+    },
+    {
+      "id": "to-p3x-09",
+      "type": "mcq",
+      "stem": "Part 3 에서 'Actually', 'By the way' 같은 표시어가 중요한 이유는?",
+      "choices": [
+        "발음이 어렵기 때문",
+        "그 뒤에 정답 근거가 자주 나오기 때문",
+        "오답 신호이기 때문",
+        "마킹 시점을 알려 주기 때문"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Actually 는 정정, By the way 는 화제 전환, In that case 는 조건 결과를 알리며 그 직후에 새 정보가 나온다.",
+      "difficulty": 3,
+      "lessonId": "to-part34-types",
+      "tags": [
+        "신호어"
+      ]
+    },
+    {
+      "id": "to-p3x-10",
+      "type": "mcq",
+      "stem": "Part 4 광고 담화의 전형적 흐름으로 옳은 것은?",
+      "choices": [
+        "문제 → 원인 → 해결",
+        "제품 소개 → 혜택 → 조건·연락 방법",
+        "인사 → 회의록 → 결론",
+        "날씨 → 교통 → 뉴스"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "광고는 흐름이 고정되어 있어 무엇이 문항이 될지 예측할 수 있다. 특히 할인 조건과 연락 방법이 자주 출제된다.",
+      "difficulty": 2,
+      "lessonId": "to-part34-types",
+      "tags": [
+        "Part4"
+      ]
+    }
+  ]
+}

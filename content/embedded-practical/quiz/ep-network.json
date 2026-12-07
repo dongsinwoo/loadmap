@@ -1,0 +1,127 @@
+{
+  "chapterId": "ep-network",
+  "items": [
+    {
+      "id": "ep-nw-q01",
+      "type": "order",
+      "stem": "TCP 서버 소켓 프로그램의 호출 순서를 나열하시오.",
+      "choices": [
+        "socket() 으로 소켓 생성",
+        "bind() 로 IP·포트 할당",
+        "listen() 으로 연결 대기 큐 생성",
+        "accept() 로 클라이언트 연결 수락"
+      ],
+      "answer": [0, 1, 2, 3],
+      "explanation": "이후 read/write 로 데이터를 주고받고 close 로 종료한다. UDP 서버는 listen 과 accept 없이 socket → bind → recvfrom/sendto 로 진행한다는 점이 대비된다.",
+      "difficulty": 2,
+      "lessonId": "ep-network",
+      "tags": ["소켓"]
+    },
+    {
+      "id": "ep-nw-q02",
+      "type": "mcq",
+      "stem": "서버를 재시작할 때 'Address already in use' 오류가 나는 이유와 해결 방법은?",
+      "choices": [
+        "포트가 이미 다른 프로그램에 점유되어 있다 — 포트 변경",
+        "이전 연결이 TIME_WAIT 상태로 남아 있기 때문 — SO_REUSEADDR 소켓 옵션을 설정한다",
+        "방화벽 차단 — 규칙 추가",
+        "권한 부족 — root 로 실행"
+      ],
+      "answer": [1],
+      "explanation": "TIME_WAIT 은 마지막 ACK 유실에 대비하고 이전 연결의 지연 패킷이 새 연결에 섞이는 것을 막기 위해 존재한다. SO_REUSEADDR 는 이 상태의 포트를 재바인딩할 수 있게 해 준다.",
+      "difficulty": 3,
+      "lessonId": "ep-network",
+      "tags": ["TCP"]
+    },
+    {
+      "id": "ep-nw-q03",
+      "type": "mcq",
+      "stem": "주기적으로 갱신되는 센서 값을 원격 서버로 전송할 때 TCP 보다 UDP 가 유리할 수 있는 이유는?",
+      "choices": [
+        "UDP 가 데이터 무결성을 더 잘 보장하기 때문",
+        "센서 데이터는 최신 값이 중요하고 과거 값은 무의미한데, TCP 는 재전송하느라 오래된 데이터를 붙들어 지연을 키우기 때문",
+        "UDP 가 암호화를 지원하기 때문",
+        "UDP 만 브로드캐스트를 지원하기 때문"
+      ],
+      "answer": [1],
+      "explanation": "헤더가 8 바이트로 작고 연결 상태를 유지하지 않아 메모리 부담이 적다는 것도 임베디드에서의 이점이다. 브로드캐스트 지원은 사실이지만 이 문제의 핵심 근거는 아니다.",
+      "difficulty": 3,
+      "lessonId": "ep-network",
+      "tags": ["UDP"]
+    },
+    {
+      "id": "ep-nw-q04",
+      "type": "mcq",
+      "stem": "공유 메모리가 다른 IPC 기법보다 빠른 근본적인 이유는?",
+      "choices": [
+        "커널이 최적화된 알고리즘을 쓰기 때문",
+        "다른 기법은 사용자→커널→사용자로 2 회 복사가 일어나지만, 공유 메모리는 같은 물리 메모리를 두 프로세스의 주소 공간에 매핑해 복사가 없기 때문",
+        "메모리 크기 제한이 없기 때문",
+        "동기화가 자동으로 되기 때문"
+      ],
+      "answer": [1],
+      "explanation": "대신 동시 접근 제어를 직접 해야 하므로 세마포어와 짝을 이뤄 사용한다. '가장 빠르지만 동기화는 별도'라는 문장이 서술형 정답의 핵심이다.",
+      "difficulty": 3,
+      "lessonId": "ep-network",
+      "tags": ["IPC"]
+    },
+    {
+      "id": "ep-nw-q05",
+      "type": "mcq",
+      "stem": "TCP 로 데이터를 두 번 나눠 보냈는데 수신 측에서 한 번에 읽혔다. 이 현상의 원인과 대응은?",
+      "choices": [
+        "네트워크 오류이므로 재전송한다",
+        "TCP 는 바이트 스트림이라 메시지 경계를 보존하지 않기 때문 — 길이 헤더나 구분자로 응용 계층에서 경계를 정의하고 루프로 필요한 만큼 수신한다",
+        "버퍼 크기를 늘리면 해결된다",
+        "TCP_NODELAY 를 설정한다"
+      ],
+      "answer": [1],
+      "explanation": "반대로 한 번에 보낸 데이터가 여러 번에 나뉘어 읽힐 수도 있다. UDP 는 데이터그램 단위라 경계가 보존된다는 점과 대비해 서술하면 좋은 답안이 된다.",
+      "difficulty": 4,
+      "lessonId": "ep-network",
+      "tags": ["TCP"]
+    },
+    {
+      "id": "ep-nw-q06",
+      "type": "mcq",
+      "stem": "작은 제어 명령을 자주 전송하는 실시간 시스템에서 응답 지연이 큰 원인으로 의심되는 TCP 기능과 해결책은?",
+      "choices": [
+        "슬라이딩 윈도우 — 윈도우 크기 축소",
+        "Nagle 알고리즘이 작은 패킷을 모아서 전송하기 때문 — TCP_NODELAY 옵션으로 비활성화",
+        "혼잡 제어 — 대역폭 증설",
+        "체크섬 계산 — 하드웨어 오프로드"
+      ],
+      "answer": [1],
+      "explanation": "Nagle 은 대역폭 효율을 위해 작은 세그먼트를 모으지만 최대 수백 ms 의 지연을 만든다. 지연 ACK 와 겹치면 더 심해지므로, 대화형·실시간 통신에서는 끄는 것이 일반적이다.",
+      "difficulty": 4,
+      "lessonId": "ep-network",
+      "tags": ["TCP옵션"]
+    },
+    {
+      "id": "ep-nw-q07",
+      "type": "mcq",
+      "stem": "CAN 버스가 차량 환경에 적합한 이유로 옳은 것을 고르시오.",
+      "choices": [
+        "TCP 기반이라 신뢰성이 높다",
+        "차동 신호로 잡음에 강하고, ID 기반 비파괴 중재로 충돌 시에도 높은 우선순위 프레임이 손상 없이 전송을 계속한다",
+        "주소 기반 통신이라 노드 관리가 쉽다",
+        "전송 속도가 이더넷보다 빠르다"
+      ],
+      "answer": [1],
+      "explanation": "CAN 은 주소가 아니라 메시지 ID 로 식별하며 ID 가 작을수록 우선순위가 높다. 충돌이 발생해도 낮은 우선순위 노드만 물러나므로 재전송 없이 대역폭을 낭비하지 않는다.",
+      "difficulty": 3,
+      "lessonId": "ep-network",
+      "tags": ["CAN"]
+    },
+    {
+      "id": "ep-nw-q08",
+      "type": "short",
+      "stem": "호스트 바이트 순서의 16 비트 정수를 네트워크 바이트 순서로 변환하는 함수 이름을 쓰시오.",
+      "answer": ["htons", "htons()"],
+      "explanation": "host to network short 의 약자다. 32 비트는 htonl, 역방향은 ntohs/ntohl 이다. 네트워크 바이트 순서는 빅엔디안이므로 리틀엔디안 장비에서 변환을 빠뜨리면 포트·길이 필드가 깨진다.",
+      "difficulty": 2,
+      "lessonId": "ep-network",
+      "tags": ["엔디안"]
+    }
+  ]
+}

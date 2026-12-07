@@ -1,0 +1,155 @@
+{
+ "items": [
+  {
+   "id": "sdc-c-q01",
+   "type": "fillin",
+   "lang": "c",
+   "stem": "### [C-01] 바이트 배열 → 정수 (빅엔디안)\n\n> **상황** 비행 소프트웨어가 수신 버퍼에서 16비트·32비트 값을 꺼낸다. CCSDS 는 **빅엔디안**(큰 자리 바이트가 먼저)이다. [TM-01] 에서 파이썬으로 한 `(hi << 8) | lo` 를 C 로 옮긴다.\n\n**C 문법 메모**\n- `uint8_t`, `uint16_t`, `uint32_t` — 8/16/32비트 **부호 없는** 정수(`<stdint.h>`).\n- `const uint8_t *p` — 바이트 배열을 가리키는 포인터. `p[0]`, `p[1]` 로 읽는다(파이썬 리스트 인덱스와 같다).\n- `(uint32_t)p[0]` — **형 변환(cast)**. 8비트 값을 32비트로 넓힌 뒤 밀어야 위쪽 비트가 잘리지 않는다.\n\n**실행 결과**\n```\n0864\nC4D20009\n```",
+   "template": "#include <stdint.h>\n#include <stdio.h>\n\nuint16_t be16(const uint8_t *p) {\n    return (uint16_t)({{1}});\n}\n\nuint32_t be32(const uint8_t *p) {\n    return ((uint32_t)p[0] << 24) | {{2}} | ((uint32_t)p[2] << 8) | {{3}};\n}\n\nint main(void) {\n    const uint8_t buf[] = {0x08, 0x64, 0xC4, 0xD2, 0x00, 0x09};\n    printf(\"%04X\\n\", (unsigned)be16(buf));\n    printf(\"%08X\\n\", (unsigned)be32(buf + 2));\n    return 0;\n}\n",
+   "answer": [
+    [
+     "(p[0] << 8) | p[1]",
+     "p[0] << 8 | p[1]",
+     "(p[0] << 8) + p[1]"
+    ],
+    [
+     "((uint32_t)p[1] << 16)",
+     "(uint32_t)p[1] << 16"
+    ],
+    [
+     "p[3]",
+     "(uint32_t)p[3]"
+    ]
+   ],
+   "expectOutput": "0864\nC4D20009",
+   "explanation": "- C 의 `<<` 도 `|` 보다 우선순위가 높다. 그래서 `p[0] << 8 | p[1]` 은 맞다. 하지만 **괄호를 쓰는 것이 관례** 다. `+` 와 섞이면 파이썬과 같은 함정에 빠진다.\n- `p[0] << 24` 처럼 `uint8_t` 를 그대로 밀면 `int`(부호 있는 32비트)로 승격된 뒤 밀린다. 최상위 비트가 1이면 **부호 비트를 건드리는 정의되지 않은 동작** 이 된다. 그래서 `(uint32_t)` 로 먼저 넓힌다.\n- `buf + 2` 는 \"배열의 2번 칸부터\" 를 가리키는 포인터다. 파이썬 `buf[2:]` 와 비슷하지만 **복사하지 않는다.**\n- `\\n` 은 줄바꿈이다. `printf` 의 `%04X` 는 \"16진 대문자, 4자리, 빈자리는 0\".",
+   "difficulty": 1,
+   "lessonId": "sdc-c-brief"
+  },
+  {
+   "id": "sdc-c-q02",
+   "type": "assemble",
+   "lang": "c",
+   "stem": "### [C-02] 상태 플래그 비트 조작\n\n> **상황** 탑재 컴퓨터는 서브시스템 상태를 **한 바이트 비트 플래그** 로 들고 있다. 히터를 켜고, 임무 장비 플래그를 끄고, 각 플래그를 검사하는 코드를 완성하라.\n\n**C 문법 메모**\n- `#define FLAG_HEATER (1u << 0)` — 상수 정의. `1u` 는 부호 없는 1.\n- `x |= F` 비트 켜기, `x &= ~F` 비트 끄기(`~` 는 비트 뒤집기), `x & F` 비트 검사(0 이 아니면 켜짐).\n- `if (조건)` 에서 0 은 거짓, 0 이 아닌 값은 참이다.\n\n**실행 결과**\n```\nstatus=0x05\nheater on\npayload off\ncomms off\n```",
+   "template": "#include <stdint.h>\n#include <stdio.h>\n\n#define FLAG_HEATER  (1u << 0)\n#define FLAG_PAYLOAD (1u << 1)\n#define FLAG_SAFE    (1u << 2)\n#define FLAG_COMMS   (1u << 3)\n\nint main(void) {\n    uint8_t status = FLAG_PAYLOAD | FLAG_SAFE;\n    {{1}};\n    {{2}};\n    printf(\"status=0x%02X\\n\", (unsigned)status);\n    if (status & FLAG_HEATER) printf(\"heater on\\n\");\n    if ({{3}}) printf(\"payload off\\n\");\n    if ({{4}}) printf(\"comms on\\n\");\n    else printf(\"comms off\\n\");\n    return 0;\n}\n",
+   "tiles": [
+    "status |= FLAG_HEATER",
+    "status &= ~FLAG_PAYLOAD",
+    "(status & FLAG_PAYLOAD) == 0",
+    "status & FLAG_COMMS",
+    "status = FLAG_HEATER",
+    "status &= FLAG_PAYLOAD",
+    "status |= ~FLAG_PAYLOAD",
+    "status && FLAG_COMMS",
+    "(status | FLAG_PAYLOAD) == 0"
+   ],
+   "answer": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "expectOutput": "status=0x05\nheater on\npayload off\ncomms off",
+   "explanation": "- `status = FLAG_HEATER` 는 **다른 플래그를 전부 지운다.** 히터를 켜면서 안전모드 표시까지 날아간다. 비트 하나만 바꿀 때는 항상 `|=` / `&= ~` 를 쓴다.\n- `status &= FLAG_PAYLOAD` 는 \"임무 장비 비트만 남기고 나머지를 지운다\" 는 뜻이다. 끄기와 정반대다.\n- `status && FLAG_COMMS` 는 **논리 AND**(둘 다 0 이 아닌가)라서 아무 비트나 켜져 있으면 참이다. 통신 비트가 꺼져 있어도 \"comms on\" 이 찍힌다. 비트 검사는 **비트 AND `&`** 다. 한 글자 차이라 코드 리뷰에서 자주 지적된다.\n- `(status & F) == 0` 은 괄호가 필요하다. `status & F == 0` 은 `==` 가 먼저 계산되어 `status & 0` 이 된다.",
+   "difficulty": 1,
+   "lessonId": "sdc-c-brief"
+  },
+  {
+   "id": "sdc-c-q03",
+   "type": "assemble",
+   "lang": "c",
+   "stem": "### [C-03] CRC-16/CCITT 를 C 로\n\n> **상황** [TM-05] 에서 파이썬으로 만든 CRC 를 비행 소프트웨어(C)로 옮긴다. 규격은 같다. 다항식 `0x1021`, 초기값 `0xFFFF`, 검산값 `\"123456789\"` → `0x29B1`.\n\n**C 문법 메모**\n- `for (size_t i = 0; i < len; i++)` — 파이썬 `for i in range(len)`.\n- `uint16_t` 변수는 16비트를 넘는 비트가 **저절로 잘린다.** 파이썬처럼 `& 0xFFFF` 를 매번 할 필요가 없다. 단 계산 중간값은 `int` 로 승격되므로 대입할 때 `(uint16_t)` 로 잘라 준다.\n- `\"123456789\"` 같은 문자열은 바이트 배열이다. `strlen` 은 길이(끝의 `\\0` 제외)를 준다.\n\n**실행 결과**\n```\n29B1\n```",
+   "template": "#include <stdint.h>\n#include <stdio.h>\n#include <string.h>\n\nuint16_t crc16_ccitt(const uint8_t *data, size_t len) {\n    uint16_t crc = {{1}};\n    for (size_t i = 0; i < len; i++) {\n        crc ^= (uint16_t)({{2}});\n        for (int b = 0; b < 8; b++) {\n            if ({{3}}) {\n                crc = (uint16_t)((crc << 1) ^ 0x1021);\n            } else {\n                crc = {{4}};\n            }\n        }\n    }\n    return crc;\n}\n\nint main(void) {\n    const char *msg = \"123456789\";\n    printf(\"%04X\\n\", (unsigned)crc16_ccitt((const uint8_t *)msg, strlen(msg)));\n    return 0;\n}\n",
+   "tiles": [
+    "0xFFFF",
+    "data[i] << 8",
+    "crc & 0x8000",
+    "(uint16_t)(crc << 1)",
+    "0x0000",
+    "data[i]",
+    "crc & 0x0001",
+    "(uint16_t)(crc >> 1)",
+    "crc & 0x80"
+   ],
+   "answer": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "expectOutput": "29B1",
+   "explanation": "- 이 CRC 변형은 **최상위 비트부터**(MSB-first) 처리한다. 그래서 바이트를 `<< 8` 해서 위쪽 8비트에 XOR 하고, `0x8000` 비트를 검사한다. `0x0001` 검사와 `>> 1` 시프트는 **반사(reflected) CRC** 방식이다. 같은 다항식이어도 결과가 다르다.\n- 초기값 `0x0000` 이면 CRC-16/XMODEM 이 된다. 검산값이 `0x31C3` 으로 바뀐다. 이름만 보고 구현하면 이런 변형 차이에 걸린다. **검산값으로 확인** 하는 습관이 중요하다.\n- 실제 비행 SW 는 속도를 위해 256칸 **룩업 테이블** 방식을 쓰기도 한다. 테이블 방식으로 바꾼 뒤에도 같은 검산값으로 회귀 테스트를 한다.",
+   "difficulty": 2,
+   "lessonId": "sdc-c-brief"
+  },
+  {
+   "id": "sdc-c-q04",
+   "type": "fillin",
+   "lang": "c",
+   "stem": "### [C-04] 버퍼 넘침 막기 — 길이 검사 후 복사\n\n> **상황** 지상에서 올라온 명령의 데이터 필드를 탑재 버퍼로 복사한다. 길이 필드는 **외부 입력** 이다. 믿으면 안 된다. 버퍼보다 긴 데이터가 오면 복사하지 않고 오류 코드를 돌려줘야 한다. 버퍼 넘침은 메모리를 덮어써 비행 SW 를 멈추게 한다.\n\n**요구사항**\n- **REQ-1** `len > dst_size` 면 아무것도 복사하지 않고 `-1` 을 반환한다.\n- **REQ-2** 아니면 `memcpy` 로 `len` 바이트를 복사하고 복사한 바이트 수를 반환한다.\n\n**C 문법 메모**\n- `memcpy(목적지, 원본, 바이트수)` — `<string.h>`. 범위를 **검사하지 않는다.** 검사는 호출하는 쪽 책임이다.\n- `size_t` 는 크기를 나타내는 부호 없는 정수형이다. `sizeof(buf)` 는 배열의 바이트 크기다.\n\n**실행 결과**\n```\ncopied 4\nreject -1\ncopied 8\n```",
+   "template": "#include <stdint.h>\n#include <stdio.h>\n#include <string.h>\n\nint copy_payload(uint8_t *dst, size_t dst_size, const uint8_t *src, size_t len) {\n    if ({{1}}) {\n        return -1;\n    }\n    memcpy(dst, src, {{2}});\n    return {{3}};\n}\n\nint main(void) {\n    uint8_t buf[8];\n    const uint8_t cmd[12] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12};\n    int r = copy_payload(buf, sizeof(buf), cmd, 4);\n    printf(\"copied %d\\n\", r);\n    r = copy_payload(buf, sizeof(buf), cmd, 12);\n    printf(\"reject %d\\n\", r);\n    r = copy_payload(buf, sizeof(buf), cmd, 8);\n    printf(\"copied %d\\n\", r);\n    return 0;\n}\n",
+   "answer": [
+    [
+     "len > dst_size",
+     "dst_size < len"
+    ],
+    "len",
+    "(int)len"
+   ],
+   "expectOutput": "copied 4\nreject -1\ncopied 8",
+   "explanation": "- 경계는 `len > dst_size` 다. 정확히 버퍼 크기(8)만큼은 들어간다. `>=` 로 쓰면 꽉 찬 정상 명령을 거부한다.\n- 길이를 `dst_size` 로 고정해 복사하면 넘침은 없다. 하지만 **짧은 명령 뒤에 남의 메모리 내용(원본 배열 뒤쪽)** 이 따라 들어간다. 정보 노출·오동작의 원인이 된다.\n- `(int)len` — 반환형이 `int` 라 형 변환을 명시한다. `-Wall -Wextra` 로 컴파일하는 프로젝트에서는 암묵 변환 경고를 남기지 않는 것이 규칙인 경우가 많다(MISRA C 등 코딩 표준).",
+   "difficulty": 1,
+   "lessonId": "sdc-c-brief"
+  },
+  {
+   "id": "sdc-c-q05",
+   "type": "fillin",
+   "lang": "c",
+   "stem": "### [C-05] 고정소수점 온도 출력 — 음수 함정\n\n> **상황** 작은 MCU 에는 부동소수 연산 장치가 없다. 그래서 온도를 **0.01°C 단위 정수**(−1025 → −10.25°C)로 다룬다. 이 값을 정수 연산만으로 `-10.25` 처럼 출력한다.\n\n**요구사항**\n- **REQ-1** 음수면 앞에 `-` 를 붙이고 절댓값으로 계산한다.\n- **REQ-2** 정수부는 `v / 100`, 소수부는 `v % 100` 을 **두 자리**(`%02d`)로 찍는다.\n- **REQ-3** `-5`(−0.05°C)가 `-0.05` 로 나와야 한다. 정수부만 보면 0 이라 부호가 사라지기 쉽다.\n\n**C 문법 메모**\n- C 의 정수 나눗셈은 0 쪽으로 버린다: `-1025 / 100 == -10`, `-1025 % 100 == -25` (파이썬은 `-11`, `75`).\n- `cond ? A : B` — 파이썬 `A if cond else B`.\n\n**실행 결과**\n```\n25.00\n-10.25\n-0.05\n0.07\n```",
+   "template": "#include <stdio.h>\n\nvoid print_temp(int centi) {\n    const char *sign = {{1}};\n    int v = centi;\n    if (v < 0) v = {{2}};\n    printf(\"%s%d.%02d\\n\", sign, {{3}}, {{4}});\n}\n\nint main(void) {\n    print_temp(2500);\n    print_temp(-1025);\n    print_temp(-5);\n    print_temp(7);\n    return 0;\n}\n",
+   "answer": [
+    [
+     "centi < 0 ? \"-\" : \"\"",
+     "(centi < 0) ? \"-\" : \"\""
+    ],
+    [
+     "-v",
+     "-centi",
+     "0 - v"
+    ],
+    "v / 100",
+    "v % 100"
+   ],
+   "expectOutput": "25.00\n-10.25\n-0.05\n0.07",
+   "explanation": "- 부호를 따로 떼어 출력하고 **절댓값** 으로 정수부·소수부를 만든다. 그냥 `printf(\"%d.%02d\", centi / 100, centi % 100)` 이면 −10.25 가 `-10.-25`, −0.05 가 `0.-5` 로 찍힌다.\n- 이 실수는 **영하 환경 시험(열진공 시험)** 에서 처음 발견되는 경우가 많다. 상온에서는 음수가 나오지 않기 때문이다. 경계·부호 테스트값(−5, 7)을 일부러 넣는 이유다.\n- 고정소수점은 부동소수보다 빠르고 결과가 결정적이다(어느 CPU 에서나 같다). 비행 SW·DSP 에서 널리 쓴다.",
+   "difficulty": 2,
+   "lessonId": "sdc-c-brief"
+  },
+  {
+   "id": "sdc-c-q06",
+   "type": "assemble",
+   "lang": "c",
+   "stem": "### [C-06] 고정 크기 원형 큐 — 텔레메트리 송신 대기열\n\n> **상황** 비행 SW 는 동적 메모리(`malloc`)를 쓰지 않는 것이 원칙이다(실행 중 메모리 고갈·단편화 방지). 그래서 텔레메트리 송신 대기열을 **고정 크기 배열 + 원형 인덱스** 로 만든다.\n\n**요구사항**\n- **REQ-1** 용량 `CAP = 4`. 가득 차면 `push` 는 `-1`(넣지 않음), 비었으면 `pop` 은 `-1`.\n- **REQ-2** `head` 는 가장 오래된 칸, `count` 는 들어 있는 개수다. 새 값은 `(head + count) % CAP` 칸에 넣는다.\n- **REQ-3** `pop` 후 `head` 는 다음 칸으로 간다. 끝 칸 다음은 0번 칸이다.\n\n**C 문법 메모**\n- `typedef struct { … } Queue;` — 구조체에 이름 붙이기.\n- `Queue *q` 는 포인터다. 멤버는 화살표(`q->count`)로 읽는다.\n- `int *out` — 결과를 돌려받을 변수의 주소. `*out = 값;` 으로 써 넣는다. C 는 반환값을 하나만 돌려주므로 성공/실패 코드와 값을 따로 받는다.\n\n**실행 결과**\n```\npush 5 -> -1\npop 1 2 3\npush ok\ndrain 4 5 6 7\n```",
+   "template": "#include <stdio.h>\n\n#define CAP 4\n\ntypedef struct {\n    int data[CAP];\n    int head;\n    int count;\n} Queue;\n\nint push(Queue *q, int v) {\n    if ({{1}}) return -1;\n    q->data[{{2}}] = v;\n    q->count++;\n    return 0;\n}\n\nint pop(Queue *q, int *out) {\n    if (q->count == 0) return -1;\n    *out = q->data[q->head];\n    q->head = {{3}};\n    q->count--;\n    return 0;\n}\n\nint main(void) {\n    Queue q = {{0}, 0, 0};\n    int v;\n    for (int i = 1; i <= 4; i++) push(&q, i);\n    printf(\"push 5 -> %d\\n\", push(&q, 5));\n    printf(\"pop\");\n    for (int i = 0; i < 3; i++) {\n        pop(&q, &v);\n        printf(\" %d\", v);\n    }\n    printf(\"\\n\");\n    push(&q, 5);\n    push(&q, 6);\n    printf(push(&q, 7) == 0 ? \"push ok\\n\" : \"push full\\n\");\n    printf(\"drain\");\n    while (pop(&q, &v) == 0) printf(\" %d\", v);\n    printf(\"\\n\");\n    return 0;\n}\n",
+   "tiles": [
+    "q->count == CAP",
+    "(q->head + q->count) % CAP",
+    "(q->head + 1) % CAP",
+    "q->count > CAP",
+    "q->head + q->count",
+    "q->head + 1",
+    "q.count == CAP",
+    "(q->head - 1) % CAP"
+   ],
+   "answer": [
+    0,
+    1,
+    2
+   ],
+   "expectOutput": "push 5 -> -1\npop 1 2 3\npush ok\ndrain 4 5 6 7",
+   "explanation": "- 가득 참 조건은 `count == CAP` 다. `> CAP` 은 절대 참이 되지 않는다. 다섯 번째 값이 배열 밖 메모리를 덮어쓴다.\n- 인덱스에 `% CAP` 를 빼면 배열 끝을 넘어간다. C 는 범위를 검사하지 않는다. 그래서 프로그램이 바로 죽지 않고 **다른 변수 값이 조용히 바뀐다.** 원인을 찾기 가장 어려운 버그다.\n- `(head − 1) % CAP` 은 head 가 0 일 때 −1 이 된다(C 의 `%` 는 음수를 돌려줄 수 있다). 거꾸로 돌 때는 `(head + CAP − 1) % CAP` 으로 쓴다.\n- `Queue q = {{0}, 0, 0};` 는 배열을 0 으로, head·count 를 0 으로 초기화한다.",
+   "difficulty": 2,
+   "lessonId": "sdc-c-brief"
+  }
+ ]
+}

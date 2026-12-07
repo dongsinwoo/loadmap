@@ -1,0 +1,111 @@
+{
+  "chapterId": "pr-moments",
+  "items": [
+    {
+      "id": "pr-mo-q01",
+      "type": "mcq",
+      "stem": "$E[X+Y]=E[X]+E[Y]$ 가 성립하기 위한 조건은?",
+      "choices": [
+        "$X$ 와 $Y$ 가 독립이어야 한다",
+        "$X$ 와 $Y$ 가 무상관이어야 한다",
+        "조건이 없다 — 항상 성립한다",
+        "같은 분포여야 한다"
+      ],
+      "answer": [2],
+      "explanation": "기댓값의 선형성은 **어떤 종속 관계가 있어도** 성립한다. 이것이 쿠폰 수집가 문제나 지시함수 기법이 강력한 이유다. 반면 $\\text{Var}(X+Y)=\\text{Var}(X)+\\text{Var}(Y)$ 는 무상관일 때만 성립한다.",
+      "difficulty": 2,
+      "lessonId": "pr-expectation",
+      "tags": ["기댓값", "선형성"]
+    },
+    {
+      "id": "pr-mo-q02",
+      "type": "numeric",
+      "stem": "$\\text{Var}(X)=4$ 일 때 $\\text{Var}(3X+5)$ 를 구하시오.",
+      "answer": { "value": 36, "tol": 0 },
+      "explanation": "$\\text{Var}(aX+b)=a^2\\text{Var}(X)=9\\times4=36$. 평행이동 $b$ 는 분산을 바꾸지 않고 스케일은 **제곱**으로 들어간다.",
+      "difficulty": 1,
+      "lessonId": "pr-expectation",
+      "tags": ["분산"]
+    },
+    {
+      "id": "pr-mo-q03",
+      "type": "mcq",
+      "stem": "상관계수가 0인데 두 변수가 완전히 종속인 예로 옳은 것은?",
+      "choices": [
+        "$Y=2X$",
+        "$X\\sim\\text{Uniform}(-1,1)$, $Y=X^2$",
+        "$Y=X+1$",
+        "$X$ 와 $Y$ 가 독립인 경우"
+      ],
+      "answer": [1],
+      "explanation": "$\\text{Cov}(X,X^2)=E[X^3]-E[X]E[X^2]=0-0=0$ 이지만 $Y$ 는 $X$ 로 완전히 결정된다. **상관계수는 선형 관계만 잡는다.** 비선형 의존성은 상호정보량 등으로 재야 한다.",
+      "difficulty": 3,
+      "lessonId": "pr-expectation",
+      "tags": ["상관계수", "독립"]
+    },
+    {
+      "id": "pr-mo-q04",
+      "type": "mcq",
+      "stem": "표본평균의 표준오차가 $\\sigma/\\sqrt n$ 이라는 사실의 실무적 함의는?",
+      "choices": [
+        "표본을 2배 늘리면 오차가 절반이 된다",
+        "오차를 절반으로 줄이려면 표본을 4배 늘려야 한다",
+        "표본 크기와 오차는 무관하다",
+        "오차는 항상 0으로 수렴하지 않는다"
+      ],
+      "answer": [1],
+      "explanation": "$\\sqrt n$ 의 벽이다. A/B 테스트에서 미세한 효과를 검출하려면 표본이 기하급수적으로 늘어나는 이유이며, 실험 설계에서 검출하려는 최소 효과크기를 먼저 정해야 하는 근거다.",
+      "difficulty": 2,
+      "lessonId": "pr-expectation",
+      "tags": ["표준오차"]
+    },
+    {
+      "id": "pr-mo-q05",
+      "type": "multi",
+      "stem": "적률생성함수(MGF)의 용도를 **모두** 고르시오.",
+      "choices": [
+        "미분해서 모멘트를 얻는다",
+        "독립합의 MGF 는 각 MGF 의 곱이 된다",
+        "MGF 가 같으면 분포가 같다 (CLT 증명에 사용)",
+        "모든 분포에 대해 항상 존재한다"
+      ],
+      "answer": [0, 1, 2],
+      "explanation": "코시 분포처럼 MGF 가 존재하지 않는 분포가 있다. 그럴 때는 항상 존재하는 **특성함수** $\\varphi(t)=E[e^{itX}]$ 를 쓴다. 이는 확률밀도의 푸리에 변환이다.",
+      "difficulty": 3,
+      "lessonId": "pr-expectation",
+      "tags": ["MGF"]
+    },
+    {
+      "id": "pr-mo-q06",
+      "type": "mcq",
+      "stem": "체비쇼프 부등식 $P(|X-\\mu|\\ge k\\sigma)\\le 1/k^2$ 의 가장 큰 장점은?",
+      "choices": [
+        "매우 정확한 상한을 준다",
+        "분포의 형태를 몰라도 평균과 분산만으로 쓸 수 있다",
+        "정규분포에만 적용된다",
+        "이산분포에만 적용된다"
+      ],
+      "answer": [1],
+      "explanation": "분포를 모를 때도 쓸 수 있는 것이 강점이지만 대가로 느슨하다. $k=2$ 일 때 상한은 25% 지만 정규분포의 실제 값은 4.6% 다. MGF 를 아는 경우엔 체르노프 부등식이 지수적으로 더 좋은 상한을 준다.",
+      "difficulty": 2,
+      "lessonId": "pr-expectation",
+      "tags": ["부등식"]
+    },
+    {
+      "id": "pr-mo-q07",
+      "type": "mcq",
+      "stem": "분산을 $E[X^2]-(E[X])^2$ 로 계산하는 것이 수치적으로 위험한 이유는?",
+      "choices": [
+        "공식이 틀렸기 때문",
+        "평균이 크고 분산이 작으면 비슷한 두 수의 뺄셈에서 상쇄가 일어나 유효숫자가 사라지기 때문",
+        "계산이 느리기 때문",
+        "이산분포에만 쓸 수 있기 때문"
+      ],
+      "answer": [1],
+      "explanation": "심하면 음수 분산이 나오기도 한다. $\\frac1n\\sum(x_i-\\bar x)^2$ 를 쓰거나, 한 번의 순회로 안정적으로 계산하는 웰포드(Welford) 알고리즘을 사용한다.",
+      "difficulty": 3,
+      "lessonId": "pr-expectation",
+      "tags": ["수치안정성"]
+    }
+  ]
+}

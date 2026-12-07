@@ -1,0 +1,106 @@
+{
+  "items": [
+    {
+      "id": "ctd-ending-at",
+      "type": "mcq",
+      "difficulty": 3,
+      "lessonId": "ct-dp-basics",
+      "tags": ["DP", "정의"],
+      "stem": "최대 연속 부분합 문제에서 `dp[i]` 를 **\"i까지 중 최대 부분합\"** 이 아니라 **\"i로 끝나는 부분합의 최대\"** 로 정의하는 이유는?",
+      "choices": [
+        "메모리를 절약할 수 있어서",
+        "끝점을 고정해야 `dp[i-1]` 에 이어 붙일 수 있는지가 판정되기 때문",
+        "음수 값을 처리할 수 없어서",
+        "정의가 짧아서"
+      ],
+      "answer": [1],
+      "explanation": "\"i까지 중 최대\"로 정의하면 그 최대가 i 근처에서 끝났는지 한참 앞에서 끝났는지 알 수 없어 이어 붙일 수 없다. 끝점을 i 로 고정하면 `dp[i] = max(a[i], dp[i-1]+a[i])` 라는 관계가 성립한다. 최종 답은 `max(dp)` 로 따로 구한다."
+    },
+    {
+      "id": "ctd-knapsack-order",
+      "type": "mcq",
+      "difficulty": 4,
+      "lessonId": "ct-dp-basics",
+      "tags": ["DP", "배낭"],
+      "stem": "0/1 배낭을 1차원 `dp[j]` 로 구현할 때 무게 루프를 **정순**(작은 무게 → 큰 무게)으로 돌면 어떤 일이 생기는가?",
+      "choices": [
+        "메모리 초과가 난다",
+        "방금 이 물건으로 갱신한 `dp[j-w]` 를 다시 참조해 **같은 물건을 여러 번** 담게 된다",
+        "결과는 같고 속도만 느려진다",
+        "무게가 0인 물건을 처리하지 못한다"
+      ],
+      "answer": [1],
+      "explanation": "정순이면 `dp[j-w]` 가 이미 현재 물건을 포함한 값으로 바뀌어 있어 중복 사용이 허용된다. 그것은 무한 개를 담을 수 있는 '완전 배낭'의 답이다. 0/1 이려면 역순으로 돌아 이전 물건까지만 반영된 값을 참조해야 한다."
+    },
+    {
+      "id": "ctd-min-init",
+      "type": "mcq",
+      "difficulty": 2,
+      "lessonId": "ct-dp-basics",
+      "tags": ["DP", "초기값"],
+      "stem": "**최솟값**을 구하는 DP 에서 배열을 `0` 으로 초기화하면 흔히 어떤 결과가 나오는가?",
+      "choices": [
+        "모든 값이 0 으로 남아 답이 0 이 된다",
+        "인덱스 에러가 난다",
+        "최댓값이 구해진다",
+        "초기값과 무관하게 항상 정답이다"
+      ],
+      "answer": [0],
+      "explanation": "`min(dp[j], 후보)` 를 계산할 때 dp[j] 가 0 이면 어떤 후보도 이보다 작지 않아 갱신이 일어나지 않는다. 최솟값 DP 는 `float('inf')` 로, 최댓값 DP 는 `-inf` 또는 0 으로 초기화한다."
+    },
+    {
+      "id": "ctd-state-expand",
+      "type": "short",
+      "difficulty": 3,
+      "lessonId": "ct-dp-basics",
+      "tags": ["DP", "상태"],
+      "stem": "계단 오르기에서 '연속 세 칸을 밟을 수 없다'는 조건 때문에 `dp[i]` 만으로는 점화식을 세울 수 없다. 이럴 때 취하는 일반적인 해결책을 한 단어로 답하시오. (`__`를 늘린다)",
+      "answer": ["상태", "상태 확장", "차원", "state"],
+      "explanation": "'직전 계단을 밟았는가'라는 정보를 인덱스에 추가해 `dp[i][0]`, `dp[i][1]` 로 나눈다. 정보가 모자라 점화식이 안 세워지면 상태를 늘리는 것이 DP 의 표준 대응이다."
+    },
+    {
+      "id": "ctd-code-maxsub",
+      "type": "code",
+      "lang": "python",
+      "difficulty": 3,
+      "lessonId": "ct-dp-basics",
+      "tags": ["DP", "실버2"],
+      "entry": "solve",
+      "stem": "### 연속합 (백준 1912 유형)\n\n정수 수열 `nums` 에서 **연속된 몇 개를 골라 만든 합의 최댓값**을 반환하시오. 최소 하나는 반드시 골라야 한다(빈 구간 불가).\n\n- $|nums| \\le 100{,}000$, 값은 음수일 수 있다\n\n```\nsolve([10, -4, 3, 1, 5, 6, -35, 12, 21, -1]) → 33\nsolve([-5, -3, -8]) → -3\n```",
+      "starter": "def solve(nums):\n    # dp = 현재 원소로 '끝나는' 연속합의 최댓값\n    dp = nums[0]\n    best = nums[0]\n    for x in nums[1:]:\n        # TODO: 앞을 이어받을지, x 부터 새로 시작할지 고른다\n        pass\n    return best\n",
+      "tests": [
+        { "name": "백준 예제", "args": [[10, -4, 3, 1, 5, 6, -35, 12, 21, -1]], "expect": 33 },
+        { "name": "전부 음수", "args": [[-5, -3, -8]], "expect": -3 },
+        { "name": "전부 양수", "args": [[1, 2, 3]], "expect": 6 },
+        { "name": "원소 하나", "args": [[-7]], "expect": -7 },
+        { "name": "중간이 크게 음수", "args": [[5, -100, 6]], "expect": 6 },
+        { "name": "0 포함", "args": [[-1, 0, -1]], "expect": 0 }
+      ],
+      "model": "def solve(nums):\n    dp = nums[0]\n    best = nums[0]\n    for x in nums[1:]:\n        dp = max(x, dp + x)\n        best = max(best, dp)\n    return best\n",
+      "explanation": "`dp` 를 '지금 원소로 끝나는 연속합의 최대'로 정의하면, 선택지는 앞을 이어받거나(`dp + x`) 여기서 새로 시작하거나(`x`) 둘뿐이다. 앞의 합이 음수면 버리는 편이 낫다는 판단이 `max` 하나로 표현된다.\n\n**전부 음수인 경우가 함정**이다. `best` 를 0 으로 초기화하면 빈 구간을 고른 셈이 되어 0 이 나오지만, 문제는 최소 하나를 고르라 했으므로 -3 이 맞다. 첫 원소로 초기화해야 한다.",
+      "hint": "dp = max(x, dp + x) 로 갱신하고, best 는 매번 dp 와 비교한다."
+    },
+    {
+      "id": "ctd-code-stairs",
+      "type": "code",
+      "lang": "python",
+      "difficulty": 4,
+      "lessonId": "ct-dp-basics",
+      "tags": ["DP", "상태확장", "실버3"],
+      "entry": "solve",
+      "stem": "### 계단 오르기 (백준 2579 유형)\n\n계단마다 점수 `scores` 가 있다. 규칙은 다음과 같다.\n\n1. 한 번에 **한 계단 또는 두 계단**씩 오른다\n2. **연속된 세 계단을 모두 밟을 수 없다**\n3. **마지막 계단은 반드시 밟는다**\n\n얻을 수 있는 **최대 점수**를 반환하시오.\n\n- 계단 수 $\\le 300$\n\n```\nsolve([10, 20, 15, 25, 10, 20]) → 75   (10 + 20 + 25 + 20)\n```",
+      "starter": "def solve(scores):\n    n = len(scores)\n    if n == 1:\n        return scores[0]\n\n    # one[i] = i를 밟았고 i-1은 안 밟았을 때의 최대\n    # two[i] = i를 밟았고 i-1도 밟았을 때의 최대\n    one = [0] * n\n    two = [0] * n\n    one[0] = scores[0]\n    two[0] = scores[0]      # 편의상 같게 둔다\n    one[1] = scores[1]      # 0을 건너뛰고 1을 밟음\n    two[1] = scores[0] + scores[1]\n\n    for i in range(2, n):\n        # TODO: one[i] 는 i-2 에서 두 칸 뛰어온 경우, two[i] 는 i-1 에서 한 칸 온 경우\n        pass\n\n    return max(one[n - 1], two[n - 1])\n",
+      "tests": [
+        { "name": "백준 예제", "args": [[10, 20, 15, 25, 10, 20]], "expect": 75 },
+        { "name": "계단 하나", "args": [[7]], "expect": 7 },
+        { "name": "계단 둘", "args": [[10, 20]], "expect": 30 },
+        { "name": "계단 셋", "args": [[10, 20, 30]], "expect": 50 },
+        { "name": "가운데가 큼", "args": [[1, 100, 1, 1]], "expect": 102 },
+        { "name": "전부 같은 값", "args": [[5, 5, 5, 5, 5]], "expect": 20 }
+      ],
+      "model": "def solve(scores):\n    n = len(scores)\n    if n == 1:\n        return scores[0]\n\n    one = [0] * n\n    two = [0] * n\n    one[0] = scores[0]\n    two[0] = scores[0]\n    one[1] = scores[1]\n    two[1] = scores[0] + scores[1]\n\n    for i in range(2, n):\n        one[i] = max(one[i - 2], two[i - 2]) + scores[i]\n        two[i] = one[i - 1] + scores[i]\n\n    return max(one[n - 1], two[n - 1])\n",
+      "explanation": "`dp[i]` 하나로는 '직전을 밟았는지'를 알 수 없어 세 칸 연속 조건을 확인할 수 없다. 그래서 상태를 둘로 나눈다.\n\n- `one[i]`: i-2 에서 두 칸을 뛰어 왔으므로 i-2 에서는 어떤 상태였든 상관없다 → 둘 중 max\n- `two[i]`: i-1 에서 한 칸 왔으므로 i-1 은 반드시 `one[i-1]` 이어야 한다. `two[i-1]` 이면 i-2, i-1, i 세 칸이 연속되기 때문이다\n\n마지막 계단을 반드시 밟으므로 답은 `max(one[n-1], two[n-1])` 이다. `[5,5,5,5,5]` 에서 20 이 나오는 것을 손으로 따라가 보면 규칙이 확실히 잡힌다.",
+      "hint": "one[i] = max(one[i-2], two[i-2]) + scores[i], two[i] = one[i-1] + scores[i]"
+    }
+  ]
+}

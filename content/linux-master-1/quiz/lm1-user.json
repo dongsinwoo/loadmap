@@ -1,0 +1,363 @@
+{
+  "chapterId": "lm1-user",
+  "items": [
+    {
+      "id": "lm1-u-q01",
+      "type": "numeric",
+      "stem": "umask 값이 027 일 때 새로 생성되는 **일반 파일**의 권한은? (8진수 세 자리 숫자로 답하시오)",
+      "answer": {
+        "value": 640,
+        "tol": 0.1
+      },
+      "explanation": "파일 기본값 666 에서 027 을 제거하면 640(rw-r-----)이다. 디렉터리는 777 기준이므로 750 이 된다. 파일 기본값이 777 이 아니라 666 이라서 실행 권한이 기본으로 붙지 않는다.",
+      "difficulty": 3,
+      "lessonId": "lm1-user",
+      "tags": [
+        "umask"
+      ],
+      "hint": "파일은 666, 디렉터리는 777에서 시작합니다."
+    },
+    {
+      "id": "lm1-u-q02",
+      "type": "mcq",
+      "stem": "일반 사용자가 `passwd` 명령으로 root 소유인 /etc/shadow 를 변경할 수 있는 이유는?",
+      "choices": [
+        "/etc/shadow 의 권한이 666 이기 때문",
+        "/usr/bin/passwd 에 setuid 비트가 설정되어 실행 시 파일 소유자(root) 권한으로 동작하기 때문",
+        "sudo 가 자동 적용되기 때문",
+        "스티키 비트 때문"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "`ls -l /usr/bin/passwd` 를 보면 `-rwsr-xr-x` 로 소유자 실행 자리에 s 가 있다. 편리하지만 권한 상승 공격의 통로가 되므로 `find / -perm -4000` 으로 정기 점검한다.",
+      "difficulty": 3,
+      "lessonId": "lm1-user",
+      "tags": [
+        "setuid"
+      ]
+    },
+    {
+      "id": "lm1-u-q03",
+      "type": "mcq",
+      "stem": "/tmp 디렉터리에 스티키 비트(1777)를 설정하는 이유는?",
+      "choices": [
+        "모든 사용자가 파일을 만들 수 없게 하려고",
+        "누구나 파일을 생성할 수 있되 자신이 소유한 파일만 삭제할 수 있게 제한하려고",
+        "실행 권한을 부여하려고",
+        "그룹을 상속시키려고"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "디렉터리에 w 권한이 있으면 원래 남의 파일도 지울 수 있다. 스티키 비트는 이를 막아 소유자와 root 만 삭제 가능하게 한다. 표시는 기타 실행 자리의 t 다.",
+      "difficulty": 2,
+      "lessonId": "lm1-user",
+      "tags": [
+        "스티키비트"
+      ]
+    },
+    {
+      "id": "lm1-u-q04",
+      "type": "mcq",
+      "stem": "`usermod -G docker kim` 을 실행했더니 kim 이 기존에 속해 있던 wheel 그룹에서 빠졌다. 원인과 올바른 명령은?",
+      "choices": [
+        "정상 동작이며 다른 방법이 없다",
+        "-G 는 보조그룹 목록을 통째로 대체하므로 -a(append) 옵션을 함께 써서 `usermod -aG docker kim` 으로 해야 한다",
+        "-g 를 써야 한다",
+        "gpasswd 만 사용 가능하다"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "실무 사고 1 순위이자 시험 단골이다. `-g` 는 주그룹(primary) 변경이라 또 다른 의미이며, `gpasswd -a kim docker` 도 안전한 대안이다.",
+      "difficulty": 3,
+      "lessonId": "lm1-user",
+      "tags": [
+        "계정관리"
+      ]
+    },
+    {
+      "id": "lm1-u-q05",
+      "type": "mcq",
+      "stem": "파일 자체에는 쓰기 권한이 없는데 그 파일을 삭제할 수 있었다. 이유는?",
+      "choices": [
+        "파일 소유자였기 때문",
+        "파일 삭제 권한은 파일이 아니라 그 파일이 속한 디렉터리의 쓰기(w) 권한이 결정하기 때문",
+        "root 계정이었기 때문",
+        "ACL 이 설정되어 있었기 때문"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "삭제는 디렉터리 엔트리를 제거하는 작업이므로 디렉터리의 w 권한이 필요하다. 이 성질 때문에 공용 디렉터리에 스티키 비트가 필요해진다.",
+      "difficulty": 4,
+      "lessonId": "lm1-user",
+      "tags": [
+        "퍼미션"
+      ]
+    },
+    {
+      "id": "lm1-u-q06",
+      "type": "mcq",
+      "stem": "팀 공유 디렉터리에서 누가 파일을 만들든 그룹이 항상 동일하게 유지되도록 하는 설정은?",
+      "choices": [
+        "chmod 4775 dir (setuid)",
+        "chmod 2775 dir (setgid)",
+        "chmod 1775 dir (스티키)",
+        "chmod 777 dir"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "디렉터리에 setgid 를 걸면 그 안에 생성되는 파일·하위 디렉터리가 디렉터리의 그룹을 상속한다. 협업 디렉터리 구성의 표준이며, 여기에 ACL 의 default 설정을 더하면 권한까지 상속시킬 수 있다.",
+      "difficulty": 3,
+      "lessonId": "lm1-user",
+      "tags": [
+        "setgid"
+      ]
+    },
+    {
+      "id": "lm1-u-q07",
+      "type": "mcq",
+      "stem": "특정 사용자 한 명에게만 파일 접근 권한을 추가로 주려 한다. 적절한 방법과 확인 방법은?",
+      "choices": [
+        "chmod 로 기타(o) 권한을 열고 ls -l 로 확인",
+        "setfacl -m u:kim:rw file 로 ACL 을 설정하고, ls -l 에서 권한 끝의 + 표시나 getfacl 로 확인",
+        "새 그룹을 만들어 chown 으로 변경",
+        "sudo 규칙에 추가"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "전통 퍼미션은 소유자·그룹·기타 세 부류뿐이라 개별 사용자 지정이 불가능하다. ACL 이 이를 해결하며, mask 값이 유효 권한의 상한이 된다는 점에 주의해야 한다.",
+      "difficulty": 3,
+      "lessonId": "lm1-user",
+      "tags": [
+        "ACL"
+      ]
+    },
+    {
+      "id": "lm1-u-q08",
+      "type": "multi",
+      "stem": "su 대신 sudo 사용이 권장되는 보안상 이유를 **모두** 고르시오.",
+      "choices": [
+        "root 암호를 여러 사람에게 공유하지 않아도 된다",
+        "사용자가 실행한 명령이 로그(/var/log/secure 등)에 기록된다",
+        "허용할 명령을 개별적으로 제한할 수 있다",
+        "암호 입력이 전혀 필요 없다"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "sudo 는 기본적으로 자기 계정의 암호를 요구한다(NOPASSWD 를 명시하면 생략 가능하나 권장되지 않는다). /etc/sudoers 는 반드시 문법 검사를 하는 visudo 로 편집해야 한다.",
+      "difficulty": 2,
+      "lessonId": "lm1-user",
+      "tags": [
+        "sudo"
+      ]
+    },
+    {
+      "id": "lm1x-us-01",
+      "type": "mcq",
+      "stem": "umask 값이 027 일 때 새로 생성되는 디렉터리의 권한은?",
+      "choices": [
+        "750",
+        "640",
+        "755",
+        "700"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "디렉터리 기본값 777 에서 027 을 제거하면 750(rwxr-x---)이다. 파일이라면 666-027=640 이다.",
+      "difficulty": 2,
+      "lessonId": "lm1-permission",
+      "tags": [
+        "umask"
+      ]
+    },
+    {
+      "id": "lm1x-us-02",
+      "type": "mcq",
+      "stem": "/tmp 디렉터리에 설정된 sticky bit 의 효과는?",
+      "choices": [
+        "누구도 파일을 만들 수 없다",
+        "자신이 소유한 파일만 삭제할 수 있다",
+        "실행 시 소유자 권한으로 동작한다",
+        "그룹이 상속된다"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "sticky bit(1000, drwxrwxrwt)는 공용 디렉터리에서 타인의 파일 삭제를 막는다. setuid 는 소유자 권한 실행, setgid 는 그룹 상속이다.",
+      "difficulty": 2,
+      "lessonId": "lm1-permission",
+      "tags": [
+        "특수권한"
+      ]
+    },
+    {
+      "id": "lm1x-us-03",
+      "type": "mcq",
+      "stem": "/usr/bin/passwd 에 setuid 가 설정된 이유로 옳은 것은?",
+      "choices": [
+        "실행 속도를 높이기 위해",
+        "일반 사용자가 root 소유의 /etc/shadow 를 갱신할 수 있게 하기 위해",
+        "백업을 위해",
+        "그룹 권한을 상속하기 위해"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "/etc/shadow 는 root 소유 600 이므로 일반 사용자가 직접 쓸 수 없다. setuid 로 실행 시 소유자(root) 권한을 얻어 비밀번호를 바꾼다.",
+      "difficulty": 3,
+      "lessonId": "lm1-permission",
+      "tags": [
+        "setuid"
+      ]
+    },
+    {
+      "id": "lm1x-us-04",
+      "type": "mcq",
+      "stem": "기존 그룹을 유지하면서 사용자 kim 을 dev 그룹에 추가하는 명령은?",
+      "choices": [
+        "usermod -G dev kim",
+        "usermod -aG dev kim",
+        "groupmod -A kim dev",
+        "gpasswd -d dev kim"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "-a 없이 -G 만 쓰면 기존 보조 그룹이 모두 대체되어 사라진다. 반드시 -aG 를 쓴다.",
+      "difficulty": 3,
+      "lessonId": "lm1-user",
+      "tags": [
+        "계정"
+      ]
+    },
+    {
+      "id": "lm1x-us-05",
+      "type": "mcq",
+      "stem": "사용자 계정과 홈 디렉터리를 함께 삭제하는 명령은?",
+      "choices": [
+        "userdel kim",
+        "userdel -r kim",
+        "usermod -d kim",
+        "deluser --keep kim"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "-r 을 붙여야 홈 디렉터리와 메일 스풀까지 삭제된다.",
+      "difficulty": 1,
+      "lessonId": "lm1-user",
+      "tags": [
+        "계정"
+      ]
+    },
+    {
+      "id": "lm1x-us-06",
+      "type": "mcq",
+      "stem": "특정 사용자의 로그인을 차단하는 방법으로 가장 적절한 것은?",
+      "choices": [
+        "홈 디렉터리 삭제",
+        "셸을 /sbin/nologin 으로 변경하거나 usermod -L 로 계정 잠금",
+        "UID 를 0 으로 변경",
+        "/etc/group 에서 제거"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "nologin 셸 지정은 로그인만 막고 서비스 계정 용도로 유지할 때 쓰며, usermod -L 은 shadow 의 암호 앞에 !를 붙여 잠근다.",
+      "difficulty": 2,
+      "lessonId": "lm1-user",
+      "tags": [
+        "계정"
+      ]
+    },
+    {
+      "id": "lm1x-us-07",
+      "type": "mcq",
+      "stem": "ls -l 결과에서 권한 문자열 끝에 '+' 가 붙어 있다면 무엇을 의미하는가?",
+      "choices": [
+        "setuid 설정",
+        "ACL 이 설정되어 있음",
+        "심볼릭 링크",
+        "압축 파일"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "ACL 이 적용된 파일·디렉터리는 권한 뒤에 +가 표시된다. getfacl 로 상세를 확인한다.",
+      "difficulty": 3,
+      "lessonId": "lm1-permission",
+      "tags": [
+        "ACL"
+      ]
+    },
+    {
+      "id": "lm1x-us-08",
+      "type": "mcq",
+      "stem": "root 사용자도 파일을 삭제·수정할 수 없게 만드는 명령은?",
+      "choices": [
+        "chmod 000 file",
+        "chattr +i file",
+        "chown nobody file",
+        "setfacl -b file"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "chattr +i(immutable)는 root 조차 수정·삭제·이름 변경을 못 하게 한다. 해제는 chattr -i.",
+      "difficulty": 3,
+      "lessonId": "lm1-permission",
+      "tags": [
+        "속성"
+      ]
+    },
+    {
+      "id": "lm1x-us-09",
+      "type": "mcq",
+      "stem": "/etc/shadow 파일의 3번째 필드가 의미하는 것은?",
+      "choices": [
+        "UID",
+        "마지막으로 비밀번호를 변경한 날(1970-01-01 기준 일수)",
+        "최대 사용 일수",
+        "계정 만료일"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "필드 순서는 계정:암호:최종변경일:최소:최대:경고:비활성:만료:예약이다. chage -l 로 사람이 읽기 쉬운 형태로 볼 수 있다.",
+      "difficulty": 3,
+      "lessonId": "lm1-user",
+      "tags": [
+        "계정파일"
+      ]
+    },
+    {
+      "id": "lm1x-us-10",
+      "type": "mcq",
+      "stem": "심볼릭 링크에 대한 설명으로 옳은 것은?",
+      "choices": [
+        "원본과 같은 inode 를 공유한다",
+        "디렉터리에는 만들 수 없다",
+        "파일시스템 경계를 넘을 수 있고 원본 삭제 시 깨진 링크가 된다",
+        "하드 링크보다 항상 빠르다"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "하드 링크가 같은 inode 를 공유하며 파일시스템 경계를 넘지 못하고 디렉터리에 만들 수 없다. 심볼릭 링크는 그 반대다.",
+      "difficulty": 2,
+      "lessonId": "lm1-permission",
+      "tags": [
+        "링크"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "chapterId": "lm2-storage",
+  "items": [
+    {
+      "id": "lm2-sg-q01",
+      "type": "order",
+      "stem": "새 디스크 /dev/sdb 를 /data 로 재부팅 후에도 유지되게 마운트하는 작업 순서를 나열하시오.",
+      "choices": [
+        "fdisk 로 파티션 생성 후 partprobe",
+        "mkfs.ext4 로 파일시스템 생성",
+        "blkid 로 UUID 확인 후 /etc/fstab 에 등록",
+        "mount -a 로 문법·마운트 검증"
+      ],
+      "answer": [0, 1, 2, 3],
+      "explanation": "fstab 문법이 틀린 채 재부팅하면 부팅이 실패해 응급 모드로 들어간다. mount -a 검증은 선택이 아니라 필수 절차이며 실기 감점 포인트이기도 하다.",
+      "difficulty": 3,
+      "lessonId": "lm2-storage",
+      "tags": ["마운트"]
+    },
+    {
+      "id": "lm2-sg-q02",
+      "type": "short",
+      "stem": "볼륨 그룹 vg_data 에 남은 공간을 모두 사용해 논리 볼륨 lv_app 을 생성하는 명령을 쓰시오.",
+      "answer": ["lvcreate -l 100%FREE -n lv_app vg_data", "lvcreate -l100%FREE -n lv_app vg_data", "lvcreate --extents 100%FREE --name lv_app vg_data"],
+      "explanation": "-L(대문자)은 100G 처럼 크기 단위, -l(소문자)은 익스텐트 개수나 비율을 받는다. 이 구분이 자주 혼동되며 실기에서 직접 묻는다.",
+      "difficulty": 3,
+      "lessonId": "lm2-storage",
+      "tags": ["LVM"]
+    },
+    {
+      "id": "lm2-sg-q03",
+      "type": "short",
+      "stem": "XFS 파일시스템으로 /app 에 마운트된 논리 볼륨을 확장한 뒤, 파일시스템 크기를 늘리는 명령을 쓰시오.",
+      "answer": ["xfs_growfs /app", "xfs_growfs -d /app"],
+      "explanation": "xfs_growfs 는 장치 경로가 아니라 마운트 포인트를 인자로 받는다는 점이 함정이다. ext4 는 반대로 resize2fs 에 장치 경로를 준다. lvextend -r 을 쓰면 이 단계가 자동 처리된다.",
+      "difficulty": 3,
+      "lessonId": "lm2-storage",
+      "tags": ["파일시스템확장"]
+    },
+    {
+      "id": "lm2-sg-q04",
+      "type": "mcq",
+      "stem": "ext4 논리 볼륨을 축소해야 할 때 올바른 순서는?",
+      "choices": [
+        "lvreduce 로 볼륨을 줄인 뒤 resize2fs 실행",
+        "언마운트 → resize2fs 로 파일시스템을 먼저 줄임 → lvreduce 로 볼륨 축소",
+        "마운트한 상태로 lvreduce 만 실행",
+        "XFS 로 변환 후 축소"
+      ],
+      "answer": [1],
+      "explanation": "볼륨을 먼저 줄이면 파일시스템 데이터가 잘려 나가 복구 불가능한 손상이 발생한다. 반드시 파일시스템 → 볼륨 순서이며, XFS 는 축소 자체가 불가능하다.",
+      "difficulty": 4,
+      "lessonId": "lm2-storage",
+      "tags": ["LVM"]
+    },
+    {
+      "id": "lm2-sg-q05",
+      "type": "short",
+      "stem": "디스크 3 개로 소프트웨어 RAID 5 배열 /dev/md0 을 생성하는 mdadm 명령을 쓰시오. (장치는 /dev/sdb1, /dev/sdc1, /dev/sdd1)",
+      "answer": ["mdadm --create /dev/md0 --level=5 --raid-devices=3 /dev/sdb1 /dev/sdc1 /dev/sdd1", "mdadm --create /dev/md0 --level=5 --raid-devices=3 /dev/sd{b,c,d}1", "mdadm -C /dev/md0 -l 5 -n 3 /dev/sdb1 /dev/sdc1 /dev/sdd1"],
+      "explanation": "생성 후 `mdadm --detail --scan >> /etc/mdadm.conf` 로 설정을 저장하지 않으면 재부팅 시 배열이 자동 조립되지 않는다. 동기화 진행률은 cat /proc/mdstat 로 확인한다.",
+      "difficulty": 3,
+      "lessonId": "lm2-storage",
+      "tags": ["RAID"]
+    },
+    {
+      "id": "lm2-sg-q06",
+      "type": "order",
+      "stem": "/home 파티션에 사용자 디스크 쿼터를 적용하는 작업 순서를 나열하시오.",
+      "choices": [
+        "/etc/fstab 의 /home 항목 옵션에 usrquota 추가 후 재마운트",
+        "quotacheck -avugm 으로 쿼터 DB 생성",
+        "quotaon -avug 로 쿼터 활성화",
+        "edquota 또는 setquota 로 사용자별 soft/hard 한도 지정"
+      ],
+      "answer": [0, 1, 2, 3],
+      "explanation": "fstab 옵션 없이는 quotacheck 가 실패한다. soft 는 유예기간 동안 초과를 허용하고 hard 는 즉시 차단하며, 유예기간은 edquota -t 로 조정한다.",
+      "difficulty": 3,
+      "lessonId": "lm2-storage",
+      "tags": ["쿼터"]
+    },
+    {
+      "id": "lm2-sg-q07",
+      "type": "short",
+      "stem": "2GB 크기의 스왑 파일 /swapfile 을 만들어 활성화하는 명령을 순서대로 쓰시오. (dd 이후 단계)",
+      "answer": ["chmod 600 /swapfile; mkswap /swapfile; swapon /swapfile", "mkswap /swapfile; swapon /swapfile", "chmod 600 /swapfile mkswap /swapfile swapon /swapfile"],
+      "explanation": "권한을 600 으로 제한하지 않으면 mkswap 이 보안 경고를 낸다. 재부팅 후에도 유지하려면 /etc/fstab 에 `/swapfile swap swap defaults 0 0` 을 추가해야 하며, 확인은 free -h 나 swapon -s 로 한다.",
+      "difficulty": 3,
+      "lessonId": "lm2-storage",
+      "tags": ["스왑"]
+    },
+    {
+      "id": "lm2-sg-q08",
+      "type": "mcq",
+      "stem": "LVM 스냅샷을 이용해 백업할 때 주의할 점은?",
+      "choices": [
+        "스냅샷은 원본 전체를 복사하므로 같은 크기의 공간이 필요하다",
+        "CoW 방식이라 변경분만 저장하므로, 백업 중 원본 변경량이 스냅샷 크기를 초과하면 스냅샷이 무효화된다",
+        "스냅샷은 영구 보관용이므로 삭제하면 안 된다",
+        "스냅샷은 쓰기 전용으로만 마운트된다"
+      ],
+      "answer": [1],
+      "explanation": "스냅샷 크기는 백업 소요 시간 동안의 예상 변경량 기준으로 잡는다. 오래 유지하면 성능이 저하되고 무효화 위험이 커지므로 백업이 끝나면 즉시 lvremove 하는 것이 원칙이다.",
+      "difficulty": 4,
+      "lessonId": "lm2-storage",
+      "tags": ["스냅샷"]
+    }
+  ]
+}

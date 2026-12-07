@@ -1,0 +1,904 @@
+{
+ "items": [
+  {
+   "id": "sdc-tk-q01",
+   "type": "assemble",
+   "lang": "python",
+   "stem": "### [TK-01] 알파-베타 필터 — 거리·거리변화율 추정\n\n> **상황** 감시 레이다가 표적까지의 거리를 `dt` 초마다 측정한다. 측정값은 잡음이 크다. 그래서 **알파-베타 필터** 로 거리 `x` 와 접근 속도 `v` 를 부드럽게 추정한다. 칼만 필터의 이득을 상수로 고정한 단순형이다. 탑재 장비에서 여전히 많이 쓴다.\n\n**한 스텝**\n1. 예측: `x_pred = x + v·dt`\n2. 잔차: `r = z − x_pred` (측정 − 예측)\n3. 위치 갱신: `x = x_pred + α·r`\n4. 속도 갱신: `v = v + (β / dt)·r`\n\n**요구사항**\n- **REQ-1** 측정마다 갱신 후 `[round(x, 2), round(v, 2)]` 를 기록해 리스트로 반환한다.\n- **REQ-2** `dt` 는 1 이 아닐 수 있다.",
+   "template": "def alpha_beta(zs, dt, alpha, beta, x0, v0):\n    x, v = x0, v0\n    out = []\n    for z in zs:\n        x_pred = {{1}}\n        r = {{2}}\n        x = {{3}}\n        v = {{4}}\n        out.append([round(x, 2), round(v, 2)])\n    return out\n",
+   "tiles": [
+    "x + v * dt",
+    "z - x_pred",
+    "x_pred + alpha * r",
+    "v + (beta / dt) * r",
+    "x + v",
+    "x_pred - z",
+    "x + alpha * r",
+    "v + beta * r",
+    "v + beta * dt * r"
+   ],
+   "answer": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "entry": "alpha_beta",
+   "tests": [
+    {
+     "name": "접근 표적 dt=0.5",
+     "args": [
+      [
+       99.0,
+       97.6,
+       96.9,
+       95.2,
+       94.8
+      ],
+      0.5,
+      0.5,
+      0.1,
+      100.0,
+      -2.0
+     ],
+     "expect": [
+      [
+       99.0,
+       -2.0
+      ],
+      [
+       97.8,
+       -2.08
+      ],
+      [
+       96.83,
+       -2.05
+      ],
+      [
+       95.5,
+       -2.17
+      ],
+      [
+       94.61,
+       -2.1
+      ]
+     ]
+    },
+    {
+     "name": "정지 표적",
+     "args": [
+      [
+       50.0,
+       50.0,
+       50.0
+      ],
+      2.0,
+      0.6,
+      0.2,
+      50.0,
+      0.0
+     ],
+     "expect": [
+      [
+       50.0,
+       0.0
+      ],
+      [
+       50.0,
+       0.0
+      ],
+      [
+       50.0,
+       0.0
+      ]
+     ]
+    },
+    {
+     "name": "잡음 섞인 이탈 표적 dt=0.1",
+     "args": [
+      [
+       10.2,
+       10.5,
+       10.9,
+       11.0,
+       11.6,
+       11.8
+      ],
+      0.1,
+      0.4,
+      0.05,
+      10.0,
+      3.0
+     ],
+     "expect": [
+      [
+       10.26,
+       2.95
+      ],
+      [
+       10.53,
+       2.92
+      ],
+      [
+       10.86,
+       2.96
+      ],
+      [
+       11.09,
+       2.88
+      ],
+      [
+       11.47,
+       2.99
+      ],
+      [
+       11.78,
+       3.01
+      ]
+     ]
+    },
+    {
+     "name": "측정 없음",
+     "args": [
+      [],
+      1.0,
+      0.5,
+      0.1,
+      0.0,
+      0.0
+     ],
+     "expect": []
+    }
+   ],
+   "explanation": "- 갱신은 **예측값** 기준이다(`x_pred + α·r`). 이전 추정값 `x` 에 더하면 속도를 무시한 셈이 된다. 움직이는 표적을 항상 뒤쫓는 **지연(lag)** 이 생긴다.\n- 잔차는 `측정 − 예측`. 부호를 뒤집으면 필터가 측정과 반대 방향으로 움직여 발산한다.\n- 속도 이득은 `β / dt` 다. `dt = 1` 일 때만 `β·r` 와 같다. 레이다 주사 주기가 바뀌는 장비(예: 모드에 따라 0.5초/2초)에서 `dt` 를 빼먹으면 모드를 바꾸는 순간 추적이 흔들린다.",
+   "difficulty": 2,
+   "lessonId": "sdc-track-brief"
+  },
+  {
+   "id": "sdc-tk-q02",
+   "type": "fillin",
+   "lang": "python",
+   "stem": "### [TK-02] 1차원 칼만 필터 — 측정 누락 포함\n\n> **상황** 위성 자세 센서의 한 축 각도를 칼만 필터로 거른다. 가끔 측정이 오지 않는다(`None`). 그때는 **예측만** 하고 갱신은 건너뛴다.\n\n**한 스텝 (상수 모델)**\n- 예측: 상태 `x` 는 그대로, 불확실성 `P ← P + Q`\n- 갱신(측정 `z` 가 있을 때만): `K = P / (P + R)`, `x ← x + K(z − x)`, `P ← (1 − K)P`\n\n**요구사항**\n- **REQ-1** 매 스텝 `round(x, 3)` 을 기록해 리스트로 반환한다.\n- **REQ-2** `z` 가 `None` 이면 예측 단계만 수행한다.",
+   "template": "def kalman_1d(zs, x0, p0, q, r):\n    x, p = x0, p0\n    out = []\n    for z in zs:\n        p = {{1}}\n        if z is not None:\n            k = {{2}}\n            x = {{3}}\n            p = {{4}}\n        out.append(round(x, 3))\n    return out\n",
+   "answer": [
+    [
+     "p + q",
+     "q + p"
+    ],
+    [
+     "p / (p + r)",
+     "p / (r + p)"
+    ],
+    [
+     "x + k * (z - x)",
+     "x + (z - x) * k"
+    ],
+    [
+     "(1 - k) * p",
+     "p * (1 - k)",
+     "p - k * p"
+    ]
+   ],
+   "entry": "kalman_1d",
+   "tests": [
+    {
+     "name": "기본",
+     "args": [
+      [
+       1.2,
+       0.9,
+       1.1,
+       1.0
+      ],
+      0.0,
+      1.0,
+      0.01,
+      0.1
+     ],
+     "expect": [
+      1.092,
+      0.995,
+      1.035,
+      1.024
+     ]
+    },
+    {
+     "name": "측정 누락",
+     "args": [
+      [
+       2.0,
+       null,
+       null,
+       2.2
+      ],
+      0.0,
+      1.0,
+      0.05,
+      0.2
+     ],
+     "expect": [
+      1.68,
+      1.68,
+      1.68,
+      1.999
+     ]
+    },
+    {
+     "name": "측정 잡음이 매우 큼 (R 큼)",
+     "args": [
+      [
+       10.0,
+       10.0
+      ],
+      0.0,
+      1.0,
+      0.0,
+      1000.0
+     ],
+     "expect": [
+      0.01,
+      0.02
+     ]
+    },
+    {
+     "name": "측정을 완전히 믿음 (R=0)",
+     "args": [
+      [
+       3.0,
+       4.0
+      ],
+      0.0,
+      1.0,
+      0.01,
+      0.0
+     ],
+     "expect": [
+      3.0,
+      4.0
+     ]
+    }
+   ],
+   "explanation": "- **칼만 이득** `K = P/(P+R)` 은 \"예측과 측정 중 어느 쪽을 믿을지\" 다. 측정 잡음 `R` 이 크면 K → 0 이라 측정을 거의 무시한다. `R = 0` 이면 K = 1 이라 측정을 그대로 쓴다(테스트 4).\n- 측정이 없을 때도 `P ← P + Q` 는 해야 한다. 그래야 시간이 갈수록 불확실성이 커지고, 다음 측정이 오면 더 크게 반영된다. 누락 구간에서 P 를 그대로 두면 측정이 돌아와도 필터가 느리게 따라간다.\n- 실제 시스템은 상태가 벡터(위치·속도…)이고 P 가 행렬이다. 식의 구조는 똑같다(`K = P Hᵀ (H P Hᵀ + R)⁻¹`).",
+   "difficulty": 2,
+   "lessonId": "sdc-track-brief"
+  },
+  {
+   "id": "sdc-tk-q03",
+   "type": "assemble",
+   "lang": "python",
+   "stem": "### [TK-03] 트랙 확정·삭제 — M-of-N 규칙\n\n> **상황** 레이다 추적기는 잡음 때문에 가짜 트랙을 계속 만든다. 운용 규칙은 이렇다.\n\n**요구사항**\n- **REQ-1** 새 트랙은 `\"TENTATIVE\"`(가확정) 상태로 시작한다.\n- **REQ-2** **최근 `n` 번 주사(scan) 중 `m` 번 이상** 탐지(hit)되면 `\"CONFIRMED\"` 로 바뀐다.\n- **REQ-3** 상태와 관계없이 **연속 `k` 번** 놓치면(miss) `\"DELETED\"`. 삭제된 트랙은 다시 살아나지 않는다.\n- **REQ-4** `hits` 는 주사마다 탐지 여부(`True/False`) 리스트다. 주사마다 갱신 후 상태를 기록해 반환한다.",
+   "template": "from collections import deque\n\n\ndef track_states(hits, m, n, k):\n    window = {{1}}\n    state = \"TENTATIVE\"\n    misses = 0\n    out = []\n    for h in hits:\n        window.append(h)\n        misses = {{2}}\n        if state == \"TENTATIVE\" and {{3}}:\n            state = \"CONFIRMED\"\n        if state != \"DELETED\" and {{4}}:\n            state = \"DELETED\"\n        out.append(state)\n    return out\n",
+   "tiles": [
+    "deque(maxlen=n)",
+    "0 if h else misses + 1",
+    "sum(window) >= m",
+    "misses >= k",
+    "deque()",
+    "misses + 1",
+    "len(window) >= m",
+    "misses > k",
+    "sum(window) == n"
+   ],
+   "answer": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "entry": "track_states",
+   "tests": [
+    {
+     "name": "2-of-3 확정",
+     "args": [
+      [
+       true,
+       false,
+       true,
+       true
+      ],
+      2,
+      3,
+      3
+     ],
+     "expect": [
+      "TENTATIVE",
+      "TENTATIVE",
+      "CONFIRMED",
+      "CONFIRMED"
+     ]
+    },
+    {
+     "name": "오래된 hit 는 창 밖으로",
+     "args": [
+      [
+       true,
+       false,
+       false,
+       true,
+       false,
+       false
+      ],
+      2,
+      3,
+      5
+     ],
+     "expect": [
+      "TENTATIVE",
+      "TENTATIVE",
+      "TENTATIVE",
+      "TENTATIVE",
+      "TENTATIVE",
+      "TENTATIVE"
+     ]
+    },
+    {
+     "name": "확정 후 연속 누락으로 삭제",
+     "args": [
+      [
+       true,
+       true,
+       false,
+       false,
+       false,
+       true
+      ],
+      2,
+      3,
+      3
+     ],
+     "expect": [
+      "TENTATIVE",
+      "CONFIRMED",
+      "CONFIRMED",
+      "CONFIRMED",
+      "DELETED",
+      "DELETED"
+     ]
+    },
+    {
+     "name": "가확정 상태에서 삭제",
+     "args": [
+      [
+       true,
+       false,
+       false
+      ],
+      3,
+      4,
+      2
+     ],
+     "expect": [
+      "TENTATIVE",
+      "TENTATIVE",
+      "DELETED"
+     ]
+    },
+    {
+     "name": "누락이 끊기면 카운트 초기화",
+     "args": [
+      [
+       true,
+       false,
+       true,
+       false,
+       true,
+       false
+      ],
+      4,
+      6,
+      2
+     ],
+     "expect": [
+      "TENTATIVE",
+      "TENTATIVE",
+      "TENTATIVE",
+      "TENTATIVE",
+      "TENTATIVE",
+      "TENTATIVE"
+     ]
+    }
+   ],
+   "explanation": "- **`deque(maxlen=n)`** 은 길이가 n 을 넘으면 가장 오래된 것을 자동으로 버린다. 슬라이딩 윈도우에 딱 맞는 자료구조다. `deque()` 로 두면 처음부터의 hit 를 다 세서, 띄엄띄엄 잡힌 잡음도 결국 확정된다(테스트 2).\n- hit 수는 `sum(window)`(True=1). `len(window)` 는 주사 횟수라 hit 와 무관하다.\n- 연속 누락은 hit 가 오면 0 으로 돌아가야 한다. 그냥 `misses + 1` 이면 \"누적 누락\" 이 되어 오래 추적한 트랙일수록 삭제되기 쉬워진다.\n- M-of-N 의 m, n, k 는 **오경보율 vs 확정 지연** 의 절충이다. 실무에서는 표적 유형·레이다 모드별로 다른 값을 쓴다.",
+   "difficulty": 2,
+   "lessonId": "sdc-track-brief"
+  },
+  {
+   "id": "sdc-tk-q04",
+   "type": "fillin",
+   "lang": "python",
+   "stem": "### [TK-04] 레이다 극좌표 → 동-북(ENU) 평면 좌표\n\n> **상황** 레이다는 표적을 **거리(range)** 와 **방위각(azimuth)** 으로 준다. 방위각은 **진북 0°, 시계 방향** 으로 잰다(동쪽 90°). 지도 화면은 x = 동쪽, y = 북쪽 평면 좌표를 쓴다.\n\n**요구사항**\n- **REQ-1** `x = range·sin(az)`, `y = range·cos(az)`. 수학 교과서(x 축 0°, 반시계)와 **sin/cos 자리가 반대** 다.\n- **REQ-2** 평면 좌표에서 방위각을 다시 계산해 0 이상 360 미만으로 함께 반환한다(검산용).\n- **REQ-3** 반환: `[round(x, 3), round(y, 3), round(방위각, 1)]`. 방위각은 반올림 전 x, y 로 계산한다.",
+   "template": "import math\n\n\ndef polar_to_enu(range_km, az_deg):\n    a = {{1}}\n    x = {{2}}\n    y = {{3}}\n    bearing = {{4}}\n    return [round(x, 3), round(y, 3), round(bearing, 1)]\n",
+   "answer": [
+    "math.radians(az_deg)",
+    [
+     "range_km * math.sin(a)",
+     "math.sin(a) * range_km"
+    ],
+    [
+     "range_km * math.cos(a)",
+     "math.cos(a) * range_km"
+    ],
+    [
+     "math.degrees(math.atan2(x, y)) % 360",
+     "(math.degrees(math.atan2(x, y)) + 360) % 360"
+    ]
+   ],
+   "entry": "polar_to_enu",
+   "tests": [
+    {
+     "name": "정북 10 km",
+     "args": [
+      10.0,
+      0.0
+     ],
+     "expect": [
+      0.0,
+      10.0,
+      0.0
+     ]
+    },
+    {
+     "name": "정동 10 km",
+     "args": [
+      10.0,
+      90.0
+     ],
+     "expect": [
+      10.0,
+      0.0,
+      90.0
+     ]
+    },
+    {
+     "name": "남서 45°",
+     "args": [
+      20.0,
+      225.0
+     ],
+     "expect": [
+      -14.142,
+      -14.142,
+      225.0
+     ]
+    },
+    {
+     "name": "북서 (방위각 315°)",
+     "args": [
+      5.0,
+      315.0
+     ],
+     "expect": [
+      -3.536,
+      3.536,
+      315.0
+     ]
+    },
+    {
+     "name": "360° 넘는 입력",
+     "args": [
+      8.0,
+      370.0
+     ],
+     "expect": [
+      1.389,
+      7.878,
+      10.0
+     ]
+    }
+   ],
+   "explanation": "- 항법·레이다 방위각은 **북쪽 기준 시계 방향** 이다. 그래서 동쪽 성분이 sin, 북쪽 성분이 cos 다. 수학식 습관대로 `x = r·cos` 로 쓰면 표적이 **북동-남서 대각선으로 반사된** 위치에 찍힌다. 에러 없이 틀리는 가장 위험한 유형이다.\n- 역변환도 순서가 바뀐다: `atan2(x, y)` (동, 북 순). `atan2` 는 −180~180 을 돌려주므로 `% 360` 으로 0~360 으로 바꾼다.\n- 정북·정동처럼 **답을 머리로 아는 입력** 을 테스트에 꼭 넣는다. 좌표계 실수는 이런 테스트로만 잡힌다.",
+   "difficulty": 1,
+   "lessonId": "sdc-track-brief"
+  },
+  {
+   "id": "sdc-tk-q05",
+   "type": "code",
+   "lang": "python",
+   "entry": "associate",
+   "stem": "### [TK-05] 게이트 기반 최근접 데이터 연관\n\n> **상황** 다중표적 추적기는 매 주사마다 \"이번 측정은 어느 트랙 것인가\"를 정해야 한다(데이터 연관). 가장 단순하면서 실전에서 쓰는 방법은 **게이트 + 전역 최근접 그리디** 다.\n\n**요구사항**\n- **REQ-1** `tracks` 는 예측 위치 `[x, y]` 리스트, `meas` 는 측정 위치 `[x, y]` 리스트다.\n- **REQ-2** 유클리드 거리가 `gate` **이하** 인 (트랙, 측정) 쌍만 후보가 된다.\n- **REQ-3** 후보를 `(거리, 트랙 인덱스, 측정 인덱스)` 오름차순으로 정렬한다. 트랙과 측정이 둘 다 아직 안 쓰인 쌍만 차례로 확정한다. 트랙 하나에 측정 하나만 붙는다.\n- **REQ-4** 반환: `{\"pairs\": [[트랙, 측정], ...] (트랙 오름차순), \"new\": [트랙에 안 붙은 측정 인덱스 오름차순], \"missed\": [측정을 못 받은 트랙 인덱스 오름차순]}`.",
+   "starter": "import math\n\n\ndef associate(tracks, meas, gate):\n    # TODO\n    return {\"pairs\": [], \"new\": [], \"missed\": []}\n",
+   "model": "import math\n\n\ndef associate(tracks, meas, gate):\n    cand = []\n    for i, t in enumerate(tracks):\n        for j, z in enumerate(meas):\n            d = math.dist(t, z)\n            if d <= gate:\n                cand.append((d, i, j))\n    cand.sort()\n    used_t, used_m, pairs = set(), set(), []\n    for d, i, j in cand:\n        if i in used_t or j in used_m:\n            continue\n        used_t.add(i)\n        used_m.add(j)\n        pairs.append([i, j])\n    pairs.sort()\n    return {\n        \"pairs\": pairs,\n        \"new\": [j for j in range(len(meas)) if j not in used_m],\n        \"missed\": [i for i in range(len(tracks)) if i not in used_t],\n    }\n",
+   "tests": [
+    {
+     "name": "기본",
+     "args": [
+      [
+       [
+        0,
+        0
+       ],
+       [
+        10,
+        0
+       ]
+      ],
+      [
+       [
+        0.5,
+        0.2
+       ],
+       [
+        9.0,
+        0.5
+       ],
+       [
+        30,
+        30
+       ]
+      ],
+      2.0
+     ],
+     "expect": {
+      "pairs": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        1
+       ]
+      ],
+      "new": [
+       2
+      ],
+      "missed": []
+     }
+    },
+    {
+     "name": "트랙별 최근접보다 전역 최근접",
+     "args": [
+      [
+       [
+        0,
+        0
+       ],
+       [
+        3,
+        0
+       ]
+      ],
+      [
+       [
+        2,
+        0
+       ]
+      ],
+      3.0
+     ],
+     "expect": {
+      "pairs": [
+       [
+        1,
+        0
+       ]
+      ],
+      "new": [],
+      "missed": [
+       0
+      ]
+     }
+    },
+    {
+     "name": "교차하는 두 표적",
+     "args": [
+      [
+       [
+        0,
+        0
+       ],
+       [
+        2,
+        0
+       ]
+      ],
+      [
+       [
+        1.2,
+        0
+       ],
+       [
+        0.9,
+        0
+       ]
+      ],
+      1.5
+     ],
+     "expect": {
+      "pairs": [
+       [
+        0,
+        1
+       ],
+       [
+        1,
+        0
+       ]
+      ],
+      "new": [],
+      "missed": []
+     }
+    },
+    {
+     "name": "게이트 경계는 포함",
+     "args": [
+      [
+       [
+        0,
+        0
+       ]
+      ],
+      [
+       [
+        3,
+        4
+       ]
+      ],
+      5.0
+     ],
+     "expect": {
+      "pairs": [
+       [
+        0,
+        0
+       ]
+      ],
+      "new": [],
+      "missed": []
+     }
+    },
+    {
+     "name": "측정 없음",
+     "args": [
+      [
+       [
+        0,
+        0
+       ],
+       [
+        5,
+        5
+       ]
+      ],
+      [],
+      1.0
+     ],
+     "expect": {
+      "pairs": [],
+      "new": [],
+      "missed": [
+       0,
+       1
+      ]
+     }
+    },
+    {
+     "name": "트랙 없음 → 전부 새 트랙 후보",
+     "args": [
+      [],
+      [
+       [
+        1,
+        1
+       ],
+       [
+        2,
+        2
+       ]
+      ],
+      1.0
+     ],
+     "expect": {
+      "pairs": [],
+      "new": [
+       0,
+       1
+      ],
+      "missed": []
+     }
+    }
+   ],
+   "explanation": "- 트랙마다 순서대로 \"가장 가까운 측정\"을 가져가면, 먼저 처리한 트랙이 다른 트랙의 진짜 측정을 빼앗는다(테스트 2). **모든 쌍을 거리순으로 정렬한 뒤** 확정하면 순서 의존성이 사라진다.\n- 게이트는 연산량을 줄이고, 멀리 떨어진 잡음이 트랙에 붙는 것을 막는다. 게이트 밖 측정은 `new`(새 트랙 후보)로 넘긴다.\n- 실전 추적기는 유클리드 거리 대신 **마할라노비스 거리**(공분산으로 정규화)를 쓰고, 최적 할당(헝가리안 알고리즘)이나 확률적 연관(JPDA)으로 확장한다. 구조는 이 함수와 같다.",
+   "difficulty": 3,
+   "lessonId": "sdc-track-brief"
+  },
+  {
+   "id": "sdc-tk-q06",
+   "type": "code",
+   "lang": "python",
+   "entry": "rank_targets",
+   "stem": "### [TK-06] 최근접 접근점(CPA) 기반 표적 표시 우선순위\n\n> **상황** 해상 감시 체계의 표적 목록을 운용자가 봐야 할 순서로 정렬한다. 자함(원점) 기준 상대 위치 `pos = [x, y]`(km), 상대 속도 `vel = [vx, vy]`(km/분)가 주어진다.\n\n**CPA 계산**\n- 시간 `t` 후 상대 위치: `pos + vel·t`\n- 가장 가까워지는 시각 `t_cpa = −(pos·vel) / |vel|²`. **음수면 0**(이미 멀어지는 중). `|vel| = 0` 이면 0.\n- 그때 거리 `d_cpa = |pos + vel·t_cpa|`\n\n**요구사항**\n- **REQ-1** `d_cpa < danger_km` 인 표적이 **위험군** 이다. 위험군은 `t_cpa` 오름차순(빨리 닥치는 순)으로 앞에 둔다.\n- **REQ-2** 나머지는 **현재 거리** `|pos|` 오름차순으로 뒤에 둔다.\n- **REQ-3** 어느 그룹이든 값이 같으면 `id` 사전순.\n- **REQ-4** 반환: `[{\"id\", \"t_cpa\": round(·,1), \"d_cpa\": round(·,2), \"danger\": bool}, ...]`. 정렬은 반올림 전 값으로 한다.",
+   "starter": "import math\n\n\ndef rank_targets(targets, danger_km):\n    # targets: [{\"id\", \"pos\": [x, y], \"vel\": [vx, vy]}]\n    # TODO\n    return []\n",
+   "model": "import math\n\n\ndef rank_targets(targets, danger_km):\n    rows = []\n    for t in targets:\n        (x, y), (vx, vy) = t[\"pos\"], t[\"vel\"]\n        v2 = vx * vx + vy * vy\n        tc = max(0.0, -(x * vx + y * vy) / v2) if v2 > 0 else 0.0\n        d = math.hypot(x + vx * tc, y + vy * tc)\n        danger = d < danger_km\n        key = (0, tc, t[\"id\"]) if danger else (1, math.hypot(x, y), t[\"id\"])\n        rows.append((key, {\"id\": t[\"id\"], \"t_cpa\": round(tc, 1), \"d_cpa\": round(d, 2), \"danger\": danger}))\n    rows.sort(key=lambda r: r[0])\n    return [r[1] for r in rows]\n",
+   "tests": [
+    {
+     "name": "기본 정렬",
+     "args": [
+      [
+       {
+        "id": "T1",
+        "pos": [
+         10,
+         0
+        ],
+        "vel": [
+         -0.5,
+         0
+        ]
+       },
+       {
+        "id": "T2",
+        "pos": [
+         3,
+         4
+        ],
+        "vel": [
+         0.3,
+         0.4
+        ]
+       },
+       {
+        "id": "T3",
+        "pos": [
+         0,
+         8
+        ],
+        "vel": [
+         0.1,
+         -0.4
+        ]
+       },
+       {
+        "id": "T4",
+        "pos": [
+         2,
+         1
+        ],
+        "vel": [
+         0,
+         0
+        ]
+       }
+      ],
+      2.0
+     ],
+     "expect": [
+      {
+       "id": "T3",
+       "t_cpa": 18.8,
+       "d_cpa": 1.94,
+       "danger": true
+      },
+      {
+       "id": "T1",
+       "t_cpa": 20.0,
+       "d_cpa": 0.0,
+       "danger": true
+      },
+      {
+       "id": "T4",
+       "t_cpa": 0.0,
+       "d_cpa": 2.24,
+       "danger": false
+      },
+      {
+       "id": "T2",
+       "t_cpa": 0.0,
+       "d_cpa": 5.0,
+       "danger": false
+      }
+     ]
+    },
+    {
+     "name": "이미 멀어지는 표적은 t_cpa=0",
+     "args": [
+      [
+       {
+        "id": "A",
+        "pos": [
+         1,
+         1
+        ],
+        "vel": [
+         1,
+         1
+        ]
+       }
+      ],
+      0.5
+     ],
+     "expect": [
+      {
+       "id": "A",
+       "t_cpa": 0.0,
+       "d_cpa": 1.41,
+       "danger": false
+      }
+     ]
+    },
+    {
+     "name": "위험군 동시각은 id 순",
+     "args": [
+      [
+       {
+        "id": "B",
+        "pos": [
+         5,
+         0
+        ],
+        "vel": [
+         -1,
+         0
+        ]
+       },
+       {
+        "id": "A",
+        "pos": [
+         0,
+         5
+        ],
+        "vel": [
+         0,
+         -1
+        ]
+       }
+      ],
+      1.0
+     ],
+     "expect": [
+      {
+       "id": "A",
+       "t_cpa": 5.0,
+       "d_cpa": 0.0,
+       "danger": true
+      },
+      {
+       "id": "B",
+       "t_cpa": 5.0,
+       "d_cpa": 0.0,
+       "danger": true
+      }
+     ]
+    },
+    {
+     "name": "정지 표적은 현재 위치가 CPA",
+     "args": [
+      [
+       {
+        "id": "S",
+        "pos": [
+         0.3,
+         0.4
+        ],
+        "vel": [
+         0,
+         0
+        ]
+       }
+      ],
+      1.0
+     ],
+     "expect": [
+      {
+       "id": "S",
+       "t_cpa": 0.0,
+       "d_cpa": 0.5,
+       "danger": true
+      }
+     ]
+    },
+    {
+     "name": "빈 목록",
+     "args": [
+      [],
+      1.0
+     ],
+     "expect": []
+    }
+   ],
+   "explanation": "- CPA 식은 `|pos + vel·t|²` 를 t 로 미분해 0 으로 놓으면 나온다. 이 값이 음수면 최근접 시점이 이미 지났다는 뜻이라 0 으로 자른다. 자르지 않으면 \"과거에 가까웠던\" 표적이 위험군에 들어간다.\n- 정렬 키를 `(그룹, 값, id)` 튜플로 만들면 여러 기준 정렬을 한 번에 할 수 있다. 그룹마다 다른 기준(위험군은 시간, 나머지는 거리)을 쓰는 것도 이 방식이 깔끔하다.\n- **반올림은 표시에만** 쓴다. 반올림한 값으로 정렬하면 같은 값이 생겨 순서가 id 로 바뀐다. 운용자에게 덜 위험한 표적이 위에 보일 수 있다.",
+   "difficulty": 3,
+   "lessonId": "sdc-track-brief"
+  }
+ ]
+}

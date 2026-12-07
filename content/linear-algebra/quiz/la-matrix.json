@@ -1,0 +1,85 @@
+{
+  "chapterId": "la-matrix",
+  "items": [
+    {
+      "id": "la-m-q01",
+      "type": "mcq",
+      "stem": "$A\\mathbf{x}$ 에 대한 설명 중 가장 정확한 것은?",
+      "choices": [
+        "$A$ 의 **행**들의 선형결합이며 계수는 $\\mathbf{x}$ 의 성분이다",
+        "$A$ 의 **열**들의 선형결합이며 계수는 $\\mathbf{x}$ 의 성분이다",
+        "$\\mathbf{x}$ 의 성분들의 선형결합이며 계수는 $A$ 의 행렬식이다",
+        "$A$ 와 $\\mathbf{x}$ 의 내적이다"
+      ],
+      "answer": [1],
+      "explanation": "$A\\mathbf{x} = x_1\\mathbf{a}_1 + \\cdots + x_n\\mathbf{a}_n$ 으로, $A$ 의 열들을 $\\mathbf{x}$ 의 성분으로 가중합한 것이다. 이 한 문장에서 '해가 존재한다 ⟺ $\\mathbf{b}$ 가 열공간에 있다'가 즉시 따라나온다.",
+      "difficulty": 1,
+      "lessonId": "la-matmul",
+      "tags": ["행렬곱", "열공간"]
+    },
+    {
+      "id": "la-m-q02",
+      "type": "mcq",
+      "stem": "$A$ 는 $3\\times5$, $B$ 는 $5\\times4$ 이고 $\\text{rank}(A)=2$, $\\text{rank}(B)=4$ 이다. $\\text{rank}(AB)$ 의 최댓값은?",
+      "choices": ["2", "3", "4", "5"],
+      "answer": [0],
+      "explanation": "$\\text{rank}(AB) \\le \\min(\\text{rank}A, \\text{rank}B) = \\min(2,4) = 2$. 열 관점에서 $AB$ 의 모든 열은 $A$ 의 열공간 안에 있으므로 $\\text{rank}(AB)\\le\\text{rank}(A)$ 이고, 행 관점에서 $\\text{rank}(AB)\\le\\text{rank}(B)$ 다.",
+      "difficulty": 2,
+      "lessonId": "la-matmul",
+      "tags": ["rank", "행렬곱"]
+    },
+    {
+      "id": "la-m-q03",
+      "type": "mcq",
+      "stem": "$xy$평면에서 $x$축에 대한 대칭이동을 나타내는 행렬은?",
+      "choices": [
+        "$\\begin{bmatrix} 1 & 0 \\\\ 0 & 1\\end{bmatrix}$",
+        "$\\begin{bmatrix} 1 & 0 \\\\ 0 & -1\\end{bmatrix}$",
+        "$\\begin{bmatrix} -1 & 0 \\\\ 0 & 1\\end{bmatrix}$",
+        "$\\begin{bmatrix} 0 & 1 \\\\ 1 & 0\\end{bmatrix}$"
+      ],
+      "answer": [1],
+      "explanation": "기저벡터가 어디로 가는지 보면 된다. $x$축 대칭에서 $\\mathbf{e}_1=(1,0)\\mapsto(1,0)$, $\\mathbf{e}_2=(0,1)\\mapsto(0,-1)$ 이므로 두 결과를 열로 세우면 $\\text{diag}(1,-1)$ 이다. ③은 $y$축 대칭, ④는 $y=x$ 대칭이다.",
+      "difficulty": 2,
+      "lessonId": "la-matmul",
+      "tags": ["선형사상"]
+    },
+    {
+      "id": "la-m-q04",
+      "type": "mcq",
+      "stem": "행렬곱에서 $AB \\ne BA$ 인 근본적인 이유로 가장 적절한 것은?",
+      "choices": [
+        "행렬의 크기가 달라서",
+        "행렬곱이 함수 합성이고, 합성 순서가 바뀌면 다른 사상이 되기 때문",
+        "행렬식이 곱셈에 대해 보존되지 않기 때문",
+        "부동소수점 오차 때문"
+      ],
+      "answer": [1],
+      "explanation": "$(AB)\\mathbf{x} = A(B\\mathbf{x})$ 이므로 행렬곱은 합성 $A\\circ B$ 다. '회전 후 늘이기'와 '늘인 후 회전'이 다르듯 순서가 결과를 바꾼다. 참고로 합성은 결합적이므로 $(AB)C=A(BC)$ 는 항상 성립한다.",
+      "difficulty": 2,
+      "lessonId": "la-matmul",
+      "tags": ["행렬곱", "선형사상"]
+    },
+    {
+      "id": "la-m-q05",
+      "type": "numeric",
+      "stem": "$A$ 는 $1000\\times2$, $B$ 는 $2\\times1000$, $C$ 는 $1000\\times1$ 이다. $(AB)C$ 로 계산할 때의 곱셈 횟수를 $A(BC)$ 로 계산할 때의 곱셈 횟수로 나눈 값은? (정수로 답하시오)",
+      "answer": { "value": 750, "tol": 0 },
+      "explanation": "$(AB)C$: $1000\\cdot2\\cdot1000 + 1000\\cdot1000\\cdot1 = 3{,}000{,}000$. $A(BC)$: $2\\cdot1000\\cdot1 + 1000\\cdot2\\cdot1 = 4{,}000$. 비율은 $3{,}000{,}000 / 4{,}000 = 750$. 결합법칙은 결과를 바꾸지 않지만 비용은 극적으로 바꾼다.",
+      "difficulty": 3,
+      "lessonId": "la-matmul",
+      "tags": ["계산복잡도"],
+      "hint": "$m\\times n$ 과 $n\\times p$ 의 곱은 $mnp$ 번의 곱셈이 필요합니다."
+    },
+    {
+      "id": "la-m-q06",
+      "type": "short",
+      "stem": "$AB = \\sum_k \\mathbf{a}_k\\mathbf{b}_k^T$ 로 보는 해석에서, 각 항 $\\mathbf{a}_k\\mathbf{b}_k^T$ 의 rank 는?",
+      "answer": ["1", "일"],
+      "explanation": "열벡터와 행벡터의 외적은 모든 열이 $\\mathbf{a}_k$ 의 스칼라배이므로 rank 가 1이다. 행렬곱을 랭크-1 행렬의 합으로 보는 이 관점이 SVD와 저계수 근사의 출발점이다.",
+      "difficulty": 3,
+      "lessonId": "la-matmul",
+      "tags": ["외적", "rank"]
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "chapterId": "pt-tensor",
+  "items": [
+    {
+      "id": "pt-tn-q01",
+      "type": "mcq",
+      "stem": "다음 코드의 출력은?\n\n```python\nx = torch.tensor([1, 2, 3])\nprint(x.dtype)\n```",
+      "choices": ["torch.float32", "torch.int64", "torch.int32", "torch.float64"],
+      "answer": [1],
+      "explanation": "정수 리터럴로 만든 텐서는 **`int64`(=`torch.long`)** 가 된다. `torch.tensor([1., 2., 3.])` 처럼 **점을 찍으면 `float32`** 다. 이 점 하나 차이로 모델에 넣었을 때 `expected scalar type Float but found Long` 이 발생한다.",
+      "difficulty": 1,
+      "lessonId": "pt-tensor-basics",
+      "tags": ["dtype"]
+    },
+    {
+      "id": "pt-tn-q02",
+      "type": "mcq",
+      "stem": "GPU 를 쓰려고 다음과 같이 작성했다. 무엇이 잘못되었나?\n\n```python\nmodel.to(device)\nx.to(device)\nout = model(x)\n```",
+      "choices": [
+        "`model.to(device)` 를 `model = model.to(device)` 로 받아야 한다",
+        "`x.to(device)` 의 반환값을 받지 않아 x 는 여전히 CPU 에 있다",
+        "둘 다 반환값을 받아야 한다",
+        "문제 없다"
+      ],
+      "answer": [1],
+      "explanation": "**텐서와 모듈의 `.to()` 동작이 다르다.** `nn.Module.to()` 는 **제자리(in-place)** 로 이동하므로 `model.to(device)` 만으로 충분하다. 반면 **텐서의 `.to()` 는 새 텐서를 반환**하므로 `x = x.to(device)` 로 받아야 한다. 이 비대칭이 초보자 1위 버그다.",
+      "difficulty": 2,
+      "lessonId": "pt-tensor-basics",
+      "tags": ["device"],
+      "hint": "둘 중 하나만 in-place 입니다."
+    },
+    {
+      "id": "pt-tn-q03",
+      "type": "short",
+      "stem": "학습 중인 텐서 `t`(GPU 위, 계산 그래프에 연결됨)를 matplotlib 으로 그리려고 넘파이 배열로 바꾸려 한다. 필요한 메서드 세 개를 **호출 순서대로** 이어 쓰세요.\n\n> `arr = t.____()`  ← 점 없이 메서드 체인 형태로 (예: `a().b().c()`)",
+      "answer": [
+        "detach().cpu().numpy()",
+        "detach().cpu().numpy",
+        "t.detach().cpu().numpy()",
+        "detach.cpu.numpy"
+      ],
+      "explanation": "**`detach()`**(그래프 분리) → **`cpu()`**(디바이스 이동) → **`numpy()`**(변환) 순서다. 순서를 바꾸면 실패한다 — GPU 텐서에는 `numpy()` 가 없고, 그래프에 물린 텐서는 `numpy()` 가 거부된다. 통째로 외워두면 로깅·시각화에서 매번 쓴다.",
+      "difficulty": 2,
+      "lessonId": "pt-tensor-basics",
+      "tags": ["numpy", "필수패턴"]
+    },
+    {
+      "id": "pt-tn-q04",
+      "type": "mcq",
+      "stem": "다음 중 **에러가 나는** 것은?\n\n```python\nx = torch.randn(2, 3, 4)\n```",
+      "choices": [
+        "x.reshape(-1)",
+        "x.transpose(0, 1).reshape(-1)",
+        "x.transpose(0, 1).view(-1)",
+        "x.transpose(0, 1).contiguous().view(-1)"
+      ],
+      "answer": [2],
+      "explanation": "`transpose` 는 **비연속(non-contiguous)** 텐서를 만든다. `view` 는 연속 메모리를 요구하므로 `view size is not compatible with input tensor's size and stride` 에러가 난다. **`reshape` 는 필요하면 알아서 복사**하므로 안전하고, `contiguous()` 를 먼저 부르면 `view` 도 동작한다. 실무에서는 헷갈리면 `reshape` 를 쓴다.",
+      "difficulty": 3,
+      "lessonId": "pt-tensor-basics",
+      "tags": ["view", "메모리"]
+    },
+    {
+      "id": "pt-tn-q05",
+      "type": "numeric",
+      "stem": "브로드캐스팅 결과의 shape 을 구하세요.\n\n$$A: (5,\\ 1,\\ 3) \\quad + \\quad B: (4,\\ 3)$$\n\n결과 shape 의 **원소 총 개수**를 입력하세요.",
+      "answer": { "value": 60 },
+      "explanation": "오른쪽부터 정렬한다: `(5,1,3)` vs `(_,4,3)`. 마지막 3=3 통과, 가운데 1 vs 4 → 1이 늘어나 4, 앞은 B에 없으므로 5. 결과는 **`(5, 4, 3)`** 이고 원소 수는 $5\\times4\\times3=60$ 이다.",
+      "difficulty": 2,
+      "lessonId": "pt-broadcasting",
+      "tags": ["브로드캐스팅"],
+      "hint": "오른쪽 끝부터 짝지어 비교합니다."
+    },
+    {
+      "id": "pt-tn-q06",
+      "type": "mcq",
+      "stem": "회귀 모델에서 손실이 이상하게 크고 학습이 수렴하지 않는다. 다음 코드의 문제는?\n\n```python\npred = model(x)      # shape (32, 1)\ntarget = y           # shape (32,)\nloss = ((pred - target) ** 2).mean()\n```",
+      "choices": [
+        "에러가 발생해 실행되지 않는다",
+        "`(32,1)` 과 `(32,)` 가 브로드캐스팅되어 `(32,32)` 가 되고, 32×32=1024개 조합의 오차를 평균한다",
+        "target 을 float 으로 변환해야 한다",
+        "mean() 대신 sum() 을 써야 한다"
+      ],
+      "answer": [1],
+      "explanation": "**조용한 브로드캐스팅**이다. 오른쪽 정렬 시 `(32,1)` 과 `(1,32)` 가 되어 `(32,32)` 로 확장된다. **에러가 없어서** 며칠씩 원인을 못 찾는 대표적 버그다. `pred.squeeze(-1)` 로 shape 을 맞추면 해결된다. shape 이 안 맞아 에러가 나는 편이 오히려 안전하다.",
+      "difficulty": 3,
+      "lessonId": "pt-broadcasting",
+      "tags": ["브로드캐스팅", "버그"]
+    },
+    {
+      "id": "pt-tn-q07",
+      "type": "cloze",
+      "stem": "`(N, C, H, W)` 이미지 텐서를 채널별 평균/표준편차로 정규화하려 한다. 빈칸을 채우세요.\n\n```python\nimg = torch.randn(32, 3, 224, 224)\nmean = torch.tensor([0.485, 0.456, 0.406])   # (3,)\n\n# (3,) 그대로는 W 차원(224)과 비교되어 실패한다\nmean = mean.view(3, (1)___, (2)___)\nimg = (img - mean)\n```\n\n각 빈칸에 들어갈 숫자",
+      "answer": ["1", "1"],
+      "explanation": "`(3,)` 는 오른쪽 정렬되어 마지막 차원(224)과 비교되므로 실패한다. **`(3, 1, 1)`** 로 만들면 `(32,3,224,224)` 와 오른쪽부터 `224↔1`, `224↔1`, `3↔3`, `32↔없음` 이 되어 전부 통과한다. 이미지 정규화는 브로드캐스팅의 교과서 예제다.",
+      "difficulty": 2,
+      "lessonId": "pt-broadcasting",
+      "tags": ["브로드캐스팅", "정규화"]
+    },
+    {
+      "id": "pt-tn-q08",
+      "type": "mcq",
+      "stem": "강화학습에서 배치의 각 샘플이 선택한 행동의 Q값만 뽑으려 한다. `q` 는 `(32, 4)`, `action` 은 `(32,)` 인 정수 텐서다. 올바른 코드는?",
+      "choices": [
+        "q[action]",
+        "q.gather(1, action.unsqueeze(1)).squeeze(1)",
+        "q * action",
+        "q[:, action]"
+      ],
+      "answer": [1],
+      "explanation": "**`gather(dim, index)`** 는 `index` 의 shape 이 결과 shape 이고 `dim` 축에서만 index 값을 사용한다. `action` 을 `(32,1)` 로 만들어 넣고 결과를 `squeeze` 한다. `q[action]` 은 **행**을 고르는 것이라 `(32,4)` 가 나오고, `q[:, action]` 은 `(32,32)` 가 되어 둘 다 틀리다.",
+      "difficulty": 3,
+      "lessonId": "pt-broadcasting",
+      "tags": ["gather", "인덱싱"]
+    }
+  ]
+}

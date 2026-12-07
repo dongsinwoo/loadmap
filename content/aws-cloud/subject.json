@@ -1,0 +1,47 @@
+{
+  "title": "AWS 클라우드 실무",
+  "tagline": "위성 데이터 → S3 → 학습 → 디지털 트윈으로 이어지는 길",
+  "about": "우주·의약 현장에서 AWS를 쓰는 이유를 서비스 카탈로그가 아니라 데이터 경로로 설명한다. 지상국 콘택이 버킷에 떨어지고, 그 객체가 학습 작업과 트윈을 먹이며, 권한·VPC·비용이 그 길을 막거나 살린다. 리눅스마스터의 IaaS 한 장을 전제로 하고, 계정에서 실제로 손대는 AWS 이름(IAM, S3, VPC, Ground Station, SageMaker, TwinMaker)을 판단 기준으로 익힌다.",
+  "chapters": [
+    {
+      "id": "aws-map",
+      "title": "1. 우리 회사의 AWS 지도",
+      "desc": "공유 책임, 리전/AZ, 위성→지상국→S3→학습·트윈 경로"
+    },
+    {
+      "id": "aws-iam",
+      "title": "2. IAM — 누가 무엇을 하는가",
+      "desc": "역할, 정책, 실행 역할, 시크릿. 클라우드 사고의 1순위"
+    },
+    {
+      "id": "aws-s3",
+      "title": "3. S3 — 회사의 척추",
+      "desc": "프리픽스, 수명주기, 암호화, 이벤트, 버전 관리"
+    },
+    {
+      "id": "aws-vpc",
+      "title": "4. VPC — 학습과 트윈이 사는 망",
+      "desc": "서브넷, SG, NAT, S3 게이트웨이 엔드포인트"
+    },
+    {
+      "id": "aws-gs",
+      "title": "5. Ground Station",
+      "desc": "콘택, 미션 프로파일, 다운링크가 버킷에 떨어지는 길"
+    },
+    {
+      "id": "aws-train",
+      "title": "6. 학습 작업",
+      "desc": "SageMaker vs EC2 GPU, Spot, 데이터 경로와 유휴 비용"
+    },
+    {
+      "id": "aws-twin",
+      "title": "7. 디지털 트윈",
+      "desc": "TwinMaker·시계열·S3 스냅샷. 위성·공정·샘플을 한 모델로"
+    },
+    {
+      "id": "aws-ops",
+      "title": "8. 운영 · 비용 · 규제",
+      "desc": "CloudWatch, 이그레스, 암호화, 감사 추적"
+    }
+  ]
+}

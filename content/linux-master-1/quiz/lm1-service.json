@@ -1,0 +1,368 @@
+{
+  "chapterId": "lm1-service",
+  "items": [
+    {
+      "id": "lm1-sv-q01",
+      "type": "mcq",
+      "stem": "DNS 영역 파일을 수정했는데 슬레이브 서버에 변경 내용이 반영되지 않았다. 가장 흔한 원인은?",
+      "choices": [
+        "TTL 이 너무 짧아서",
+        "SOA 레코드의 Serial 번호를 증가시키지 않았기 때문 — 슬레이브는 Serial 비교로 갱신 여부를 판단한다",
+        "allow-query 설정 오류",
+        "TCP 53 포트가 열려 있어서"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Serial 이 그대로면 슬레이브는 변경이 없다고 판단해 영역 전송을 하지 않는다. 관례상 YYYYMMDDNN 형식을 쓰며, 이는 실무·실기 최다 실수 항목이다.",
+      "difficulty": 3,
+      "lessonId": "lm1-service",
+      "tags": [
+        "DNS"
+      ]
+    },
+    {
+      "id": "lm1-sv-q02",
+      "type": "mcq",
+      "stem": "IP 주소로부터 도메인 이름을 조회하는 역방향 조회에 사용되는 DNS 레코드는?",
+      "choices": [
+        "A",
+        "CNAME",
+        "PTR",
+        "MX"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "A 는 정방향(도메인→IPv4), PTR 이 역방향(IP→도메인)이다. 메일 서버는 PTR 이 없으면 스팸으로 분류되는 경우가 많아 실무에서 중요하다. MX 는 우선순위 숫자가 작을수록 먼저 시도된다.",
+      "difficulty": 2,
+      "lessonId": "lm1-service",
+      "tags": [
+        "DNS"
+      ]
+    },
+    {
+      "id": "lm1-sv-q03",
+      "type": "mcq",
+      "stem": "Apache 설정에서 `Options Indexes` 를 제거하는 이유는?",
+      "choices": [
+        "성능 향상을 위해",
+        "index 파일이 없을 때 디렉터리 내 파일 목록이 그대로 노출되는 정보 유출을 막기 위해",
+        ".htaccess 를 활성화하기 위해",
+        "가상 호스트를 사용하기 위해"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "백업 파일이나 설정 파일이 그대로 보일 수 있다. 참고로 .htaccess 허용은 AllowOverride 지시자이며, 설정 변경 후에는 반드시 `apachectl configtest` 로 문법을 검사한 뒤 재시작해야 한다.",
+      "difficulty": 2,
+      "lessonId": "lm1-service",
+      "tags": [
+        "Apache"
+      ]
+    },
+    {
+      "id": "lm1-sv-q04",
+      "type": "mcq",
+      "stem": "여러 기기에서 같은 메일함을 동기화해 사용해야 할 때 적합한 프로토콜과 포트는?",
+      "choices": [
+        "POP3, 110 — 서버에서 다운로드 후 삭제",
+        "IMAP, 143(보안 993) — 메일을 서버에 보관해 여러 기기에서 상태가 동기화된다",
+        "SMTP, 25 — 수신 전용 프로토콜",
+        "FTP, 21"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "POP3 는 기본적으로 다운로드 후 서버에서 삭제하므로 다중 기기에 부적합하다. SMTP 는 발송·중계 전용이며 수신에는 쓰이지 않는다.",
+      "difficulty": 2,
+      "lessonId": "lm1-service",
+      "tags": [
+        "메일"
+      ]
+    },
+    {
+      "id": "lm1-sv-q05",
+      "type": "mcq",
+      "stem": "NFS 의 /etc/exports 에서 `no_root_squash` 옵션이 위험한 이유는?",
+      "choices": [
+        "쓰기 성능이 저하되기 때문",
+        "클라이언트의 root 가 서버 파일시스템에서도 root 권한을 그대로 행사할 수 있어, 클라이언트를 장악한 공격자가 서버 파일을 임의로 조작할 수 있기 때문",
+        "네트워크 트래픽이 증가하기 때문",
+        "NFSv4 에서 지원되지 않기 때문"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "기본값인 root_squash 는 클라이언트 root 를 nobody 로 매핑해 이를 막는다. 특별한 이유가 없으면 절대 해제하지 않아야 하며, 시험에서 보안 취약 설정으로 자주 출제된다.",
+      "difficulty": 3,
+      "lessonId": "lm1-service",
+      "tags": [
+        "NFS"
+      ]
+    },
+    {
+      "id": "lm1-sv-q06",
+      "type": "order",
+      "stem": "DHCP 주소 할당 과정(DORA)을 순서대로 나열하시오.",
+      "choices": [
+        "클라이언트가 Discover 를 브로드캐스트",
+        "서버가 사용 가능한 주소를 Offer",
+        "클라이언트가 특정 주소를 Request",
+        "서버가 Ack 로 임대를 확정"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "서버 포트는 67, 클라이언트 포트는 68 이며 모두 UDP 다. 임대 정보는 /var/lib/dhcpd/dhcpd.leases 에 기록되고, MAC 기반 fixed-address 로 고정 할당도 가능하다.",
+      "difficulty": 2,
+      "lessonId": "lm1-service",
+      "tags": [
+        "DHCP"
+      ]
+    },
+    {
+      "id": "lm1-sv-q07",
+      "type": "mcq",
+      "stem": "Samba 공유에 접속하려는 사용자를 등록하는 올바른 절차는?",
+      "choices": [
+        "smbpasswd -a 로 등록하면 리눅스 계정이 자동 생성된다",
+        "먼저 리눅스 계정(useradd)을 만든 뒤 smbpasswd -a 로 Samba 비밀번호를 별도 등록해야 한다",
+        "smb.conf 에 사용자 이름만 추가하면 된다",
+        "NFS 와 동일하게 UID 만 맞추면 된다"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Samba 는 자체 비밀번호 DB 를 별도로 관리하지만 계정 자체는 시스템에 존재해야 한다. 설정 검증은 testparm 으로 하고, 접속 확인은 `smbclient -L //server -U user` 를 쓴다.",
+      "difficulty": 3,
+      "lessonId": "lm1-service",
+      "tags": [
+        "Samba"
+      ]
+    },
+    {
+      "id": "lm1-sv-q08",
+      "type": "mcq",
+      "stem": "FTP 능동 모드(Active)에서 클라이언트 방화벽 때문에 데이터 전송이 실패하는 이유는?",
+      "choices": [
+        "클라이언트가 서버로 접속하기 때문",
+        "데이터 연결을 서버(20 번 포트)가 클라이언트 쪽으로 역방향 개시하는데, 대부분의 클라이언트 방화벽·NAT 가 이 인바운드 연결을 차단하기 때문",
+        "암호화되지 않아서",
+        "제어 연결과 데이터 연결이 같은 포트를 쓰기 때문"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "그래서 실무에서는 클라이언트가 데이터 연결도 개시하는 수동(Passive) 모드를 쓰며, 서버 쪽에 pasv_min_port~pasv_max_port 범위를 열어 준다. 평문 전송이므로 SFTP·FTPS 가 권장된다.",
+      "difficulty": 4,
+      "lessonId": "lm1-service",
+      "tags": [
+        "FTP"
+      ]
+    },
+    {
+      "id": "lm1x-sv-01",
+      "type": "mcq",
+      "stem": "DNS 존 파일에서 IP 주소를 도메인으로 변환하는 레코드는?",
+      "choices": [
+        "A",
+        "PTR",
+        "CNAME",
+        "MX"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "PTR 은 역방향 조회 레코드로 in-addr.arpa 존에 기록한다. A 는 정방향(도메인→IPv4), AAAA 는 IPv6 다.",
+      "difficulty": 2,
+      "lessonId": "lm1-dns-web",
+      "tags": [
+        "DNS"
+      ]
+    },
+    {
+      "id": "lm1x-sv-02",
+      "type": "mcq",
+      "stem": "존 파일을 수정한 뒤 슬레이브 서버에 변경이 반영되게 하려면 반드시 해야 하는 것은?",
+      "choices": [
+        "Refresh 값을 0 으로 설정",
+        "SOA 의 Serial 값을 증가",
+        "TTL 을 0 으로 설정",
+        "named 를 재설치"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "슬레이브는 Serial 을 비교해 갱신 여부를 판단한다. Serial 을 올리지 않으면 존 전송이 일어나지 않는다.",
+      "difficulty": 3,
+      "lessonId": "lm1-dns-web",
+      "tags": [
+        "DNS"
+      ]
+    },
+    {
+      "id": "lm1x-sv-03",
+      "type": "mcq",
+      "stem": "MX 레코드의 우선순위 값에 대한 설명으로 옳은 것은?",
+      "choices": [
+        "값이 클수록 우선",
+        "값이 작을수록 우선",
+        "순서와 무관",
+        "0 만 사용 가능"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "MX 10 mail1, MX 20 mail2 라면 mail1 이 먼저 시도된다.",
+      "difficulty": 2,
+      "lessonId": "lm1-dns-web",
+      "tags": [
+        "DNS"
+      ]
+    },
+    {
+      "id": "lm1x-sv-04",
+      "type": "mcq",
+      "stem": "Apache 설정에서 인덱스 파일이 없을 때 디렉터리 목록이 노출되게 하는 옵션은?",
+      "choices": [
+        "FollowSymLinks",
+        "Indexes",
+        "ExecCGI",
+        "MultiViews"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "보안상 Options 에서 Indexes 를 제거하는 것이 권장된다.",
+      "difficulty": 2,
+      "lessonId": "lm1-dns-web",
+      "tags": [
+        "Apache"
+      ]
+    },
+    {
+      "id": "lm1x-sv-05",
+      "type": "mcq",
+      "stem": "Apache 설정 파일의 문법을 검사하는 명령은?",
+      "choices": [
+        "httpd -t (apachectl configtest)",
+        "httpd -M",
+        "apachectl graceful",
+        "httpd -v"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "-M 은 모듈 목록, graceful 은 무중단 재시작, -v 는 버전이다.",
+      "difficulty": 2,
+      "lessonId": "lm1-dns-web",
+      "tags": [
+        "Apache"
+      ]
+    },
+    {
+      "id": "lm1x-sv-06",
+      "type": "mcq",
+      "stem": "NFS 공유 설정에서 클라이언트의 root 를 nobody 로 매핑하는 옵션은?",
+      "choices": [
+        "no_root_squash",
+        "root_squash",
+        "all_squash",
+        "sync"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "root_squash 가 기본이자 안전한 설정이다. no_root_squash 는 클라이언트 root 를 서버 root 로 인정해 위험하다.",
+      "difficulty": 2,
+      "lessonId": "lm1-fileshare",
+      "tags": [
+        "NFS"
+      ]
+    },
+    {
+      "id": "lm1x-sv-07",
+      "type": "mcq",
+      "stem": "Samba 사용자를 등록하는 명령으로 옳은 것은?",
+      "choices": [
+        "useradd -s /sbin/nologin kim 만 실행",
+        "리눅스 계정 생성 후 smbpasswd -a kim",
+        "passwd -a kim",
+        "testparm -a kim"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "삼바 계정은 리눅스 계정과 별개의 비밀번호 DB 를 사용하므로 smbpasswd -a 로 따로 등록해야 한다.",
+      "difficulty": 3,
+      "lessonId": "lm1-fileshare",
+      "tags": [
+        "Samba"
+      ]
+    },
+    {
+      "id": "lm1x-sv-08",
+      "type": "mcq",
+      "stem": "FTP 수동(Passive) 모드에 대한 설명으로 옳은 것은?",
+      "choices": [
+        "서버가 20번 포트로 클라이언트에 접속한다",
+        "클라이언트가 서버의 지정된 포트 범위로 접속한다",
+        "제어 연결이 없다",
+        "암호화 통신이다"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "클라이언트 쪽 방화벽·NAT 환경에서 능동 모드가 막히므로 수동 모드가 기본으로 쓰인다.",
+      "difficulty": 3,
+      "lessonId": "lm1-fileshare",
+      "tags": [
+        "FTP"
+      ]
+    },
+    {
+      "id": "lm1x-sv-09",
+      "type": "mcq",
+      "stem": "메일 시스템에서 서버 간 메일을 전달하는 구성 요소는?",
+      "choices": [
+        "MUA",
+        "MTA",
+        "MDA",
+        "MRA"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "MUA 는 사용자 클라이언트, MTA(sendmail·postfix)는 서버 간 전송, MDA 는 메일함 저장, MRA(dovecot)는 POP3/IMAP 제공이다.",
+      "difficulty": 2,
+      "lessonId": "lm1-fileshare",
+      "tags": [
+        "메일"
+      ]
+    },
+    {
+      "id": "lm1x-sv-10",
+      "type": "mcq",
+      "stem": "DHCP 임대 절차(DORA)의 순서로 옳은 것은?",
+      "choices": [
+        "Discover → Offer → Request → Acknowledge",
+        "Offer → Discover → Acknowledge → Request",
+        "Request → Discover → Offer → Acknowledge",
+        "Discover → Request → Offer → Acknowledge"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "클라이언트가 브로드캐스트로 Discover, 서버가 Offer, 클라이언트가 Request, 서버가 ACK 를 보낸다. 포트는 67(서버)/68(클라이언트)이다.",
+      "difficulty": 2,
+      "lessonId": "lm1-fileshare",
+      "tags": [
+        "DHCP"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,356 @@
+{
+  "chapterId": "lm1-fs",
+  "items": [
+    {
+      "id": "lm1-f-q01",
+      "type": "numeric",
+      "stem": "1TB 디스크 5 개로 RAID 5 를 구성했을 때 사용 가능한 저장 용량은 몇 TB 인가?",
+      "answer": {
+        "value": 4,
+        "tol": 0.1
+      },
+      "explanation": "RAID 5 는 패리티 1 개 분량을 소비하므로 $(n-1)\\times$ 용량, 즉 4TB 다. 디스크 1 개 고장까지 견딘다. RAID 6 이라면 3TB 이고 2 개까지 견딘다.",
+      "difficulty": 2,
+      "lessonId": "lm1-fs",
+      "tags": [
+        "RAID"
+      ],
+      "hint": "RAID 5는 (n-1)×디스크 용량입니다."
+    },
+    {
+      "id": "lm1-f-q02",
+      "type": "order",
+      "stem": "LVM 으로 새 논리 볼륨을 만들어 마운트하는 순서를 나열하시오.",
+      "choices": [
+        "pvcreate 로 물리 볼륨 초기화",
+        "vgcreate 로 볼륨 그룹 생성",
+        "lvcreate 로 논리 볼륨 생성",
+        "mkfs 로 파일시스템 생성 후 mount"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "PV → VG → LV → 파일시스템 순서가 LVM 의 계층 구조 그대로다. 확장할 때는 vgextend(디스크 추가) → lvextend(볼륨 확대) → resize2fs/xfs_growfs(파일시스템 확대) 순이다.",
+      "difficulty": 2,
+      "lessonId": "lm1-fs",
+      "tags": [
+        "LVM"
+      ]
+    },
+    {
+      "id": "lm1-f-q03",
+      "type": "mcq",
+      "stem": "대용량 로그 파일을 rm 으로 삭제했는데 df 상 디스크 사용량이 줄지 않았다. 원인과 확인 방법은?",
+      "choices": [
+        "파일시스템이 손상되었다 — fsck 실행",
+        "해당 파일을 열고 있는 프로세스가 있어 inode 링크 수가 0 이 되지 않았다 — `lsof | grep deleted` 로 확인 후 서비스 재시작",
+        "휴지통에 있다 — 휴지통 비우기",
+        "inode 가 고갈되었다 — df -i 확인"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "삭제는 디렉터리 엔트리 제거일 뿐이며, 링크 수가 0 이고 열린 파일 디스크립터도 없어야 공간이 반환된다. 재시작이 어려우면 `> /path/log` 나 truncate 로 내용만 비우는 방법을 쓴다.",
+      "difficulty": 4,
+      "lessonId": "lm1-fs",
+      "tags": [
+        "inode"
+      ]
+    },
+    {
+      "id": "lm1-f-q04",
+      "type": "multi",
+      "stem": "하드 링크의 특성으로 옳은 것을 **모두** 고르시오.",
+      "choices": [
+        "원본과 동일한 inode 를 공유한다",
+        "서로 다른 파일시스템 간에는 생성할 수 없다",
+        "디렉터리에 대해서는 일반적으로 생성할 수 없다",
+        "원본을 삭제하면 링크도 깨진다"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "하드 링크는 같은 inode 를 가리키는 또 하나의 이름이므로 원본을 지워도 데이터는 남는다(링크 수만 감소). 원본 삭제 시 깨지는 것은 심볼릭 링크다.",
+      "difficulty": 3,
+      "lessonId": "lm1-fs",
+      "tags": [
+        "링크"
+      ]
+    },
+    {
+      "id": "lm1-f-q05",
+      "type": "mcq",
+      "stem": "/etc/fstab 에 장치명 대신 UUID 를 쓰는 이유는?",
+      "choices": [
+        "UUID 가 더 짧아서",
+        "/dev/sdb 같은 이름은 디스크 추가·인식 순서 변경으로 바뀔 수 있어, 잘못 매핑되면 부팅이 실패하기 때문",
+        "보안상 장치명을 숨기려고",
+        "성능이 향상되어서"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "UUID 는 파일시스템 생성 시 부여되어 변하지 않는다. `blkid` 로 확인하며, fstab 수정 후에는 반드시 `mount -a` 로 문법과 마운트 성공을 검증한 뒤 재부팅해야 한다.",
+      "difficulty": 3,
+      "lessonId": "lm1-fs",
+      "tags": [
+        "fstab"
+      ]
+    },
+    {
+      "id": "lm1-f-q06",
+      "type": "mcq",
+      "stem": "XFS 파일시스템의 중요한 제약은?",
+      "choices": [
+        "저널링을 지원하지 않는다",
+        "온라인 확장은 가능하지만 축소(shrink)가 불가능하다",
+        "4GB 이상 파일을 지원하지 않는다",
+        "LVM 위에서 사용할 수 없다"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "RHEL 7 이후 기본 파일시스템이며 대용량·고성능에 강하지만 줄일 수 없다. 파티션 크기 설계를 신중히 해야 하며, 축소가 필요하면 백업 후 재생성해야 한다.",
+      "difficulty": 3,
+      "lessonId": "lm1-fs",
+      "tags": [
+        "XFS"
+      ]
+    },
+    {
+      "id": "lm1-f-q07",
+      "type": "mcq",
+      "stem": "디스크 용량은 충분한데 'No space left on device' 오류가 발생했다. 확인해야 할 것은?",
+      "choices": [
+        "df -h 로 용량 재확인",
+        "df -i 로 inode 사용률 확인 — 작은 파일이 대량 생성되면 용량보다 inode 가 먼저 고갈된다",
+        "메모리 사용량 확인",
+        "스왑 공간 확인"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "inode 수는 파일시스템 생성 시 고정된다. 메일 스풀·세션 파일·캐시 디렉터리에서 흔히 발생하며, 근본 해결은 불필요한 파일 정리나 inode 를 늘려 재생성하는 것이다.",
+      "difficulty": 4,
+      "lessonId": "lm1-fs",
+      "tags": [
+        "inode"
+      ]
+    },
+    {
+      "id": "lm1-f-q08",
+      "type": "mcq",
+      "stem": "`rsync -av --delete /data /backup` 와 `rsync -av --delete /data/ /backup` 의 차이는?",
+      "choices": [
+        "차이가 없다",
+        "슬래시가 없으면 /backup/data/ 아래에 복사되고, 슬래시가 있으면 /data 의 내용이 /backup 아래로 직접 복사된다",
+        "슬래시가 있으면 압축된다",
+        "슬래시가 있으면 삭제가 비활성화된다"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "후행 슬래시 하나로 결과 구조가 완전히 달라진다. `--delete` 와 결합하면 의도치 않은 대량 삭제가 발생할 수 있으므로 실행 전 `-n`(dry-run)으로 확인하는 습관이 필요하다.",
+      "difficulty": 3,
+      "lessonId": "lm1-fs",
+      "tags": [
+        "백업"
+      ]
+    },
+    {
+      "id": "lm1x-fs-01",
+      "type": "mcq",
+      "stem": "/etc/fstab 의 6번째 필드가 의미하는 것은?",
+      "choices": [
+        "백업(dump) 대상 여부",
+        "fsck 검사 순서(0=검사 안 함, 1=루트, 2=나머지)",
+        "마운트 옵션",
+        "파일시스템 종류"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "5번째가 dump, 6번째가 fsck 순서다. 루트 파일시스템만 1을 주고 나머지는 2, 검사하지 않으려면 0을 준다.",
+      "difficulty": 2,
+      "lessonId": "lm1-lvm",
+      "tags": [
+        "fstab"
+      ]
+    },
+    {
+      "id": "lm1x-fs-02",
+      "type": "mcq",
+      "stem": "LVM 논리 볼륨을 확장한 뒤 실제 사용 가능 용량을 늘리기 위해 추가로 필요한 작업은?",
+      "choices": [
+        "재부팅",
+        "파일시스템 확장(resize2fs 또는 xfs_growfs)",
+        "vgextend 실행",
+        "mkfs 재실행"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "lvextend 는 블록 장치 크기만 늘린다. 파일시스템까지 확장해야 df 에 반영된다. lvextend -r 은 두 작업을 한 번에 수행한다.",
+      "difficulty": 3,
+      "lessonId": "lm1-lvm",
+      "tags": [
+        "LVM"
+      ]
+    },
+    {
+      "id": "lm1x-fs-03",
+      "type": "numeric",
+      "stem": "1TB 디스크 5개로 RAID 5 를 구성했을 때 사용 가능한 용량은 몇 TB 인가?",
+      "answer": {
+        "value": 4,
+        "tol": 0
+      },
+      "explanation": "RAID 5 의 사용 가능 용량은 (N-1)×디스크 용량 = (5-1)×1TB = 4TB 이며 디스크 1개 고장까지 견딘다.",
+      "difficulty": 2,
+      "lessonId": "lm1-lvm",
+      "tags": [
+        "RAID"
+      ]
+    },
+    {
+      "id": "lm1x-fs-04",
+      "type": "numeric",
+      "stem": "2TB 디스크 6개로 RAID 6 을 구성했을 때 사용 가능한 용량은 몇 TB 인가?",
+      "answer": {
+        "value": 8,
+        "tol": 0
+      },
+      "explanation": "RAID 6 은 (N-2)×용량 = (6-2)×2TB = 8TB, 디스크 2개 고장까지 허용한다.",
+      "difficulty": 3,
+      "lessonId": "lm1-lvm",
+      "tags": [
+        "RAID"
+      ]
+    },
+    {
+      "id": "lm1x-fs-05",
+      "type": "mcq",
+      "stem": "XFS 파일시스템의 특징으로 옳은 것은?",
+      "choices": [
+        "축소와 확장이 모두 가능하다",
+        "확장만 가능하고 축소는 불가능하다",
+        "저널링을 지원하지 않는다",
+        "2TB 를 넘을 수 없다"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "XFS 는 온라인 확장(xfs_growfs)만 지원하고 축소는 불가능하다. ext4 는 축소가 가능하다.",
+      "difficulty": 2,
+      "lessonId": "lm1-lvm",
+      "tags": [
+        "파일시스템"
+      ]
+    },
+    {
+      "id": "lm1x-fs-06",
+      "type": "mcq",
+      "stem": "LVM 구성 순서로 옳은 것은?",
+      "choices": [
+        "vgcreate → pvcreate → lvcreate",
+        "pvcreate → vgcreate → lvcreate",
+        "lvcreate → pvcreate → vgcreate",
+        "mkfs → pvcreate → lvcreate"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "물리 볼륨(PV) → 볼륨 그룹(VG) → 논리 볼륨(LV) 순서다. 이후 mkfs 로 파일시스템을 만들고 마운트한다.",
+      "difficulty": 1,
+      "lessonId": "lm1-lvm",
+      "tags": [
+        "LVM"
+      ]
+    },
+    {
+      "id": "lm1x-fs-07",
+      "type": "mcq",
+      "stem": "디스크 용량은 남아 있는데 '더 이상 파일을 만들 수 없다'는 오류가 발생했다. 확인해야 할 것은?",
+      "choices": [
+        "df -h",
+        "df -i 로 inode 사용률",
+        "free -h",
+        "top"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "작은 파일이 많으면 inode 가 먼저 고갈된다. df -i 로 IUse% 를 확인한다.",
+      "difficulty": 3,
+      "lessonId": "lm1-fs",
+      "tags": [
+        "inode"
+      ]
+    },
+    {
+      "id": "lm1x-fs-08",
+      "type": "mcq",
+      "stem": "마운트 옵션 중 실행 파일 실행을 금지하는 것은?",
+      "choices": [
+        "nosuid",
+        "noexec",
+        "nodev",
+        "noatime"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "noexec 는 실행 금지, nosuid 는 setuid 무시, nodev 는 장치 파일 무시다. /tmp 보안 강화에 함께 쓰인다.",
+      "difficulty": 3,
+      "lessonId": "lm1-lvm",
+      "tags": [
+        "마운트"
+      ]
+    },
+    {
+      "id": "lm1x-fs-09",
+      "type": "mcq",
+      "stem": "umount 시 'device is busy' 오류가 발생했을 때 원인을 찾는 명령으로 적절한 것은?",
+      "choices": [
+        "lsof +D /mnt 또는 fuser -cu /mnt",
+        "df -h",
+        "mount -a",
+        "blkid"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "해당 경로를 사용 중인 프로세스를 찾아 종료하거나 umount -l(lazy)로 분리한다.",
+      "difficulty": 3,
+      "lessonId": "lm1-lvm",
+      "tags": [
+        "마운트"
+      ]
+    },
+    {
+      "id": "lm1x-fs-10",
+      "type": "mcq",
+      "stem": "rsync 명령에서 원본에 없는 파일을 대상에서도 지워 완전히 동일하게 만드는 옵션은?",
+      "choices": [
+        "-a",
+        "-z",
+        "--delete",
+        "-n"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "--delete 는 미러링 옵션이다. -n(dry-run)으로 먼저 확인하는 습관이 안전하다.",
+      "difficulty": 2,
+      "lessonId": "lm1-lvm",
+      "tags": [
+        "백업"
+      ]
+    }
+  ]
+}

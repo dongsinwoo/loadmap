@@ -1,0 +1,110 @@
+{
+  "chapterId": "ep-c",
+  "items": [
+    {
+      "id": "ep-c-q01",
+      "type": "short",
+      "stem": "레지스터 변수 reg 의 n 번 비트를 0 으로 만드는(클리어) C 표현식을 쓰시오.",
+      "answer": ["reg &= ~(1 << n)", "reg &= ~(1U << n)", "reg = reg & ~(1 << n)", "reg &= ~(1<<n)"],
+      "explanation": "세트는 |= (1<<n), 클리어는 &= ~(1<<n), 토글은 ^= (1<<n), 검사는 (reg>>n)&1 이다. OR 는 1 을 넣고 AND 는 0 을 남긴다는 식으로 기억하면 헷갈리지 않는다.",
+      "difficulty": 1,
+      "lessonId": "ep-c",
+      "tags": ["비트연산"]
+    },
+    {
+      "id": "ep-c-q02",
+      "type": "code",
+      "stem": "부호 없는 32 비트 정수 x 에서 1 인 비트의 개수를 세는 함수를 작성하시오. (브라이언 커니핸 방식 권장)",
+      "model": "int count_bits(uint32_t x) {\n    int c = 0;\n    while (x) {\n        x &= (x - 1);   // 최하위 1비트를 제거\n        c++;\n    }\n    return c;\n}",
+      "explanation": "x & (x-1) 은 가장 낮은 1 비트를 지운다. 따라서 반복 횟수가 곧 1 의 개수이며, 32 회를 모두 도는 단순 시프트 방식보다 빠르다. 시프트 방식도 정답으로 인정되지만 이 기법을 알면 가산점 요소가 된다.",
+      "difficulty": 3,
+      "lessonId": "ep-c",
+      "tags": ["비트연산"]
+    },
+    {
+      "id": "ep-c-q03",
+      "type": "mcq",
+      "stem": "ISR 에서 값을 바꾸는 전역 플래그를 main 의 while 문에서 검사하는데, 최적화를 켜면 무한루프에 빠진다. 원인과 해결은?",
+      "choices": [
+        "인터럽트가 비활성화되어 있다 — sei() 호출",
+        "컴파일러가 루프 안에서 변수가 바뀌지 않는다고 판단해 레지스터에 캐싱했기 때문 — volatile 로 선언해 매번 메모리에서 읽게 한다",
+        "스택 오버플로 — 스택 크기 증가",
+        "변수 타입이 작아서 — int 로 변경"
+      ],
+      "answer": [1],
+      "explanation": "디버그 빌드에서는 되고 -O2 릴리즈에서만 실패하는 전형적 증상이다. 다만 volatile 은 원자성을 보장하지 않으므로, 8 비트 MCU 에서 16 비트 이상 변수를 다룰 때는 별도로 인터럽트를 막는 임계구역 보호가 필요하다.",
+      "difficulty": 3,
+      "lessonId": "ep-c",
+      "tags": ["volatile"]
+    },
+    {
+      "id": "ep-c-q04",
+      "type": "mcq",
+      "stem": "크기 64 인 원형 큐(링 버퍼)에서 실제로 63 개만 저장하도록 구현하는 이유는?",
+      "choices": [
+        "메모리를 아끼기 위해",
+        "head==tail 을 '비었음'으로 정의했기 때문에, 한 칸을 비워 두지 않으면 가득 찬 상태와 구분할 수 없기 때문",
+        "인덱스 계산을 단순화하기 위해",
+        "캐시 정렬을 위해"
+      ],
+      "answer": [1],
+      "explanation": "별도의 count 변수를 두면 64 개를 모두 쓸 수 있지만, ISR 과 메인이 함께 접근할 때 count 갱신이 원자적이지 않아 동기화 문제가 생긴다. 한 칸을 비우는 방식은 head/tail 각각을 한쪽에서만 쓰므로 락 없이 안전하다.",
+      "difficulty": 4,
+      "lessonId": "ep-c",
+      "tags": ["링버퍼"]
+    },
+    {
+      "id": "ep-c-q05",
+      "type": "code",
+      "stem": "단일 연결 리스트의 맨 앞에 노드를 삽입하는 함수를 이중 포인터를 사용해 작성하시오.",
+      "model": "typedef struct node { int data; struct node *next; } node_t;\n\nvoid insert_front(node_t **head, int v) {\n    node_t *n = malloc(sizeof(node_t));\n    if (!n) return;            // 할당 실패 처리\n    n->data = v;\n    n->next = *head;\n    *head = n;                 // head 자체를 갱신\n}",
+      "explanation": "head 포인터 자체가 바뀌어야 하므로 값 전달로는 원본을 수정할 수 없다. malloc 실패 검사를 포함하면 완성도가 높아지며, 임베디드에서는 정적 노드 풀을 쓰는 것이 더 안전하다는 점을 언급해도 좋다.",
+      "difficulty": 3,
+      "lessonId": "ep-c",
+      "tags": ["자료구조"]
+    },
+    {
+      "id": "ep-c-q06",
+      "type": "mcq",
+      "stem": "장시간 무중단 동작해야 하는 임베디드 시스템에서 malloc/free 사용을 피하는 이유로 옳지 **않은** 것은?",
+      "choices": [
+        "메모리 단편화로 시간이 지나면 할당에 실패할 수 있다",
+        "할당 시간이 일정하지 않아 실시간성(예측 가능성)을 해친다",
+        "힙이 커지면서 스택과 충돌할 위험이 있다",
+        "malloc 은 C 표준 함수가 아니라 이식성이 없다"
+      ],
+      "answer": [3],
+      "explanation": "malloc 은 표준 라이브러리 함수로 이식성 문제는 없다. 나머지 세 가지가 실제 이유이며, 대안으로 정적 배열이나 고정 크기 블록의 메모리 풀을 사용한다.",
+      "difficulty": 3,
+      "lessonId": "ep-c",
+      "tags": ["메모리"]
+    },
+    {
+      "id": "ep-c-q07",
+      "type": "mcq",
+      "stem": "전역 변수 중 초기화하지 않은 것들이 저장되며 프로그램 시작 시 0 으로 채워지는 메모리 영역은?",
+      "choices": ["텍스트(코드) 영역", "데이터 영역", "BSS 영역", "스택 영역"],
+      "answer": [2],
+      "explanation": "초기값이 있는 전역·정적 변수는 데이터 영역으로 Flash 에서 RAM 으로 복사되고, 초기값이 없는 것은 BSS 로 스타트업 코드가 0 으로 채운다. BSS 는 이미지에 값을 담지 않아 펌웨어 크기를 줄여 준다.",
+      "difficulty": 2,
+      "lessonId": "ep-c",
+      "tags": ["메모리"]
+    },
+    {
+      "id": "ep-c-q08",
+      "type": "mcq",
+      "stem": "`void f(int arr[])` 함수 안에서 `sizeof(arr)` 의 결과는?",
+      "choices": [
+        "배열 전체 크기",
+        "포인터의 크기(4 또는 8 바이트) — 함수 매개변수의 배열은 포인터로 붕괴되기 때문",
+        "int 하나의 크기",
+        "컴파일 오류"
+      ],
+      "answer": [1],
+      "explanation": "배열-포인터 붕괴(decay) 때문이다. 그래서 배열 길이는 별도 인자로 전달해야 하며, 이를 모르면 버퍼 크기 계산이 조용히 틀어지는 버그가 생긴다. 대표적 C 함정이다.",
+      "difficulty": 3,
+      "lessonId": "ep-c",
+      "tags": ["포인터"]
+    }
+  ]
+}

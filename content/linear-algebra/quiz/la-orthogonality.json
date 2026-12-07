@@ -1,0 +1,106 @@
+{
+  "chapterId": "la-orthogonality",
+  "items": [
+    {
+      "id": "la-o-q01",
+      "type": "mcq",
+      "stem": "최소제곱 정규방정식 $A^TA\\hat{\\mathbf{x}}=A^T\\mathbf{b}$ 가 성립하는 근본 이유는?",
+      "choices": [
+        "$A$ 가 정사각행렬이기 때문",
+        "잔차 $\\mathbf{b}-A\\hat{\\mathbf{x}}$ 가 $A$ 의 열공간과 직교해야 하기 때문",
+        "$A^TA$ 가 항상 가역이기 때문",
+        "$\\mathbf{b}$ 가 열공간 안에 있기 때문"
+      ],
+      "answer": [1],
+      "explanation": "오차를 최소화하려면 수직으로 내려야 하고, '열공간의 모든 벡터와 직교'는 $A^T(\\mathbf{b}-A\\hat{\\mathbf{x}})=\\mathbf{0}$ 로 표현된다. $A^TA$ 는 열이 종속이면 가역이 아니므로 ③은 틀렸다.",
+      "difficulty": 2,
+      "lessonId": "la-projection",
+      "tags": ["최소제곱"]
+    },
+    {
+      "id": "la-o-q02",
+      "type": "multi",
+      "stem": "정사영 행렬 $P=A(A^TA)^{-1}A^T$ 의 성질을 **모두** 고르시오.",
+      "choices": ["$P^2=P$", "$P^T=P$", "$P$ 는 가역이다", "$P$ 의 고유값은 0 또는 1이다"],
+      "answer": [0, 1, 3],
+      "explanation": "정사영은 멱등·대칭이고 고유값이 0(직교여공간) 또는 1(열공간)이다. $A$ 가 정사각 가역이 아닌 한 $P$ 는 rank 가 부족해 가역이 아니다 — 정사영은 정보를 버리는 연산이므로 되돌릴 수 없다.",
+      "difficulty": 3,
+      "lessonId": "la-projection",
+      "tags": ["정사영"]
+    },
+    {
+      "id": "la-o-q03",
+      "type": "mcq",
+      "stem": "실무에서 최소제곱을 풀 때 정규방정식보다 QR 분해를 선호하는 이유는?",
+      "choices": [
+        "QR 이 항상 더 빠르기 때문",
+        "정규방정식은 조건수를 제곱시켜 정확도를 잃기 때문",
+        "QR 은 메모리를 덜 쓰기 때문",
+        "정규방정식은 해가 존재하지 않을 수 있기 때문"
+      ],
+      "answer": [1],
+      "explanation": "$\\kappa(A^TA)=\\kappa(A)^2$ 이므로 $\\kappa(A)=10^6$ 이면 유효숫자 12자리를 잃는다. QR 은 $A$ 를 직접 다뤄 $\\kappa(R)=\\kappa(A)$ 를 유지한다. 비용은 오히려 QR 이 조금 더 크다.",
+      "difficulty": 3,
+      "lessonId": "la-gram-schmidt-qr",
+      "tags": ["QR분해", "조건수"]
+    },
+    {
+      "id": "la-o-q04",
+      "type": "mcq",
+      "stem": "$A=QR$ 에서 $R$ 이 상삼각행렬이 되는 이유는?",
+      "choices": [
+        "$Q$ 가 직교행렬이기 때문",
+        "그람-슈미트에서 $\\mathbf{a}_k$ 가 $\\mathbf{q}_1,\\dots,\\mathbf{q}_k$ 만으로 표현되기 때문",
+        "$A$ 가 정사각행렬이기 때문",
+        "$R$ 의 대각성분이 양수이기 때문"
+      ],
+      "answer": [1],
+      "explanation": "각 단계에서 span 이 보존되므로 $\\mathbf{a}_k \\in \\text{span}\\{\\mathbf{q}_1,\\dots,\\mathbf{q}_k\\}$ 이고, $\\mathbf{q}_{k+1}$ 이후의 계수가 0이라 대각 아래가 비게 된다.",
+      "difficulty": 3,
+      "lessonId": "la-gram-schmidt-qr",
+      "tags": ["QR분해"]
+    },
+    {
+      "id": "la-o-q05",
+      "type": "numeric",
+      "stem": "$\\mathbf{b}=(3,4)$ 를 $\\mathbf{a}=(1,0)$ 방향으로 정사영한 벡터의 길이는?",
+      "answer": { "value": 3, "tol": 0.001 },
+      "explanation": "$c=\\frac{\\mathbf{a}^T\\mathbf{b}}{\\mathbf{a}^T\\mathbf{a}}=\\frac{3}{1}=3$ 이므로 정사영은 $(3,0)$, 길이는 3이다. $\\mathbf{a}$ 가 $x$축 방향 단위벡터라 $\\mathbf{b}$ 의 $x$성분이 그대로 답이 된다.",
+      "difficulty": 1,
+      "lessonId": "la-projection",
+      "tags": ["정사영"]
+    },
+    {
+      "id": "la-o-q06",
+      "type": "mcq",
+      "stem": "정규직교기저 $\\{\\mathbf{q}_i\\}$ 에 대해 $\\mathbf{v}=\\sum c_i\\mathbf{q}_i$ 일 때 계수 $c_i$ 를 구하는 방법은?",
+      "choices": [
+        "연립방정식을 풀어야 한다",
+        "$c_i = \\langle\\mathbf{v},\\mathbf{q}_i\\rangle$ 로 내적 한 번이면 된다",
+        "$c_i = \\|\\mathbf{v}\\|/\\|\\mathbf{q}_i\\|$",
+        "역행렬을 구해야 한다"
+      ],
+      "answer": [1],
+      "explanation": "양변에 $\\mathbf{q}_j$ 를 내적하면 직교성 때문에 $j$항만 남는다. 이것이 푸리에 계수 공식의 정체이며, 정규직교기저를 선호하는 가장 큰 실용적 이유다.",
+      "difficulty": 2,
+      "lessonId": "la-inner-product",
+      "tags": ["정규직교", "좌표"]
+    },
+    {
+      "id": "la-o-q07",
+      "type": "mcq",
+      "stem": "라쏘($L_1$ 정규화)가 릿지($L_2$)와 달리 계수를 정확히 0으로 만드는 기하학적 이유는?",
+      "choices": [
+        "$L_1$ 이 더 강한 벌점을 주기 때문",
+        "$L_1$ 공(마름모)의 뾰족한 꼭짓점이 축 위에 있어 접점이 축에서 생기기 쉽기 때문",
+        "$L_1$ 이 미분 가능하기 때문",
+        "$L_2$ 는 볼록하지 않기 때문"
+      ],
+      "answer": [1],
+      "explanation": "$L_2$ 공은 원이라 매끄러워 접점이 축 위에 올 확률이 낮지만, $L_1$ 공은 축 위에 꼭짓점이 있어 최적해가 그 지점에서 잡히기 쉽다. 그 결과 일부 좌표가 정확히 0이 되어 희소해가 나온다.",
+      "difficulty": 3,
+      "lessonId": "la-inner-product",
+      "tags": ["노름", "정규화"]
+    }
+  ]
+}

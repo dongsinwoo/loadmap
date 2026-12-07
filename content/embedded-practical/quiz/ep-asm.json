@@ -1,0 +1,185 @@
+{
+  "chapterId": "ep-asm",
+  "items": [
+    {
+      "id": "epq-asm-01",
+      "type": "short",
+      "stem": "2019·2024 LED 코드에서 `MVN r3, r2` 가 처음 읽는 r2 를 초기화하는 빈칸 명령어를 쓰시오. (LED 는 0x00 부터 0xFE 까지 증가하며 출력되고, 반전 연산으로 출력값을 만든다)",
+      "answer": [
+        "MOV r2, #0xFF",
+        "MOV r2,#0xFF",
+        "mov r2, #0xff",
+        "MOV r2, #255",
+        "MOV r2, #0XFF"
+      ],
+      "explanation": "루프 안에서 값을 받은 적 없이 처음 읽히는 레지스터가 r2 다. 반전해서 0x00 부터 나가려면 반전 전 값은 0xFF 부터 감소해야 한다.",
+      "difficulty": 2,
+      "lessonId": "ep-asm",
+      "tags": [
+        "LED",
+        "MVN"
+      ]
+    },
+    {
+      "id": "epq-asm-02",
+      "type": "short",
+      "stem": "워치독 제어 레지스터가 0xEA200000 이고 0 을 쓰면 꺼진다. `LDR r0, =0xEA200000` / ( ① ) / `STR r1, [r0]` 에서 ① 을 쓰시오.",
+      "answer": [
+        "MOV r1, #0",
+        "MOV r1,#0",
+        "MOV r1, #0x0",
+        "MOV r1, #0x00",
+        "mov r1, #0"
+      ],
+      "explanation": "STR r1, [r0] 이 r1 의 값을 주소에 쓰므로, 그 전에 r1 을 0 으로 만든다. 2024 기출(2021 은 빈칸 위치만 다름).",
+      "difficulty": 1,
+      "lessonId": "ep-asm",
+      "tags": [
+        "워치독",
+        "메모리 맵 I/O"
+      ]
+    },
+    {
+      "id": "epq-asm-03",
+      "type": "short",
+      "stem": "0xEA200000 같은 큰 상수를 레지스터에 넣을 때 MOV 대신 쓰는 의사 명령의 형태를 쓰시오. (r0 에 넣는다고 가정)",
+      "answer": [
+        "LDR r0, =0xEA200000",
+        "LDR r0,=0xEA200000",
+        "ldr r0, =0xea200000"
+      ],
+      "explanation": "MOV 의 즉시값은 8비트 값을 짝수 번 회전한 형태만 가능하다. 표현이 안 되는 상수는 어셈블러가 리터럴 풀에 두고 LDR = 로 읽어 온다.",
+      "difficulty": 2,
+      "lessonId": "ep-asm",
+      "tags": [
+        "LDR",
+        "의사명령"
+      ]
+    },
+    {
+      "id": "epq-asm-04",
+      "type": "short",
+      "stem": "`STMFD sp!, {fp, lr}` 을 실행하면 sp 는 몇 바이트, 어느 방향으로 변하는가? (예: 4바이트 증가)",
+      "answer": [
+        "8바이트 감소",
+        "8 바이트 감소",
+        "8byte 감소",
+        "8바이트감소",
+        "-8"
+      ],
+      "explanation": "레지스터 2개 × 4바이트 = 8바이트. FD(Full Descending) 스택이라 주소가 줄어드는 쪽으로 쌓는다. 2025 기출.",
+      "difficulty": 1,
+      "lessonId": "ep-asm",
+      "tags": [
+        "스택",
+        "STMFD"
+      ]
+    },
+    {
+      "id": "epq-asm-05",
+      "type": "short",
+      "stem": "함수 끝에서 `STMFD sp!, {fp, lr}` 로 저장한 값을 복원하면서 곧바로 호출한 곳으로 복귀하는 명령어 한 줄을 쓰시오.",
+      "answer": [
+        "LDMFD sp!, {fp, pc}",
+        "LDMFD sp!,{fp,pc}",
+        "ldmfd sp!, {fp, pc}",
+        "POP {fp, pc}",
+        "LDMIA sp!, {fp, pc}"
+      ],
+      "explanation": "저장해 둔 lr 값을 pc 로 꺼내면 그 주소로 바로 분기한다. 최신 문법으로는 POP {fp, pc}.",
+      "difficulty": 2,
+      "lessonId": "ep-asm",
+      "tags": [
+        "스택",
+        "LDMFD"
+      ]
+    },
+    {
+      "id": "epq-asm-06",
+      "type": "short",
+      "stem": "`mov r1, #64` 로 시작해 루프마다 `ldr r2, [r3], #4` 와 `subs r1, r1, #1` / `bne Loop` 를 실행한다. 루프 반복 횟수와 처리한 총 바이트 수를 쓰시오. (예: 10회, 40바이트)",
+      "answer": [
+        "64회, 256바이트",
+        "64회 256바이트",
+        "64, 256",
+        "64회,256바이트",
+        "64번, 256바이트"
+      ],
+      "explanation": "r1 이 64 에서 0 이 될 때까지 64회. ldr 은 4바이트(워드)를 읽고 r3 를 4 증가(post-index) → 64 × 4 = 256바이트. 2025 기출.",
+      "difficulty": 2,
+      "lessonId": "ep-asm",
+      "tags": [
+        "post-index",
+        "루프"
+      ]
+    },
+    {
+      "id": "epq-asm-07",
+      "type": "short",
+      "stem": "r3 = 0x1000 일 때 `LDR r2, [r3], #4` 를 실행하면 실제로 읽는 메모리 주소는? (16진수로)",
+      "answer": [
+        "0x1000",
+        "1000",
+        "0X1000"
+      ],
+      "explanation": "post-index 는 현재 r3 주소에서 먼저 읽고, 그다음 r3 를 0x1004 로 갱신한다. [r3, #4]! (pre-index) 였다면 0x1004 를 읽는다.",
+      "difficulty": 2,
+      "lessonId": "ep-asm",
+      "tags": [
+        "post-index"
+      ]
+    },
+    {
+      "id": "epq-asm-08",
+      "type": "short",
+      "stem": "`BL func` 를 실행할 때 복귀 주소가 저장되는 레지스터의 이름(별칭)을 쓰시오.",
+      "answer": [
+        "lr",
+        "LR",
+        "r14",
+        "R14",
+        "링크 레지스터",
+        "link register"
+      ],
+      "explanation": "r14 = lr(Link Register). 함수 안에서 다시 BL 을 하면 덮이므로 진입 시 스택에 저장한다.",
+      "difficulty": 1,
+      "lessonId": "ep-asm",
+      "tags": [
+        "레지스터"
+      ]
+    },
+    {
+      "id": "epq-asm-09",
+      "type": "short",
+      "stem": "`SUBS r1, r1, #1` 의 결과가 0 이 되었을 때 1 로 세트되는 CPSR 플래그는?",
+      "answer": [
+        "Z",
+        "Z 플래그",
+        "Zero",
+        "Z flag"
+      ],
+      "explanation": "S 접미사가 붙으면 결과에 따라 N·Z·C·V 를 갱신한다. 0 이면 Z = 1 이 되어 BNE 는 분기하지 않고 루프를 빠져나온다.",
+      "difficulty": 1,
+      "lessonId": "ep-asm",
+      "tags": [
+        "CPSR",
+        "플래그"
+      ]
+    },
+    {
+      "id": "epq-asm-10",
+      "type": "short",
+      "stem": "특정 비트를 0 으로 지우는 ARM 명령어(비트 클리어)의 이름을 쓰시오.",
+      "answer": [
+        "BIC",
+        "bic"
+      ],
+      "explanation": "BIC Rd, Rn, #mask → Rd = Rn AND NOT mask. 켜기는 ORR, 반전은 EOR, 남기기는 AND.",
+      "difficulty": 1,
+      "lessonId": "ep-asm",
+      "tags": [
+        "비트연산"
+      ]
+    }
+  ]
+}

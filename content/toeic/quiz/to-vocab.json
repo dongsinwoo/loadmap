@@ -1,0 +1,485 @@
+{
+  "chapterId": "to-vocab",
+  "items": [
+    {
+      "id": "to-v-q01",
+      "type": "mcq",
+      "stem": "The production team worked overtime to ______ the deadline for the client.",
+      "choices": [
+        "meet",
+        "reach",
+        "arrive",
+        "catch"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "**meet a deadline**(마감을 지키다)이 고정된 콜로케이션이다. meet 은 requirements, expectations, demand, standards 와도 짝을 이룬다. 어휘 문제는 이런 짝을 알면 5초, 모르면 답이 안 나온다.",
+      "difficulty": 2,
+      "lessonId": "to-collocations",
+      "tags": [
+        "콜로케이션"
+      ]
+    },
+    {
+      "id": "to-v-q02",
+      "type": "mcq",
+      "stem": "All employees must ______ with the new safety regulations.",
+      "choices": [
+        "comply",
+        "obey",
+        "follow",
+        "adhere"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "**comply with** 가 정답이다. adhere 도 '고수하다'지만 **adhere to** 로 전치사가 다르다. obey/follow 는 전치사 없이 목적어를 직접 취한다. **동사와 전치사를 세트로** 외워야 하는 이유다.",
+      "difficulty": 3,
+      "lessonId": "to-collocations",
+      "tags": [
+        "동사+전치사"
+      ]
+    },
+    {
+      "id": "to-v-q03",
+      "type": "mcq",
+      "stem": "The new pricing strategy had a significant ______ on quarterly revenue.",
+      "choices": [
+        "affect",
+        "effect",
+        "effective",
+        "affected"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "관사 a 와 형용사 significant 뒤이므로 **명사** 자리다. **affect 는 동사(영향을 주다), effect 는 명사(영향)** 이며 여기에 짝 전치사 **on** 이 붙는다(effect on). 혼동 어휘 최다 출제 쌍이다.",
+      "difficulty": 2,
+      "lessonId": "to-collocations",
+      "tags": [
+        "혼동어휘"
+      ]
+    },
+    {
+      "id": "to-v-q04",
+      "type": "mcq",
+      "stem": "Please ______ the customer of the shipping delay as soon as possible.",
+      "choices": [
+        "announce",
+        "inform",
+        "say",
+        "explain"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "**inform + 사람 + of + 내용** 구조다. announce 는 'announce **the delay to** the customer' 처럼 내용이 먼저 온다. inform, notify, remind, assure 는 **사람 목적어가 먼저** 오는 그룹이다.",
+      "difficulty": 3,
+      "lessonId": "to-collocations",
+      "tags": [
+        "동사구조"
+      ]
+    },
+    {
+      "id": "to-v-q05",
+      "type": "mcq",
+      "stem": "The company offers ______ salaries to attract skilled professionals.",
+      "choices": [
+        "competitive",
+        "competitor",
+        "competition",
+        "competitively"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "명사(salaries) 앞이므로 형용사 자리이고, **competitive salary**(경쟁력 있는 급여)가 빈출 콜로케이션이다. competitive price 도 함께 외운다.",
+      "difficulty": 1,
+      "lessonId": "to-collocations",
+      "tags": [
+        "콜로케이션"
+      ]
+    },
+    {
+      "id": "to-v-q06",
+      "type": "mcq",
+      "stem": "비즈니스 문서에서 'minutes' 가 뜻하는 것은?",
+      "choices": [
+        "분(시간 단위)",
+        "회의록",
+        "세부 사항",
+        "일정"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "**the minutes of the meeting = 회의록**이다. 이처럼 일상 의미와 다른 비즈니스 의미를 익혀야 한다. 다른 예: article(조항), interest(이자), balance(잔액), terms(조건), issue(발행하다), address(다루다).",
+      "difficulty": 2,
+      "lessonId": "to-collocations",
+      "tags": [
+        "비즈니스어휘"
+      ]
+    },
+    {
+      "id": "to-v-q07",
+      "type": "mcq",
+      "stem": "The delay ______ from a shortage of raw materials.",
+      "choices": [
+        "resulted in",
+        "resulted from",
+        "caused",
+        "led"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "**result from = ~에서 비롯되다(원인)**, **result in = ~을 초래하다(결과)**. 지연이 자재 부족'에서 비롯된' 것이므로 result from 이다. 방향이 반대라 자주 출제된다.",
+      "difficulty": 3,
+      "lessonId": "to-collocations",
+      "tags": [
+        "동사+전치사"
+      ]
+    },
+    {
+      "id": "to-v-q08",
+      "type": "mcq",
+      "stem": "Hybrid vehicles are more ______ than conventional cars in terms of fuel consumption.",
+      "choices": [
+        "economic",
+        "economical",
+        "economy",
+        "economically"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "**economical = 절약되는(경제적인)**, **economic = 경제의**. 연비 이야기이므로 economical 이다. 'economic growth'(경제 성장)와 구분한다. -ic / -ical 쌍은 의미가 갈리므로 주의: historic/historical, classic/classical.",
+      "difficulty": 3,
+      "lessonId": "to-collocations",
+      "tags": [
+        "혼동어휘"
+      ]
+    },
+    {
+      "id": "to-v-q09",
+      "type": "mcq",
+      "stem": "We look forward to ______ from you regarding the proposal.",
+      "choices": [
+        "hear",
+        "hearing",
+        "heard",
+        "be heard"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "**look forward to 의 to 는 전치사**이므로 뒤에 동명사가 온다. 'be committed to', 'be accustomed to', 'object to' 도 같은 구조다. to부정사로 착각하기 쉬운 대표 함정이다.",
+      "difficulty": 3,
+      "lessonId": "to-collocations",
+      "tags": [
+        "동명사"
+      ]
+    },
+    {
+      "id": "to-v-q10",
+      "type": "mcq",
+      "stem": "Attendance at the orientation session is ______ for all new hires.",
+      "choices": [
+        "mandatory",
+        "voluntary",
+        "optional",
+        "temporary"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "신입사원 전원 대상이므로 **mandatory(의무적인)** 다. voluntary/optional 은 '선택적'이라 for all new hires 와 논리적으로 어긋난다. 어휘 문제는 **문장의 논리(긍정/부정, 전체/일부)** 를 함께 본다.",
+      "difficulty": 2,
+      "lessonId": "to-collocations",
+      "tags": [
+        "어휘"
+      ]
+    },
+    {
+      "id": "to-vx-01",
+      "type": "mcq",
+      "stem": "The company reported a ______ increase in overseas sales last quarter.",
+      "choices": [
+        "considerable",
+        "considerate",
+        "considering",
+        "consideration"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "considerable 은 '상당한(양·정도)', considerate 는 '사려 깊은(사람)'이다. 명사 increase 앞이므로 형용사 자리이며 의미상 considerable 이 맞다.",
+      "difficulty": 3,
+      "lessonId": "to-confusing",
+      "tags": [
+        "혼동어휘"
+      ]
+    },
+    {
+      "id": "to-vx-02",
+      "type": "mcq",
+      "stem": "All client records must be kept strictly ______.",
+      "choices": [
+        "confident",
+        "confidential",
+        "confidence",
+        "confidently"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "confidential 은 '기밀의', confident 는 '자신 있는'이다. be kept + 형용사 구조다.",
+      "difficulty": 2,
+      "lessonId": "to-confusing",
+      "tags": [
+        "혼동어휘"
+      ]
+    },
+    {
+      "id": "to-vx-03",
+      "type": "mcq",
+      "stem": "Choosing a hybrid vehicle proved to be the more ______ option for the delivery fleet.",
+      "choices": [
+        "economic",
+        "economical",
+        "economy",
+        "economically"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "economical 은 '비용이 절약되는', economic 은 '경제(학)의'다. 연료비 절감 맥락이므로 economical 이다.",
+      "difficulty": 3,
+      "lessonId": "to-confusing",
+      "tags": [
+        "혼동어휘"
+      ]
+    },
+    {
+      "id": "to-vx-04",
+      "type": "mcq",
+      "stem": "Please contact the department ______ for further assistance.",
+      "choices": [
+        "direct",
+        "directly",
+        "director",
+        "direction"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "동사 contact 를 수식하는 부사 자리다. contact 는 타동사이므로 뒤에 전치사를 쓰지 않는다는 점도 함께 기억한다.",
+      "difficulty": 2,
+      "lessonId": "to-confusing",
+      "tags": [
+        "파생어"
+      ]
+    },
+    {
+      "id": "to-vx-05",
+      "type": "mcq",
+      "stem": "The technician will ______ the malfunctioning printer this afternoon.",
+      "choices": [
+        "repair",
+        "repel",
+        "reply",
+        "replace"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "고장 난 프린터를 '수리하다'는 repair 다. replace(교체하다)도 가능해 보이지만 뒤에 with 없이 쓰이며 문맥상 수리가 자연스럽다.",
+      "difficulty": 2,
+      "lessonId": "to-confusing",
+      "tags": [
+        "어휘"
+      ]
+    },
+    {
+      "id": "to-vx-06",
+      "type": "mcq",
+      "stem": "The seminar has been ______ until further notice due to low enrollment.",
+      "choices": [
+        "postponed",
+        "promoted",
+        "proposed",
+        "provided"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "until further notice(추후 공지까지)와 결합하는 것은 '연기되다'이다. postpone = put off = delay = reschedule 로 패러프레이징된다.",
+      "difficulty": 2,
+      "lessonId": "to-paraphrase",
+      "tags": [
+        "패러프레이징"
+      ]
+    },
+    {
+      "id": "to-vx-07",
+      "type": "mcq",
+      "stem": "다음 중 'free of charge' 와 바꿔 쓸 수 있는 표현은?",
+      "choices": [
+        "complimentary",
+        "confidential",
+        "compulsory",
+        "competitive"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "free of charge = at no cost = complimentary 다. Part 7 광고 지문에서 정답 선지로 자주 등장한다.",
+      "difficulty": 2,
+      "lessonId": "to-paraphrase",
+      "tags": [
+        "패러프레이징"
+      ]
+    },
+    {
+      "id": "to-vx-08",
+      "type": "mcq",
+      "stem": "지문의 'The shipment is running behind schedule.' 을 가장 잘 바꾼 선지는?",
+      "choices": [
+        "A delivery has been delayed.",
+        "An order was canceled.",
+        "A payment is overdue.",
+        "A product is unavailable."
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "running behind schedule = delayed 다. 정답 선지는 지문 단어를 그대로 쓰지 않고 상위 개념으로 바꾼다.",
+      "difficulty": 3,
+      "lessonId": "to-paraphrase",
+      "tags": [
+        "패러프레이징"
+      ]
+    },
+    {
+      "id": "to-vx-09",
+      "type": "mcq",
+      "stem": "Employees are asked to ______ the online survey by Friday.",
+      "choices": [
+        "fill out",
+        "fill in for",
+        "fill up",
+        "fill on"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "fill out a form/survey = complete 다. fill in for 는 '~를 대신하다'라는 전혀 다른 뜻이다.",
+      "difficulty": 3,
+      "lessonId": "to-paraphrase",
+      "tags": [
+        "구동사"
+      ]
+    },
+    {
+      "id": "to-vx-10",
+      "type": "mcq",
+      "stem": "다음 중 뒤에 전치사를 쓰지 않는 타동사끼리 묶인 것은?",
+      "choices": [
+        "discuss, attend, contact",
+        "listen, wait, look",
+        "apply, comply, respond",
+        "depend, rely, focus"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "discuss the issue, attend the meeting, contact us 처럼 전치사 없이 목적어를 취한다. approach, reach, mention 도 같은 부류다.",
+      "difficulty": 3,
+      "lessonId": "to-confusing",
+      "tags": [
+        "동사"
+      ]
+    },
+    {
+      "id": "to-vx-11",
+      "type": "mcq",
+      "stem": "The new policy will take ______ on the first of next month.",
+      "choices": [
+        "effect",
+        "affect",
+        "effective",
+        "effectively"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "take effect(시행되다)가 고정 표현이다. effect 는 명사, affect 는 동사다.",
+      "difficulty": 3,
+      "lessonId": "to-confusing",
+      "tags": [
+        "혼동어휘"
+      ]
+    },
+    {
+      "id": "to-vx-12",
+      "type": "mcq",
+      "stem": "We need to ______ that all safety procedures are followed.",
+      "choices": [
+        "assure",
+        "ensure",
+        "insure",
+        "assume"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "ensure + that절 = 보장하다. assure 는 사람을 목적어로(assure you that), insure 는 보험을 뜻한다.",
+      "difficulty": 3,
+      "lessonId": "to-confusing",
+      "tags": [
+        "혼동어휘"
+      ]
+    },
+    {
+      "id": "to-vx-13",
+      "type": "mcq",
+      "stem": "'I'll look into the matter.' 를 바꾼 표현으로 알맞은 것은?",
+      "choices": [
+        "investigate",
+        "ignore",
+        "postpone",
+        "approve"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "look into = investigate(조사하다)다. 구동사를 격식 동사로 바꾸는 것이 TOEIC 패러프레이징의 대표 패턴이다.",
+      "difficulty": 2,
+      "lessonId": "to-paraphrase",
+      "tags": [
+        "패러프레이징"
+      ]
+    },
+    {
+      "id": "to-vx-14",
+      "type": "mcq",
+      "stem": "The department is currently ______, so hiring will begin next month.",
+      "choices": [
+        "understaffed",
+        "overqualified",
+        "reimbursed",
+        "complimentary"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "understaffed = 인력이 부족한. 선지에서는 lacking employees 로 바뀌어 나온다.",
+      "difficulty": 3,
+      "lessonId": "to-confusing",
+      "tags": [
+        "어휘"
+      ]
+    }
+  ]
+}

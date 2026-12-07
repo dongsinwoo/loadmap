@@ -1,0 +1,18 @@
+{
+  "title": "디지털논리회로",
+  "tagline": "0과 1로 계산하는 기계를 직접 설계한다",
+  "about": "수 체계와 불 대수에서 출발해 조합·순차 회로, 유한상태기계, 타이밍 분석, Verilog RTL, 메모리·FPGA까지. 임베디드 실무(MCU 주변회로·FPGA·CDC 버그)와 컴퓨터구조 과목의 공통 토대다.",
+  "chapters": [
+    { "id": "dg-number", "title": "1. 수 체계와 코드", "desc": "진법 변환, 2의 보수, 오버플로, BCD·그레이·해밍" },
+    { "id": "dg-boolean", "title": "2. 불 대수와 논리 게이트", "desc": "공리와 정리, 드모르간, SOP/POS, NAND 완전성" },
+    { "id": "dg-minimize", "title": "3. 논리식 간소화", "desc": "카르노맵, 무관항, Quine-McCluskey, 해저드" },
+    { "id": "dg-combinational", "title": "4. 조합논리 블록", "desc": "디코더·먹서·인코더, 함수 구현, 계층 설계" },
+    { "id": "dg-arithmetic", "title": "5. 산술 회로와 ALU", "desc": "리플캐리의 한계, 캐리 예측, 곱셈기, ALU" },
+    { "id": "dg-latch-ff", "title": "6. 래치와 플립플롭", "desc": "SR·D·JK·T, 레벨 대 에지, 셋업·홀드" },
+    { "id": "dg-sequential", "title": "7. 레지스터와 카운터", "desc": "시프트 레지스터, 동기·비동기 카운터, LFSR" },
+    { "id": "dg-fsm", "title": "8. 유한상태기계 설계", "desc": "Moore·Mealy, 상태 축소, 상태 할당, one-hot" },
+    { "id": "dg-timing", "title": "9. 타이밍과 메타스테이빌리티", "desc": "최대 주파수, 홀드 위반, 클럭 스큐, CDC" },
+    { "id": "dg-hdl", "title": "10. Verilog RTL 설계", "desc": "합성 가능한 코딩 스타일, blocking 대 non-blocking, 테스트벤치" },
+    { "id": "dg-memory", "title": "11. 메모리와 프로그래머블 로직", "desc": "SRAM·DRAM, ROM 기반 논리, PLA, FPGA LUT 구조" }
+  ]
+}

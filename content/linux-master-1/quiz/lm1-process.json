@@ -1,0 +1,362 @@
+{
+  "chapterId": "lm1-process",
+  "items": [
+    {
+      "id": "lm1-p-q01",
+      "type": "mcq",
+      "stem": "좀비(Z) 프로세스와 고아(orphan) 프로세스의 차이로 옳은 것은?",
+      "choices": [
+        "둘 다 시스템에 심각한 문제를 일으킨다",
+        "좀비는 자식이 종료됐으나 부모가 wait() 로 회수하지 않은 상태이고, 고아는 부모가 먼저 죽어 init/systemd 가 입양해 정상 회수되므로 문제가 아니다",
+        "좀비는 kill -9 로 즉시 제거된다",
+        "고아 프로세스는 CPU 를 계속 점유한다"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "좀비는 이미 죽은 상태라 kill 이 통하지 않는다. 프로세스 테이블 항목만 차지하므로 부모 프로세스를 종료하거나 고쳐야 하며, 부모가 죽으면 init 이 입양해 정리된다.",
+      "difficulty": 3,
+      "lessonId": "lm1-process",
+      "tags": [
+        "프로세스"
+      ]
+    },
+    {
+      "id": "lm1-p-q02",
+      "type": "numeric",
+      "stem": "프로세스를 강제로 즉시 종료시키며 프로세스가 가로챌 수 없는 시그널의 번호는?",
+      "answer": {
+        "value": 9,
+        "tol": 0.1
+      },
+      "explanation": "SIGKILL(9)과 SIGSTOP(19)만 무시·처리할 수 없다. 다만 정리 작업 없이 즉사하므로 임시 파일·락이 남을 수 있어, 반드시 SIGTERM(15)을 먼저 보내야 한다.",
+      "difficulty": 1,
+      "lessonId": "lm1-process",
+      "tags": [
+        "시그널"
+      ]
+    },
+    {
+      "id": "lm1-p-q03",
+      "type": "mcq",
+      "stem": "데몬 프로세스에 설정 파일을 다시 읽게 할 때 관례적으로 사용하는 시그널은?",
+      "choices": [
+        "SIGTERM(15)",
+        "SIGHUP(1)",
+        "SIGKILL(9)",
+        "SIGINT(2)"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "원래는 터미널 연결 종료를 알리는 시그널이지만, 데몬은 제어 터미널이 없으므로 관례적으로 설정 재읽기 용도로 재정의해 사용한다. `kill -HUP $(pidof nginx)` 형태로 쓴다.",
+      "difficulty": 3,
+      "lessonId": "lm1-process",
+      "tags": [
+        "시그널"
+      ]
+    },
+    {
+      "id": "lm1-p-q04",
+      "type": "mcq",
+      "stem": "kill -9 를 보냈는데도 종료되지 않는 프로세스의 STAT 이 D 였다. 이유는?",
+      "choices": [
+        "권한이 부족해서",
+        "무중단(uninterruptible) I/O 대기 상태라 커널이 시그널을 전달할 수 없기 때문 — NFS 장애나 디스크 고장 등 근본 원인을 해결해야 한다",
+        "좀비 상태라서",
+        "우선순위가 너무 높아서"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "D 상태는 커널 내부에서 I/O 완료를 기다리는 중이라 시그널 처리 지점에 도달하지 못한다. 스토리지 응답이 돌아오거나 시스템을 재부팅해야 해소된다.",
+      "difficulty": 4,
+      "lessonId": "lm1-process",
+      "tags": [
+        "프로세스상태"
+      ]
+    },
+    {
+      "id": "lm1-p-q05",
+      "type": "mcq",
+      "stem": "일반 사용자가 자신의 프로세스에 대해 `renice -n -5 -p 1234` 를 실행하면?",
+      "choices": [
+        "정상적으로 우선순위가 높아진다",
+        "권한 오류가 발생한다 — 일반 사용자는 nice 값을 올릴(우선순위를 낮출) 수만 있다",
+        "값이 자동으로 0 으로 조정된다",
+        "프로세스가 종료된다"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "nice 값 범위는 -20(최고 우선순위)~+19(최저)이며 음수 지정은 root 만 가능하다. 일반 사용자가 시스템 자원을 독점하는 것을 막기 위한 정책이다.",
+      "difficulty": 3,
+      "lessonId": "lm1-process",
+      "tags": [
+        "nice"
+      ]
+    },
+    {
+      "id": "lm1-p-q06",
+      "type": "mcq",
+      "stem": "crontab 항목 `30 9 * * 1-5 /backup.sh` 의 실행 시점은?",
+      "choices": [
+        "매일 09:30",
+        "월요일부터 금요일까지 매일 09:30",
+        "매월 9 일 30 분",
+        "매주 일요일 09:30"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "필드 순서는 분·시·일·월·요일이다. 요일은 0~7 이며 0 과 7 이 모두 일요일이므로 1-5 는 월~금이다. 참고로 /etc/crontab 은 여기에 실행 사용자 필드가 추가된 6 필드다.",
+      "difficulty": 2,
+      "lessonId": "lm1-process",
+      "tags": [
+        "cron"
+      ]
+    },
+    {
+      "id": "lm1-p-q07",
+      "type": "multi",
+      "stem": "터미널에서는 잘 실행되는 스크립트가 cron 에서만 실패할 때 점검할 사항을 **모두** 고르시오.",
+      "choices": [
+        "명령을 절대 경로로 작성했는지 (cron 의 PATH 는 매우 제한적)",
+        "필요한 환경 변수를 스크립트 안에서 직접 설정했는지",
+        "출력을 `>> /var/log/x.log 2>&1` 로 리다이렉션했는지",
+        "스크립트를 root 홈 디렉터리에 두었는지"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "위치는 무관하다. cron 은 로그인 셸이 아니라서 .bashrc/.bash_profile 이 적용되지 않는 것이 핵심 원인이며, date 포맷의 %는 \\%로 이스케이프해야 하는 함정도 있다.",
+      "difficulty": 4,
+      "lessonId": "lm1-process",
+      "tags": [
+        "cron"
+      ]
+    },
+    {
+      "id": "lm1-p-q08",
+      "type": "mcq",
+      "stem": "리눅스에서 `uptime` 의 로드 평균이 높은데 top 의 CPU 사용률은 낮았다. 가장 가능성 높은 원인은?",
+      "choices": [
+        "메모리 누수",
+        "리눅스 로드 평균은 D 상태(디스크 I/O 대기) 프로세스도 포함하므로, 스토리지 병목일 가능성이 높다 — iostat 의 %util·await 로 확인한다",
+        "네트워크 지연",
+        "커널 버그"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "유닉스 계열 중 리눅스만의 특징적 정의다. 로드 평균은 CPU 코어 수와 비교해야 의미가 있고, I/O 대기가 원인이면 CPU 를 늘려도 해결되지 않는다.",
+      "difficulty": 4,
+      "lessonId": "lm1-process",
+      "tags": [
+        "성능모니터링"
+      ]
+    },
+    {
+      "id": "lm1x-pr-01",
+      "type": "mcq",
+      "stem": "ps 결과에서 STAT 이 Z 인 프로세스에 대한 조치로 옳은 것은?",
+      "choices": [
+        "kill -9 로 종료한다",
+        "부모 프로세스를 종료해 init 이 수거하게 한다",
+        "재부팅만이 방법이다",
+        "nice 값을 조정한다"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "좀비는 이미 종료된 상태라 시그널이 통하지 않는다. 부모가 wait() 하지 않아 남은 것이므로 부모를 종료하면 init(systemd)이 입양해 정리한다.",
+      "difficulty": 3,
+      "lessonId": "lm1-monitor",
+      "tags": [
+        "프로세스"
+      ]
+    },
+    {
+      "id": "lm1x-pr-02",
+      "type": "mcq",
+      "stem": "프로세스에 설정 파일을 다시 읽게 할 때 관례적으로 보내는 시그널은?",
+      "choices": [
+        "SIGKILL(9)",
+        "SIGHUP(1)",
+        "SIGTERM(15)",
+        "SIGINT(2)"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "많은 데몬이 SIGHUP 을 받으면 설정을 재적용한다. kill -1 <PID> 형태로 보낸다.",
+      "difficulty": 2,
+      "lessonId": "lm1-monitor",
+      "tags": [
+        "시그널"
+      ]
+    },
+    {
+      "id": "lm1x-pr-03",
+      "type": "mcq",
+      "stem": "nice 값에 대한 설명으로 옳은 것은?",
+      "choices": [
+        "범위는 0~99 이며 클수록 우선순위가 높다",
+        "범위는 -20~19 이며 값이 작을수록 우선순위가 높다",
+        "일반 사용자도 음수 값을 지정할 수 있다",
+        "renice 로는 변경할 수 없다"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "-20 이 가장 높은 우선순위, 19 가 가장 낮다. 음수 지정은 root 만 가능하다.",
+      "difficulty": 2,
+      "lessonId": "lm1-monitor",
+      "tags": [
+        "우선순위"
+      ]
+    },
+    {
+      "id": "lm1x-pr-04",
+      "type": "mcq",
+      "stem": "crontab 항목 '0 */2 * * * /script.sh' 의 실행 시점은?",
+      "choices": [
+        "매일 2시",
+        "2시간마다 정각",
+        "매월 2일",
+        "2분마다"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "시 필드의 */2 는 0,2,4,...22 시를 의미하고 분이 0 이므로 2시간마다 정각에 실행된다.",
+      "difficulty": 2,
+      "lessonId": "lm1-monitor",
+      "tags": [
+        "cron"
+      ]
+    },
+    {
+      "id": "lm1x-pr-05",
+      "type": "mcq",
+      "stem": "/etc/crontab 이 사용자 crontab 과 다른 점은?",
+      "choices": [
+        "요일 필드가 없다",
+        "명령 앞에 실행할 사용자 필드가 추가된다",
+        "분 단위 설정이 불가능하다",
+        "주석을 쓸 수 없다"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "시스템 crontab 은 '분 시 일 월 요일 사용자 명령' 형식으로 6번째에 사용자 필드가 있다.",
+      "difficulty": 3,
+      "lessonId": "lm1-monitor",
+      "tags": [
+        "cron"
+      ]
+    },
+    {
+      "id": "lm1x-pr-06",
+      "type": "mcq",
+      "stem": "로그인 실패 기록이 저장되는 파일과 조회 명령의 짝으로 옳은 것은?",
+      "choices": [
+        "/var/log/wtmp - last",
+        "/var/log/btmp - lastb",
+        "/var/log/lastlog - who",
+        "/var/run/utmp - lastb"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "btmp 는 실패 기록이며 lastb 로 본다. wtmp 는 로그인 이력(last), utmp 는 현재 접속(who·w)이다.",
+      "difficulty": 2,
+      "lessonId": "lm1-monitor",
+      "tags": [
+        "로그"
+      ]
+    },
+    {
+      "id": "lm1x-pr-07",
+      "type": "mcq",
+      "stem": "free 명령 결과에서 실제 사용 가능한 메모리를 판단할 때 봐야 하는 열은?",
+      "choices": [
+        "free",
+        "available",
+        "buff/cache",
+        "shared"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "리눅스는 여유 메모리를 캐시로 활용하므로 free 열은 작게 보인다. 필요 시 회수 가능한 양까지 계산한 available 을 본다.",
+      "difficulty": 3,
+      "lessonId": "lm1-monitor",
+      "tags": [
+        "메모리"
+      ]
+    },
+    {
+      "id": "lm1x-pr-08",
+      "type": "mcq",
+      "stem": "vmstat 출력에서 si/so 값이 지속적으로 크게 나타난다면 의심할 상황은?",
+      "choices": [
+        "디스크 불량",
+        "스왑 발생(메모리 부족)",
+        "네트워크 지연",
+        "CPU 인터럽트 폭주"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "si(swap in)·so(swap out)는 스왑 입출력량이다. 지속적으로 크면 물리 메모리 부족을 뜻한다.",
+      "difficulty": 3,
+      "lessonId": "lm1-monitor",
+      "tags": [
+        "모니터링"
+      ]
+    },
+    {
+      "id": "lm1x-pr-09",
+      "type": "mcq",
+      "stem": "파일을 삭제했는데 df 로 본 사용량이 줄지 않는 원인으로 가장 적절한 것은?",
+      "choices": [
+        "파일시스템 손상",
+        "프로세스가 해당 파일을 열고 있어 inode 가 해제되지 않음",
+        "inode 고갈",
+        "캐시 지연"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "lsof | grep deleted 로 확인하고 해당 프로세스를 재시작하면 공간이 반환된다. 로그 파일에서 자주 발생한다.",
+      "difficulty": 4,
+      "lessonId": "lm1-monitor",
+      "tags": [
+        "디스크"
+      ]
+    },
+    {
+      "id": "lm1x-pr-10",
+      "type": "mcq",
+      "stem": "rsyslog 설정에서 'authpriv.*' 의 의미로 옳은 것은?",
+      "choices": [
+        "인증 관련 facility 의 모든 우선순위",
+        "모든 facility 의 인증 메시지",
+        "우선순위 auth 이상",
+        "원격 전송 설정"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "'facility.priority' 형식이며 authpriv 는 인증 관련 facility, * 는 모든 우선순위를 뜻한다. 보통 /var/log/secure 로 보낸다.",
+      "difficulty": 3,
+      "lessonId": "lm1-monitor",
+      "tags": [
+        "로그"
+      ]
+    }
+  ]
+}

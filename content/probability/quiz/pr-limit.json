@@ -1,0 +1,80 @@
+{
+  "chapterId": "pr-limit",
+  "items": [
+    {
+      "id": "pr-l-q01",
+      "type": "mcq",
+      "stem": "동전을 던져 앞면이 10번 연속 나왔다. 대수의 법칙에 따르면?",
+      "choices": [
+        "다음엔 뒷면이 나올 확률이 높아진다",
+        "앞뒤 **비율**이 0.5로 수렴할 뿐, 개수 차이는 오히려 $\\sqrt n$ 정도로 커진다",
+        "앞면이 계속 나올 것이다",
+        "동전이 편향되었다고 확신할 수 있다"
+      ],
+      "answer": [1],
+      "explanation": "$\\frac{|H_n-T_n|}{n}\\to0$ 이지만 $|H_n-T_n|\\sim\\sqrt n\\to\\infty$ 다. '균형을 맞추려는 힘'은 없고, 단지 $n$ 이 커지면서 차이가 상대적으로 희석될 뿐이다. 이것이 **도박사의 오류**가 틀린 이유다.",
+      "difficulty": 2,
+      "lessonId": "pr-limit-theorems",
+      "tags": ["대수의법칙"]
+    },
+    {
+      "id": "pr-l-q02",
+      "type": "mcq",
+      "stem": "중심극한정리가 성립하지 **않는** 경우는?",
+      "choices": [
+        "원분포가 균등분포일 때",
+        "원분포가 매우 치우쳐 있을 때",
+        "원분포의 분산이 무한할 때 (예: 코시 분포)",
+        "표본이 100개일 때"
+      ],
+      "answer": [2],
+      "explanation": "CLT 는 유한한 평균과 분산을 요구한다. 코시 분포는 표본평균이 아무리 커져도 여전히 코시다. 치우친 분포는 더 큰 $n$ 이 필요할 뿐 성립은 한다.",
+      "difficulty": 3,
+      "lessonId": "pr-limit-theorems",
+      "tags": ["중심극한정리"]
+    },
+    {
+      "id": "pr-l-q03",
+      "type": "mcq",
+      "stem": "홍수 최대 수위나 금융 최대 손실을 모델링할 때 CLT 를 쓰면 안 되는 이유는?",
+      "choices": [
+        "표본이 부족해서",
+        "관심 대상이 평균이 아니라 **최댓값**이므로 극단값 이론(굼벨·프레셰·와이블)이 필요하기 때문",
+        "CLT 가 이산분포에만 적용되어서",
+        "분산을 알 수 없어서"
+      ],
+      "answer": [1],
+      "explanation": "CLT 는 합·평균의 극한 분포이고, 최댓값의 극한 분포는 전혀 다른 계열이다. 금융에서 '6시그마 사건'이 자주 발생하는 것은 극히 드문 일이 일어난 것이 아니라 정규분포 가정 자체가 틀렸다는 신호다.",
+      "difficulty": 3,
+      "lessonId": "pr-limit-theorems",
+      "tags": ["극단값이론"]
+    },
+    {
+      "id": "pr-l-q04",
+      "type": "mcq",
+      "stem": "표본이 클 때 $\\sigma$ 대신 표본표준편차 $s$ 를 써도 극한분포가 정규분포로 유지되는 근거는?",
+      "choices": ["대수의 법칙", "슬러츠키 정리", "체비쇼프 부등식", "젠센 부등식"],
+      "answer": [1],
+      "explanation": "$X_n\\xrightarrow{d}X$ 이고 $Y_n\\xrightarrow{p}c$ 이면 $X_n/Y_n\\xrightarrow{d}X/c$ 다. $s\\xrightarrow{p}\\sigma$ 이므로 $\\frac{\\bar X-\\mu}{s/\\sqrt n}\\xrightarrow{d}N(0,1)$ 이 된다.",
+      "difficulty": 3,
+      "lessonId": "pr-limit-theorems",
+      "tags": ["슬러츠키"]
+    },
+    {
+      "id": "pr-l-q05",
+      "type": "mcq",
+      "stem": "수렴의 강도 순서로 옳은 것은?",
+      "choices": [
+        "분포수렴 ⟹ 확률수렴 ⟹ 거의확실수렴",
+        "거의확실수렴 ⟹ 확률수렴 ⟹ 분포수렴",
+        "셋은 모두 동치다",
+        "확률수렴 ⟹ 거의확실수렴 ⟹ 분포수렴"
+      ],
+      "answer": [1],
+      "explanation": "거의확실수렴이 가장 강하고 분포수렴이 가장 약하다. 역은 성립하지 않는다. CLT 는 **분포수렴**이므로 '표준화한 것의 분포 모양'이 정규분포에 가까워진다는 뜻이지 특정 값에 수렴한다는 뜻이 아니다.",
+      "difficulty": 3,
+      "lessonId": "pr-limit-theorems",
+      "tags": ["수렴"]
+    }
+  ]
+}

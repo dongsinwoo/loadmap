@@ -1,0 +1,103 @@
+{
+  "chapterId": "es-travel",
+  "items": [
+    {
+      "id": "es-tv-q01",
+      "type": "cloze",
+      "stem": "입국심사 대화입니다. 빈칸을 채우세요.\n\n> **Officer**: What's the (1)_____ of your visit?\n> **Me**: Sightseeing.\n> **Officer**: How (2)_____ will you be staying?\n> **Me**: About five days.\n\n각각 한 단어",
+      "answer": ["purpose", "long"],
+      "explanation": "입국심사 질문은 사실상 5개로 고정되어 있다. 답변은 **명사 하나로 짧게** 하는 게 좋다. 장황하게 말하면 오히려 추가 질문을 받는다.",
+      "difficulty": 1,
+      "lessonId": "es-airport-hotel",
+      "tags": ["공항", "입국심사"]
+    },
+    {
+      "id": "es-tv-q02",
+      "type": "short",
+      "stem": "체크인 카운터에서 창가 좌석을 요청하세요. 영작하세요. (Can I 로 시작하는 6단어)",
+      "answer": [
+        "Can I have a window seat?",
+        "Can I have a window seat",
+        "Can I get a window seat?",
+        "Can I get a window seat"
+      ],
+      "explanation": "`window seat`(창가) ↔ `aisle seat`(통로). `aisle` 은 **s가 묵음**이라 /aɪl/ 로 발음한다. 발음을 모르면 못 알아듣는 대표 단어다.",
+      "difficulty": 1,
+      "lessonId": "es-airport-hotel",
+      "tags": ["공항"]
+    },
+    {
+      "id": "es-tv-q03",
+      "type": "short",
+      "stem": "짐이 나오지 않았습니다. 수하물 카운터에서 뭐라고 말할까요? 영작하세요. (My luggage 로 시작하는 4단어)",
+      "answer": [
+        "My luggage didn't arrive.",
+        "My luggage didn't arrive",
+        "My luggage did not arrive.",
+        "My luggage did not arrive",
+        "My luggage didn't come.",
+        "My luggage didn't come"
+      ],
+      "explanation": "`luggage` 는 **불가산 명사**라 `luggages` 라고 쓰지 않는다. 여러 개면 `two pieces of luggage` 다. `baggage` 도 같은 성질이다.",
+      "difficulty": 2,
+      "lessonId": "es-airport-hotel",
+      "tags": ["공항", "문제상황"]
+    },
+    {
+      "id": "es-tv-q04",
+      "type": "cloze",
+      "stem": "호텔 체크인 대화입니다. 빈칸을 채우세요.\n\n> **Front desk**: Checking in?\n> **Me**: Yes, I have a reservation (1)_____ Park.  ← Park 이름으로\n> **Front desk**: Could I see your passport?\n> **Me**: Here you (2)_____.  ← 여기 있습니다\n\n각각 한 단어",
+      "answer": ["under", "go"],
+      "explanation": "예약자명은 전치사 `under` 를 쓴다: `a reservation under Kim`. `Here you go.` 는 **물건을 건넬 때 쓰는 만능 표현**이다. `Here it is.` 도 같은 뜻이다.",
+      "difficulty": 2,
+      "lessonId": "es-airport-hotel",
+      "tags": ["호텔"]
+    },
+    {
+      "id": "es-tv-q05",
+      "type": "short",
+      "stem": "호텔 방의 에어컨이 고장 났습니다. 프런트에 전화해서 말하세요. 영작하세요. (The air conditioning 으로 시작)",
+      "answer": [
+        "The air conditioning isn't working.",
+        "The air conditioning isn't working",
+        "The air conditioning is not working.",
+        "The air conditioning is not working",
+        "The air conditioning doesn't work.",
+        "The air conditioning doesn't work"
+      ],
+      "explanation": "고장을 말할 때 `broken` 보다 **`It's not working.`** 이 훨씬 자주 쓰인다. 기계·전자제품 어디에나 통하는 만능 표현이라 이 하나만 외워도 대부분 해결된다.",
+      "difficulty": 2,
+      "lessonId": "es-airport-hotel",
+      "tags": ["호텔", "문제상황"],
+      "hint": "\"고장났다\"는 '작동하지 않는다'로 표현합니다."
+    },
+    {
+      "id": "es-tv-q06",
+      "type": "short",
+      "stem": "체크아웃 후 오후 5시까지 짐을 맡기고 싶습니다. 영작하세요. (Can I leave 로 시작, until 5 포함)",
+      "answer": [
+        "Can I leave my luggage here until 5?",
+        "Can I leave my luggage here until 5",
+        "Can I leave my bags here until 5?",
+        "Can I leave my bags here until 5",
+        "Can I leave my luggage until 5?",
+        "Can I leave my luggage until 5"
+      ],
+      "explanation": "여기서는 **상태의 지속**이므로 `until`(~까지 계속)을 쓴다. 완료 시점을 뜻하는 `by` 와 구분하자: `Submit it by 5.`(5시까지 제출) / `Stay until 5.`(5시까지 머물기)",
+      "difficulty": 3,
+      "lessonId": "es-airport-hotel",
+      "tags": ["호텔", "전치사"],
+      "hint": "지속의 '~까지'는 by 가 아닙니다."
+    },
+    {
+      "id": "es-tv-q07",
+      "type": "cloze",
+      "stem": "택시 안에서 하는 말입니다. 빈칸을 채우세요.\n\n> Could you (1)_____ me to this address?  ← 이 주소로 데려다 주세요\n> Could you (2)_____ me off at the corner?  ← 모퉁이에서 내려주세요\n\n각각 동사 한 단어",
+      "answer": ["take", "drop"],
+      "explanation": "`take me to ___` = ~로 데려다 주다, `drop off` = 내려주다 (↔ `pick up` 태우다). 주소는 말로 하기보다 **화면을 보여주는 게 확실하다**.",
+      "difficulty": 2,
+      "lessonId": "es-airport-hotel",
+      "tags": ["교통"]
+    }
+  ]
+}

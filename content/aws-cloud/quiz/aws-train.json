@@ -1,0 +1,127 @@
+{
+  "chapterId": "aws-train",
+  "items": [
+    {
+      "id": "aws-train-q01",
+      "type": "mcq",
+      "stem": "처음 학습 파이프라인을 붙일 때 기본 실행기는?",
+      "choices": [
+        "바로 EKS GPU 클러스터",
+        "시작-종료가 닫히는 SageMaker Training (또는 동등한 잡)",
+        "상시 켜 둔 p4 한 대에 SSH",
+        "노트북에서 raw 를 다운로드"
+      ],
+      "answer": [1],
+      "explanation": "매니페스트 → 한 잡 → 아티팩트가 닫히면 관리형 잡이면 충분하다. EKS 는 상시 실험실이 필요할 때.",
+      "difficulty": 1,
+      "lessonId": "aws-train",
+      "tags": ["실행기"]
+    },
+    {
+      "id": "aws-train-q02",
+      "type": "mcq",
+      "stem": "GPU 잡 안에서 위성 원본을 디코드하면 안 되는 이유는?",
+      "choices": [
+        "GPU 가 데이터를 기다려 돈이 샌다. 전처리는 콘택 직후 CPU 잡이 curated 를 만든다",
+        "CUDA 가 S3 를 못 읽는다",
+        "원본은 암호화되어 영원히 못 푼다",
+        "SageMaker 가 파일을 거부한다"
+      ],
+      "answer": [0],
+      "explanation": "학습은 닫힌 curated 매니페스트만 읽는다.",
+      "difficulty": 2,
+      "lessonId": "aws-train",
+      "tags": ["전처리"]
+    },
+    {
+      "id": "aws-train-q03",
+      "type": "multi",
+      "stem": "Spot 학습을 쓰려면 같이 준비할 것을 모두 고르세요.",
+      "choices": [
+        "체크포인트를 S3 artifacts 에 자주 남긴다",
+        "중단 후 재개 가능한 스크립트",
+        "로컬 디스크만 믿고 저장",
+        "유휴 온디맨드를 켜 둔 채 방치"
+      ],
+      "answer": [0, 1],
+      "explanation": "Spot 은 중단된다. 로컬 디스크는 사라진다. 유휴 온디맨드가 더 비쌀 수 있다.",
+      "difficulty": 2,
+      "lessonId": "aws-train",
+      "tags": ["Spot"]
+    },
+    {
+      "id": "aws-train-q04",
+      "type": "mcq",
+      "stem": "위성 모델 아티팩트에 **반드시** 남겨야 하는 데이터 버전은?",
+      "choices": [
+        "사용한 GPU 브랜드만",
+        "어떤 contact-id 집합으로 학습했는지",
+        "연구원 이름만",
+        "콘솔 URL"
+      ],
+      "answer": [1],
+      "explanation": "패스 목록이 곧 데이터 버전이다. 가중치만 있으면 재현이 안 된다.",
+      "difficulty": 2,
+      "lessonId": "aws-train",
+      "tags": ["재현"]
+    },
+    {
+      "id": "aws-train-q05",
+      "type": "mcq",
+      "stem": "서울 잡이 오레건 raw 를 매 배치 스트리밍하면?",
+      "choices": [
+        "최적의 캐시 전략이다",
+        "학습이 아니라 네트워크 벤치마크가 된다. 리전을 맞추거나 복제 완료를 기다린다",
+        "Spot 이 해결한다",
+        "KMS 가 해결한다"
+      ],
+      "answer": [1],
+      "explanation": "동일 리전 + 게이트웨이 엔드포인트가 학습 네트워크의 기본이다.",
+      "difficulty": 2,
+      "lessonId": "aws-train",
+      "tags": ["리전"]
+    },
+    {
+      "id": "aws-train-q06",
+      "type": "mcq",
+      "stem": "EC2 GPU 실험실을 열기 전에 있어야 하는 것은?",
+      "choices": [
+        "더 많은 퍼블릭 IP",
+        "일일 비용·유휴 GPU 알람과 자동 stop. 없으면 지상국 예산을 먹는다",
+        "AdministratorAccess",
+        "루트 키"
+      ],
+      "answer": [1],
+      "explanation": "SageMaker 잡은 종료 시 인스턴스를 죽인다. EC2 는 습관이 없으면 항상 켜진다.",
+      "difficulty": 2,
+      "lessonId": "aws-train",
+      "tags": ["유휴"]
+    },
+    {
+      "id": "aws-train-q07",
+      "type": "mcq",
+      "stem": "수백만 개의 작은 파일을 매 에폭 S3 에서 직접 열면?",
+      "choices": [
+        "가장 빠른 방법이다",
+        "S3 지연이 모델을 지배한다. WebDataset·tar·parquet 로 묶는다",
+        "LIST 가 무료라 괜찮다",
+        "FSx 없이 불가능하므로 학습을 포기한다"
+      ],
+      "answer": [1],
+      "explanation": "FSx 는 같은 데이터를 여러 잡이 반복 읽을 때. 한 번 읽고 끝나면 묶은 객체 + S3 로 충분하다.",
+      "difficulty": 3,
+      "lessonId": "aws-train",
+      "tags": ["입출력"]
+    },
+    {
+      "id": "aws-train-q08",
+      "type": "short",
+      "stem": "학습 역할이 읽어야 하는 버킷 논리 이름은? (org- 로 시작, 레슨의 세 버킷 중)",
+      "answer": ["org-curated", "curated"],
+      "explanation": "학습은 curated. raw 는 전처리 잡, artifacts 는 출력.",
+      "difficulty": 1,
+      "lessonId": "aws-train",
+      "tags": ["버킷"]
+    }
+  ]
+}

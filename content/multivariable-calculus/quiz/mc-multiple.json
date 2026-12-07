@@ -1,0 +1,91 @@
+{
+  "chapterId": "mc-multiple",
+  "items": [
+    {
+      "id": "mc-m-q01",
+      "type": "mcq",
+      "stem": "극좌표 변환 시 $dx\\,dy$ 를 무엇으로 바꿔야 하는가?",
+      "choices": ["$dr\\,d\\theta$", "$r\\,dr\\,d\\theta$", "$r^2\\,dr\\,d\\theta$", "$\\frac1r dr\\,d\\theta$"],
+      "answer": [1],
+      "explanation": "야코비안 행렬식이 $r$ 이다. 기하적으로는 미소 영역이 부채꼴이라 반지름이 클수록 넓기 때문이다. **$r$ 을 빠뜨리는 것이 최다 실수**다.",
+      "difficulty": 1,
+      "lessonId": "mc-multiple-integral",
+      "tags": ["극좌표", "야코비안"]
+    },
+    {
+      "id": "mc-m-q02",
+      "type": "mcq",
+      "stem": "구면좌표에서 부피 요소 $dV$ 는?",
+      "choices": [
+        "$\\rho\\,d\\rho\\,d\\phi\\,d\\theta$",
+        "$\\rho^2\\,d\\rho\\,d\\phi\\,d\\theta$",
+        "$\\rho^2\\sin\\phi\\,d\\rho\\,d\\phi\\,d\\theta$",
+        "$\\rho\\sin\\phi\\,d\\rho\\,d\\phi\\,d\\theta$"
+      ],
+      "answer": [2],
+      "explanation": "$\\rho^2\\sin\\phi$ 다. 검산은 구의 부피로 한다: $\\int_0^{2\\pi}\\int_0^\\pi\\int_0^R \\rho^2\\sin\\phi\\,d\\rho\\,d\\phi\\,d\\theta = 2\\pi\\cdot2\\cdot\\frac{R^3}{3}=\\frac43\\pi R^3$ ✓",
+      "difficulty": 2,
+      "lessonId": "mc-multiple-integral",
+      "tags": ["구면좌표"]
+    },
+    {
+      "id": "mc-m-q03",
+      "type": "mcq",
+      "stem": "$\\int_0^1\\int_x^1 e^{y^2}dy\\,dx$ 를 계산하려면?",
+      "choices": [
+        "$e^{y^2}$ 의 원시함수를 구한다",
+        "적분 순서를 바꿔 $\\int_0^1\\int_0^y e^{y^2}dx\\,dy$ 로 만든다",
+        "극좌표로 변환한다",
+        "계산할 수 없다"
+      ],
+      "answer": [1],
+      "explanation": "$e^{y^2}$ 는 초등함수로 적분되지 않지만, 순서를 바꾸면 안쪽 적분이 $y\\cdot e^{y^2}$ 가 되어 치환으로 풀린다. 답은 $(e-1)/2$. 영역을 그려서 한계를 다시 읽는 것이 요령이다.",
+      "difficulty": 3,
+      "lessonId": "mc-multiple-integral",
+      "tags": ["적분순서"]
+    },
+    {
+      "id": "mc-m-q04",
+      "type": "mcq",
+      "stem": "가우스 적분 $\\int_{-\\infty}^{\\infty}e^{-x^2}dx=\\sqrt\\pi$ 를 유도하는 표준 방법은?",
+      "choices": [
+        "부분적분을 반복한다",
+        "제곱해서 이중적분으로 만든 뒤 극좌표로 바꾼다",
+        "테일러 전개를 항별 적분한다",
+        "치환적분 $u=x^2$ 을 쓴다"
+      ],
+      "answer": [1],
+      "explanation": "$I^2=\\iint e^{-(x^2+y^2)}dA$ 를 극좌표로 바꾸면 $\\int e^{-r^2}r\\,dr$ 이 되어 치환으로 풀린다. **야코비안 $r$ 덕분에 적분 가능해진다**는 것이 핵심이다. 정규분포 정규화 상수의 근원이다.",
+      "difficulty": 3,
+      "lessonId": "mc-multiple-integral",
+      "tags": ["가우스적분"]
+    },
+    {
+      "id": "mc-m-q05",
+      "type": "mcq",
+      "stem": "20차원 적분을 격자 방식으로 계산할 수 없어 몬테카를로를 쓸 때, 그 오차의 수렴 속도는?",
+      "choices": ["$O(1/N)$ 이고 차원에 의존", "$O(1/\\sqrt N)$ 이고 **차원과 무관**", "$O(1/N^2)$", "$O(\\log N)$"],
+      "answer": [1],
+      "explanation": "격자법은 $m^n$ 번 평가가 필요해 고차원에서 불가능하다(차원의 저주). 몬테카를로는 느리지만 $O(1/\\sqrt N)$ 이 차원과 무관해 고차원에서 유일한 선택이 된다. MCMC·경로추적·금융 시뮬레이션이 전부 이 방법이다.",
+      "difficulty": 2,
+      "lessonId": "mc-multiple-integral",
+      "tags": ["몬테카를로"]
+    },
+    {
+      "id": "mc-m-q06",
+      "type": "mcq",
+      "stem": "반복적분에서 적분 한계에 대한 규칙으로 옳은 것은?",
+      "choices": [
+        "안쪽·바깥쪽 모두 상수여야 한다",
+        "안쪽 한계는 바깥 변수의 함수일 수 있지만 바깥 한계는 반드시 상수다",
+        "바깥 한계는 안쪽 변수의 함수일 수 있다",
+        "제한이 없다"
+      ],
+      "answer": [1],
+      "explanation": "안쪽 적분을 마치면 그 변수는 사라지므로, 바깥 한계에 그 변수가 남아 있으면 최종 결과에 변수가 남는 모순이 생긴다. 순서를 바꿀 때 이 규칙을 지켜 한계를 다시 계산해야 한다.",
+      "difficulty": 2,
+      "lessonId": "mc-multiple-integral",
+      "tags": ["푸비니"]
+    }
+  ]
+}

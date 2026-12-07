@@ -1,0 +1,115 @@
+{
+  "chapterId": "lc-basics",
+  "items": [
+    {
+      "id": "lc-bs-q01",
+      "type": "mcq",
+      "stem": "다음 코드가 400 에러를 낸다. 원인은?\n\n```python\nllm = ChatAnthropic(model=\"claude-opus-5\", temperature=0)\nllm.invoke(\"안녕\")\n```",
+      "choices": [
+        "model 문자열에 날짜가 빠졌다",
+        "최신 모델은 `temperature`/`top_p`/`top_k` 샘플링 파라미터를 받지 않는다",
+        "max_tokens 가 없어서",
+        "API 키가 없어서"
+      ],
+      "answer": [1],
+      "explanation": "Claude Opus 5 를 비롯한 최신 모델은 **샘플링 파라미터를 제거**했다. 보내면 400 이다. LangChain 예제에 관용적으로 붙어 있는 `temperature=0` 을 그대로 옮기면 바로 이 에러를 만난다. 대안: 형식은 **구조화 출력**, 추론 깊이는 **`effort`**, 스타일은 **시스템 프롬프트**로 통제한다.",
+      "difficulty": 2,
+      "lessonId": "lc-model-prompt",
+      "tags": ["함정", "파라미터"]
+    },
+    {
+      "id": "lc-bs-q02",
+      "type": "short",
+      "stem": "Claude Opus 5 를 LangChain 에서 쓰려 한다. `ChatAnthropic(model=...)` 에 넣을 **정확한 모델 ID 문자열**을 쓰세요. (따옴표 없이)",
+      "answer": ["claude-opus-5"],
+      "explanation": "**`claude-opus-5`** 다. 날짜 접미사(`claude-opus-5-20260101` 같은 것)를 붙이면 404 가 난다. 다른 현행 모델: `claude-sonnet-5`, `claude-haiku-4-5`. Haiku 만 `-4-5` 처럼 버전이 하이픈으로 들어간다는 점에 주의한다.",
+      "difficulty": 1,
+      "lessonId": "lc-model-prompt",
+      "tags": ["모델ID"]
+    },
+    {
+      "id": "lc-bs-q03",
+      "type": "mcq",
+      "stem": "다음 코드가 `KeyError: 'name'` 을 낸다. 올바른 수정은?\n\n```python\nChatPromptTemplate.from_template('JSON으로 답해: {\"name\": \"값\"}')\n```",
+      "choices": [
+        "작은따옴표를 큰따옴표로 바꾼다",
+        "리터럴 중괄호를 `{{` 와 `}}` 로 이스케이프한다",
+        "from_messages 를 쓴다",
+        "f-string 으로 바꾼다"
+      ],
+      "answer": [1],
+      "explanation": "템플릿에서 **중괄호는 변수 자리**다. 프롬프트에 JSON 예시를 넣으면 `{\"name\"...}` 의 중괄호가 변수로 해석되어 `KeyError` 가 난다. **`{{\"name\": \"값\"}}`** 처럼 두 번 써서 이스케이프한다. LangChain 입문자가 가장 자주 만나는 에러다.",
+      "difficulty": 2,
+      "lessonId": "lc-model-prompt",
+      "tags": ["프롬프트템플릿"]
+    },
+    {
+      "id": "lc-bs-q04",
+      "type": "order",
+      "stem": "`chain = prompt | llm | StrOutputParser()` 를 `invoke({...})` 했을 때 데이터가 거치는 타입 순서로 배열하세요.",
+      "choices": [
+        "dict (템플릿 변수)",
+        "메시지 목록",
+        "AIMessage",
+        "str"
+      ],
+      "answer": [0, 1, 2, 3],
+      "explanation": "프롬프트가 dict 를 받아 **메시지 목록**을 만들고, 모델이 **AIMessage** 를 반환하며, `StrOutputParser` 가 `.content` 를 꺼내 **문자열**로 만든다. 파서는 사실상 속성 접근이지만, 뒤에 다른 부품을 붙일 때 타입이 맞아 편하다.",
+      "difficulty": 1,
+      "lessonId": "lc-model-prompt",
+      "tags": ["LCEL"]
+    },
+    {
+      "id": "lc-bs-q05",
+      "type": "mcq",
+      "stem": "여러 질문을 한 번에 처리하려고 `chain.batch(inputs)` 를 썼더니 429 rate limit 이 발생했다. 적절한 조치는?",
+      "choices": [
+        "invoke 를 for 문으로 돌린다",
+        "`config={\"max_concurrency\": 5}` 로 동시 요청 수를 제한한다",
+        "batch 대신 stream 을 쓴다",
+        "모델을 바꾼다"
+      ],
+      "answer": [1],
+      "explanation": "`batch` 는 내부적으로 **병렬 호출**하므로 입력이 많으면 순간 동시 요청이 폭증한다. `max_concurrency` 로 상한을 둔다. for 문으로 바꾸면 해결되긴 하지만 병렬의 이점을 통째로 버리는 것이라 좋은 선택이 아니다.",
+      "difficulty": 2,
+      "lessonId": "lc-model-prompt",
+      "tags": ["batch", "rate limit"]
+    },
+    {
+      "id": "lc-bs-q06",
+      "type": "numeric",
+      "stem": "Claude Opus 5(입력 $5/1M, 출력 $25/1M)로 입력 20,000 토큰 · 출력 2,000 토큰을 처리했다. 이 요청 1회의 비용은 몇 달러인가? 소수점 셋째 자리까지 입력하세요.",
+      "answer": { "value": 0.15, "tol": 0.001 },
+      "explanation": "$\\frac{20000}{10^6}\\times 5 + \\frac{2000}{10^6}\\times 25 = 0.10 + 0.05 = 0.15$ 달러다. **출력 토큰이 입력보다 5배 비싸다**는 점에 주목한다 — 출력이 입력의 1/10 인데도 비용의 1/3 을 차지한다. 그래서 \"간결하게 답하라\" 는 프롬프트 한 줄이 실제로 돈을 아낀다.",
+      "difficulty": 2,
+      "lessonId": "lc-model-prompt",
+      "tags": ["비용"]
+    },
+    {
+      "id": "lc-bs-q07",
+      "type": "cloze",
+      "stem": "응답의 토큰 사용량을 확인하려 한다. 빈칸을 채우세요.\n\n```python\nresp = llm.invoke(\"안녕\")\nprint(resp.(1)______________)\n# {'input_tokens': 9, 'output_tokens': 12, ...}\n```\n\n(1) 속성명 (snake_case)",
+      "answer": ["usage_metadata"],
+      "explanation": "**`usage_metadata`** 에 입력·출력 토큰과 캐시 상세(`input_token_details`)가 담긴다. 개발 중 습관적으로 찍어보면 RAG 에 문서를 너무 많이 넣거나 대화 이력이 무한히 자라는 문제가 **즉시 드러난다.** 청구서를 보고 알면 늦다.",
+      "difficulty": 2,
+      "lessonId": "lc-model-prompt",
+      "tags": ["토큰"]
+    },
+    {
+      "id": "lc-bs-q08",
+      "type": "mcq",
+      "stem": "다음 중 LangChain 도입이 **가장 정당화되기 어려운** 경우는?",
+      "choices": [
+        "검색 → 프롬프트 → 모델 → 파싱을 조립하는 RAG 챗봇",
+        "사용자 리뷰 하나를 받아 긍/부정을 판정해 반환하는 단일 기능",
+        "여러 모델 제공자를 바꿔가며 성능을 비교하는 실험 코드",
+        "여러 분석 체인을 병렬 실행해 결과를 합치는 파이프라인"
+      ],
+      "answer": [1],
+      "explanation": "단일 호출로 끝나는 기능에 LangChain 을 끼우면 **추상화 계층만 늘어 디버깅이 어려워지고 의존성이 커진다.** SDK 직접 호출이 더 낫다. 실무 기준은 **부품이 세 개 이상 이어질 때** 도입하는 것이다.",
+      "difficulty": 2,
+      "lessonId": "lc-model-prompt",
+      "tags": ["설계"]
+    }
+  ]
+}

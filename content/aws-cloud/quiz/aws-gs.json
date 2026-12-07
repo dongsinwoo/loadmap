@@ -1,0 +1,165 @@
+{
+  "chapterId": "aws-gs",
+  "items": [
+    {
+      "id": "aws-gs-q01",
+      "type": "mcq",
+      "stem": "AWS Ground Station 이 **하지 않는** 일은?",
+      "choices": [
+        "안테나 시간을 빌려 준다",
+        "위성을 궤도에 올려 주고 주파수 허가를 대신 받는다",
+        "미션 프로파일에 따라 S3 또는 EC2 로 다운링크한다",
+        "콘택 상태를 API 로 알려 준다"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "안테나를 빌리는 서비스다. 위성과 라이선스는 전제 조건이다.",
+      "difficulty": 1,
+      "lessonId": "aws-gs",
+      "tags": [
+        "범위"
+      ]
+    },
+    {
+      "id": "aws-gs-q02",
+      "type": "order",
+      "stem": "한 콘택의 생애를 시간 순으로 나열하세요.",
+      "choices": [
+        "시야 창을 고른다",
+        "미션 프로파일로 콘택을 예약한다",
+        "다운링크가 S3 에 떨어진다",
+        "이벤트가 전처리 잡을 깨운다"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "창 → 예약 → 객체 → 이벤트. 이 중 하나가 빠지면 학습은 빈 매니페스트만 본다.",
+      "difficulty": 1,
+      "lessonId": "aws-gs",
+      "tags": [
+        "콘택"
+      ]
+    },
+    {
+      "id": "aws-gs-q03",
+      "type": "mcq",
+      "stem": "대부분의 저장·학습 경로에서 EC2 데이터플로보다 S3 기록이 나은 이유는?",
+      "choices": [
+        "S3 가 더 실시간이다",
+        "운영 면적이 작다. 실시간 복조를 우리가 할 때만 EC2+Agent 가 필요하다",
+        "S3 는 무료다",
+        "EC2 는 안테나를 못 받는다"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Wideband IF 를 직접 복조할 때만 ENI 경로를 연다.",
+      "difficulty": 2,
+      "lessonId": "aws-gs",
+      "tags": [
+        "데이터플로"
+      ]
+    },
+    {
+      "id": "aws-gs-q04",
+      "type": "mcq",
+      "stem": "콘택은 COMPLETED 인데 버킷이 비어 있다. 우선 의심할 것은?",
+      "choices": [
+        "모델 하이퍼파라미터",
+        "gs-delivery 역할의 PutObject 권한, 버킷 정책·KMS 의 Deny, 버킷 이름(aws-groundstation 접두사)",
+        "TwinMaker 장면",
+        "Spot 중단"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "무선 성공과 저장 성공은 다르다. 실패를 메타로 남기지 않으면 학습 쪽은 데이터 없음만 본다.",
+      "difficulty": 2,
+      "lessonId": "aws-gs",
+      "tags": [
+        "권한"
+      ]
+    },
+    {
+      "id": "aws-gs-q05",
+      "type": "multi",
+      "stem": "안테나 리전과 서울 버킷이 다를 때 가능한 설계를 모두 고르세요.",
+      "choices": [
+        "수신 리전에 raw 를 두고 복제 규칙으로 서울 curated",
+        "전송 대상을 처음부터 서울 버킷으로",
+        "학습도 수신 리전에서 돌리고 모델만 서울로",
+        "리전을 무시하고 글로벌 버킷 하나"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "S3 버킷은 리전에 산다. 규제·비용·지연을 보고 셋을 고른다. 복제 완료 전에 학습이 읽지 않게 게이트를 둔다.",
+      "difficulty": 3,
+      "lessonId": "aws-gs",
+      "tags": [
+        "리전"
+      ]
+    },
+    {
+      "id": "aws-gs-q06",
+      "type": "mcq",
+      "stem": "실패한 콘택을 기록하지 않으면?",
+      "choices": [
+        "요금이 할인된다",
+        "빈 창과 무선 실패와 저장 실패를 가리지 못해, 학습이 ‘데이터가 안 왔다’만 반복한다",
+        "다음 패스가 자동 연장된다",
+        "S3 버전이 켜진다"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "패스는 지난 창이다. 운영 로그에 contact 상태와 원인을 한 줄로 남긴다.",
+      "difficulty": 2,
+      "lessonId": "aws-gs",
+      "tags": [
+        "실패"
+      ]
+    },
+    {
+      "id": "aws-gs-q07",
+      "type": "mcq",
+      "stem": "학습 파이프라인의 입력으로 적절한 것은?",
+      "choices": [
+        "오늘 예정된 패스 목록 전체",
+        "실제로 도착한 contact-id 매니페스트",
+        "버킷 루트에 대한 ListBucket 결과",
+        "트윈 3D 파일"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "예정과 도착은 다르다. 늦게 온 콘택이 섞이지 않게 닫힌 목록만 학습한다.",
+      "difficulty": 2,
+      "lessonId": "aws-gs",
+      "tags": [
+        "매니페스트"
+      ]
+    },
+    {
+      "id": "aws-gs-q08",
+      "type": "short",
+      "stem": "예약된 안테나 시간의 AWS 용어는? (영어 단수)",
+      "answer": [
+        "contact",
+        "Contact"
+      ],
+      "explanation": "Contact. SCHEDULED → COMPLETED 또는 FAILED.",
+      "difficulty": 1,
+      "lessonId": "aws-gs",
+      "tags": [
+        "용어"
+      ]
+    }
+  ]
+}

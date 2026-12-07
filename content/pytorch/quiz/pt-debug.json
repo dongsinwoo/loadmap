@@ -1,0 +1,407 @@
+{
+  "chapterId": "pt-debug",
+  "items": [
+    {
+      "id": "pt-db-q01",
+      "type": "mcq",
+      "stem": "다음 에러를 어떻게 읽어야 하는가?\n\n```\nRuntimeError: mat1 and mat2 shapes cannot be multiplied (32x2048 and 512x10)\n```",
+      "choices": [
+        "배치 크기가 32라서 문제다",
+        "Linear 로 들어온 입력의 특징 차원이 2048인데 레이어는 512를 기대하고 있다",
+        "출력 클래스가 10개라서 문제다",
+        "dtype 이 맞지 않는다"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "앞의 `32x2048` 이 **실제 입력**(배치 32, 특징 2048), 뒤의 `512x10` 이 Linear 의 `(in_features, out_features)` 다. 즉 flatten 결과가 2048인데 `nn.Linear(512, 10)` 을 뒀다는 뜻이다. `AdaptiveAvgPool2d(1)` 로 바꾸면 이런 계산 자체가 사라진다.",
+      "difficulty": 2,
+      "lessonId": "pt-debug",
+      "tags": [
+        "shape에러"
+      ]
+    },
+    {
+      "id": "pt-db-q02",
+      "type": "mcq",
+      "stem": "학습 몇 에폭 후 CUDA OOM 이 발생했다. **가장 먼저 확인해야 할 것**은?",
+      "choices": [
+        "배치 크기를 줄인다",
+        "검증 루프에 `torch.no_grad()` 가 있는지 확인한다",
+        "`torch.cuda.empty_cache()` 를 호출한다",
+        "GPU 를 교체한다"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "**검증 루프의 `no_grad` 누락이 OOM 1위 원인**이다. 검증은 역전파를 하지 않아 그래프가 해제되지도 않은 채 계속 쌓인다. 두 번째로 흔한 원인은 `total += loss`(텐서째 누적)다. `empty_cache()` 는 캐시를 OS 에 돌려줄 뿐 사용 중인 텐서를 없애지 않으므로 **해결책이 아니다.**",
+      "difficulty": 2,
+      "lessonId": "pt-debug",
+      "tags": [
+        "OOM"
+      ]
+    },
+    {
+      "id": "pt-db-q03",
+      "type": "mcq",
+      "stem": "`forward` 안에서 마스크를 만드는 다음 코드가 GPU 학습 시 device 에러를 낸다. 올바른 수정은?\n\n```python\nmask = torch.triu(torch.ones(L, L), diagonal=1)\n```",
+      "choices": [
+        "mask = mask.cuda()",
+        "torch.ones(L, L, device=x.device) 로 만든다",
+        "mask 를 nn.Parameter 로 감싼다",
+        "torch.ones 대신 torch.zeros 를 쓴다"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "`torch.ones(L, L)` 은 항상 **CPU** 에 만들어진다. `device=x.device` 를 주면 입력이 있는 곳에 생성되어 하드코딩 없이 CPU/GPU 모두에서 동작한다. `.cuda()` 는 CPU 전용 환경에서 깨지고, 모델 상수라면 `register_buffer` 가 더 나은 선택이다.",
+      "difficulty": 2,
+      "lessonId": "pt-debug",
+      "tags": [
+        "device"
+      ]
+    },
+    {
+      "id": "pt-db-q04",
+      "type": "multi",
+      "stem": "손실이 `nan` 이 되었다. 원인으로 가능한 것을 모두 고르세요.",
+      "choices": [
+        "학습률이 너무 큼",
+        "`torch.log(0)` 이 계산됨",
+        "기울기 폭발",
+        "입력 데이터에 nan 이 섞여 있음",
+        "배치 크기가 짝수임"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "`nan` 의 원인은 대부분 이 넷이다. **학습률 과다가 가장 흔하므로 10배 낮춰보는 것부터** 한다. 로그는 `torch.log(x + 1e-8)` 로 보호하거나 `BCEWithLogitsLoss` 를 쓴다. 발생 지점을 정확히 찾으려면 `torch.autograd.set_detect_anomaly(True)` 를 쓰되, 매우 느려지므로 디버깅 중에만 켠다.",
+      "difficulty": 2,
+      "lessonId": "pt-debug",
+      "tags": [
+        "nan"
+      ]
+    },
+    {
+      "id": "pt-db-q05",
+      "type": "mcq",
+      "stem": "GPU 코드의 실행 시간을 재려고 `time.time()` 으로 감쌌더니 비현실적으로 짧게 나온다. 필요한 조치는?",
+      "choices": [
+        "time.perf_counter() 를 쓴다",
+        "측정 구간 앞뒤에 `torch.cuda.synchronize()` 를 호출한다",
+        "여러 번 실행해 평균을 낸다",
+        "no_grad 를 쓴다"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "GPU 연산은 **비동기**라 파이썬이 커널 실행을 요청만 하고 바로 다음 줄로 넘어간다. `torch.cuda.synchronize()` 로 실제 완료를 기다려야 정확한 시간이 나온다. 같은 이유로 학습 루프 안의 `.item()` 은 강제 동기화를 일으켜 파이프라인을 끊으므로, 로깅은 N 스텝마다로 줄이는 것이 좋다.",
+      "difficulty": 3,
+      "lessonId": "pt-debug",
+      "tags": [
+        "프로파일링"
+      ]
+    },
+    {
+      "id": "pt-db-q06",
+      "type": "cloze",
+      "stem": "혼합정밀도(AMP) 학습 코드다. 빈칸을 채우세요.\n\n```python\nscaler = torch.amp.GradScaler(\"cuda\")\noptimizer.zero_grad(set_to_none=True)\nwith torch.amp.autocast(\"cuda\", dtype=torch.float16):\n    loss = criterion(model(xb), yb)\nscaler.(1)_____(loss).backward()\nscaler.(2)_____(optimizer)\nscaler.update()\n```\n\n각각 메서드명 (괄호 제외)",
+      "answer": [
+        "scale",
+        "step"
+      ],
+      "explanation": "`scaler.scale(loss)` 로 손실을 키워 backward 하면 작은 기울기가 float16 언더플로로 0이 되는 것을 막는다. `scaler.step(optimizer)` 가 기울기를 원래 스케일로 되돌린 뒤 갱신하고, `update()` 가 다음 스케일 값을 조정한다. **bfloat16 을 쓰면 표현 범위가 넓어 GradScaler 가 필요 없다** (최신 GPU 한정).",
+      "difficulty": 3,
+      "lessonId": "pt-debug",
+      "tags": [
+        "AMP"
+      ]
+    },
+    {
+      "id": "pt-db-q07",
+      "type": "order",
+      "stem": "에러 없이 학습이 되지 않을 때의 진단 순서로 가장 효율적인 것을 배열하세요.",
+      "choices": [
+        "초기 손실이 ln(C) 근처인지 검산",
+        "샘플 8개로 과적합 테스트",
+        "각 파라미터의 기울기 노름 확인",
+        "학습률·옵티마이저 등 하이퍼파라미터 조정"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "**싸고 빠른 검사부터** 한다. ① 초기 손실 검산은 1초면 되고 라벨·출력 차원 오류를 즉시 잡는다. ② 8개 과적합 테스트는 몇 초 만에 \"버그인가 튜닝 문제인가\"를 가른다. ③ 기울기 노름으로 끊긴 곳·죽은 곳을 찾는다. ④ 하이퍼파라미터는 **마지막** — 앞의 셋을 통과한 뒤에야 의미가 있다.",
+      "difficulty": 2,
+      "lessonId": "pt-debug",
+      "tags": [
+        "디버깅"
+      ]
+    },
+    {
+      "id": "pt-db-q08",
+      "type": "short",
+      "stem": "같은 코드·같은 시드인데 실행할 때마다 결과가 미세하게 다르다. `torch.manual_seed` 는 이미 설정했다. cuDNN 관련으로 추가 설정해야 하는 두 속성 중 **True 로 켜야 하는 것**의 이름을 쓰세요. (`torch.backends.cudnn.` 뒤의 속성명만)",
+      "answer": [
+        "deterministic",
+        "deterministic=True",
+        "cudnn.deterministic"
+      ],
+      "explanation": "`torch.backends.cudnn.deterministic = True` 로 결정적 알고리즘만 쓰게 하고, 동시에 **`benchmark = False`** 로 알고리즘 자동 탐색을 끈다. 둘은 반대 방향이라 함께 설정한다. 더 엄격하게는 `torch.use_deterministic_algorithms(True)` 를 쓴다. 대신 속도는 느려진다.",
+      "difficulty": 3,
+      "lessonId": "pt-debug",
+      "tags": [
+        "재현성"
+      ]
+    },
+    {
+      "id": "pt-db-q09",
+      "type": "order",
+      "stem": "학습이 느리다. 성능 병목을 **판정**하는 순서로 배열하세요.",
+      "choices": [
+        "nvidia-smi 로 GPU sm 사용률 확인",
+        "모델 없이 DataLoader 만 순회해 시간 측정",
+        "profiler 로 self_cuda_time_total 상위 커널 확인",
+        "torch.compile / AMP 등 최적화 적용"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "**판정이 처방보다 먼저다.** GPU 사용률이 낮으면(30~60%) 연산이 아니라 데이터가 병목이므로 `torch.compile` 을 붙여도 소용없다. 데이터만 순회한 시간이 에폭 시간의 절반을 넘으면 확정이다. 그다음 프로파일러로 어느 커널이 비싼지 본다. 최적화는 **마지막**이다.",
+      "difficulty": 2,
+      "lessonId": "pt-performance",
+      "tags": [
+        "프로파일링"
+      ]
+    },
+    {
+      "id": "pt-db-q10",
+      "type": "multi",
+      "stem": "학습 루프 안에서 **CPU-GPU 동기화를 강제해** 파이프라인을 끊는 것을 모두 고르세요.",
+      "choices": [
+        "loss.item()",
+        "print(tensor)",
+        "if tensor_scalar > 0: (파이썬 조건문)",
+        "x[mask] (불리언 마스킹)",
+        "x + 1"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "GPU 연산은 비동기라 CPU가 여러 스텝 앞서 달린다. **텐서 값을 파이썬으로 꺼내는 모든 연산**이 그 앞섬을 반납시킨다. 불리언 마스킹은 결과 크기를 미리 알 수 없어 동기화가 필요하다. `x + 1` 은 GPU 안에서 끝나므로 동기화가 없다. 로깅 빈도를 50스텝마다로 줄이는 것만으로 10~20% 를 얻는 경우가 흔하다.",
+      "difficulty": 3,
+      "lessonId": "pt-performance",
+      "tags": [
+        "동기화"
+      ]
+    },
+    {
+      "id": "pt-db-q11",
+      "type": "mcq",
+      "stem": "`torch.compile(model)` 을 붙였는데 오히려 느려졌다. 배치 크기가 매번 조금씩 다른 상황이다. 가장 유력한 원인과 조치는?",
+      "choices": [
+        "컴파일 자체가 무거워서 — 제거한다",
+        "입력 shape 이 바뀔 때마다 재컴파일이 일어난다 — dynamic=True 를 주거나 drop_last=True 로 shape 을 고정한다",
+        "GPU 가 지원하지 않아서",
+        "AMP 와 충돌해서"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Dynamo 는 shape 별로 그래프를 컴파일한다. 배치 크기가 계속 달라지면 **매번 재컴파일**해 이득이 사라진다. `TORCH_LOGS=\"recompiles,graph_breaks\"` 로 확인할 수 있다. `drop_last=True` 는 정확도용 설정처럼 보이지만 **성능 최적화이기도 하다** — 자투리 배치 하나 때문에 걸리는 재컴파일을 막는다.",
+      "difficulty": 3,
+      "lessonId": "pt-performance",
+      "tags": [
+        "torch.compile"
+      ]
+    },
+    {
+      "id": "pt-db-q12",
+      "type": "mcq",
+      "stem": "fp16 AMP 로 학습하면서 기울기 클리핑을 함께 쓴다. 다음 코드의 문제는?\n\n```python\nscaler.scale(loss).backward()\ntorch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)\nscaler.step(optimizer)\n```",
+      "choices": [
+        "clip_grad_norm_ 을 backward 앞에 둬야 한다",
+        "스케일이 걸린 기울기를 클리핑해 임계값이 스케일 배수만큼 어긋난다 — 먼저 scaler.unscale_(optimizer) 를 호출해야 한다",
+        "scaler.update() 가 없다",
+        "문제 없다"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "`scaler.scale(loss)` 로 손실을 키웠으므로 기울기도 그만큼 커져 있다. 그 상태에서 `max_norm=1.0` 으로 클리핑하면 **사실상 무력화**되거나 과도하게 잘린다. **`scaler.unscale_(optimizer)` 로 원래 스케일로 되돌린 뒤** 클리핑해야 한다. bf16 을 쓰면 스케일러 자체가 필요 없어 이 함정이 사라진다.",
+      "difficulty": 3,
+      "lessonId": "pt-performance",
+      "tags": [
+        "AMP"
+      ]
+    },
+    {
+      "id": "pt-db-q13",
+      "type": "mcq",
+      "stem": "`torch.cuda.memory_reserved()` 가 `memory_allocated()` 보다 훨씬 크다. 이것이 뜻하는 것과 대응은?",
+      "choices": [
+        "메모리 누수 — 텐서를 찾아 삭제한다",
+        "할당자 단편화 — expandable_segments:True 를 시도하고, memory snapshot 으로 원인을 특정한다",
+        "정상이므로 무시한다",
+        "GPU 고장"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "**예약(reserved)은 큰데 실사용(allocated)이 작으면 단편화**다. 크기가 제각각인 텐서를 반복 할당/해제할 때(가변 길이 입력 등) 생긴다. `PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True` 한 줄로 해결되는 경우가 많다. 근본 원인은 `torch.cuda.memory._record_memory_history()` + `_dump_snapshot()` 으로 스택 트레이스까지 확인한다.",
+      "difficulty": 3,
+      "lessonId": "pt-performance",
+      "tags": [
+        "메모리"
+      ]
+    },
+    {
+      "id": "pt-db-q14",
+      "type": "cloze",
+      "stem": "커스텀 `autograd.Function` 을 구현했다. 학습은 되는데 backward 가 미묘하게 틀렸을 가능성을 배제하려 한다.\n\n```python\nfrom torch.autograd import gradcheck\nx = torch.randn(4, dtype=torch.(1)_______, requires_grad=True)\nassert gradcheck(MyFn.apply, (x,), eps=1e-6, atol=1e-4)\n```\n\n(1) dtype 이름 (`torch.` 뒤)",
+      "answer": [
+        "double|float64"
+      ],
+      "explanation": "`gradcheck` 은 **수치미분과 대조**해 검증하므로 정밀도가 충분해야 한다. `float32` 로 하면 수치오차 때문에 통과 여부가 무의미하다. **`torch.double`(=float64)** 이 필수다. 손으로 쓴 backward 가 조금 틀렸는데 학습이 \"그럭저럭 되는\" 상황을 잡아내는 유일한 방법이다.",
+      "difficulty": 3,
+      "lessonId": "pt-performance",
+      "tags": [
+        "autograd.Function"
+      ]
+    },
+    {
+      "id": "pt-db-q15",
+      "type": "mcq",
+      "stem": "DDP 로 4-GPU 학습을 했더니 단일 GPU 때보다 검증 성능이 미묘하게 나빠졌다. 에러는 없다. 가장 유력한 원인은?",
+      "choices": [
+        "GPU 간 기울기 평균이 잘못됨",
+        "sampler.set_epoch(epoch) 를 호출하지 않아 매 에폭 동일한 순서로 학습됐다",
+        "NCCL 버전 문제",
+        "batch_size 를 4배로 늘려야 한다"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "`DistributedSampler` 는 내부 시드로 섞는데, **`set_epoch` 을 부르지 않으면 시드가 고정**되어 모든 에폭에서 완전히 같은 순서가 된다. 에러도 없고 손실도 줄지만 셔플링이 사라져 일반화가 나빠진다. **단일 GPU 실험은 잘 되는데 다중 GPU에서 미묘하게 나빠지는 원인 1위**다.",
+      "difficulty": 3,
+      "lessonId": "pt-distributed",
+      "tags": [
+        "DDP",
+        "set_epoch"
+      ]
+    },
+    {
+      "id": "pt-db-q16",
+      "type": "multi",
+      "stem": "분산 학습이 **아무 로그도 없이 멈췄다**. 원인이 될 수 있는 것을 모두 고르세요.",
+      "choices": [
+        "`if rank == 0: dist.barrier()` 처럼 일부 랭크만 집합 통신을 호출",
+        "drop_last=False 로 랭크마다 배치 수가 달라짐",
+        "조건문 안에서 랭크마다 다른 횟수로 all-reduce 호출",
+        "일부 파라미터가 forward 경로에서 쓰이지 않음",
+        "학습률이 너무 큼"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "집합 통신(collective)은 **모든 랭크가 참여해야** 완료된다. 하나라도 참여하지 않으면 나머지는 영원히 기다린다. `drop_last=True` 를 샘플러·로더 **양쪽에** 주면 배치 수 불일치가 사라진다. 미사용 파라미터는 `find_unused_parameters=True` 로 탐지되지만 오버헤드가 크므로 구조 수정이 정답이다. `NCCL_DEBUG=INFO`, `TORCH_DISTRIBUTED_DEBUG=DETAIL` 로 어디서 멈췄는지 본다.",
+      "difficulty": 3,
+      "lessonId": "pt-distributed",
+      "tags": [
+        "DDP",
+        "데드락"
+      ]
+    },
+    {
+      "id": "pt-db-q17",
+      "type": "mcq",
+      "stem": "DDP 로 학습한 모델을 저장한 뒤 단일 GPU 에서 로드하려니 모든 키가 안 맞는다. 원인과 해결은?",
+      "choices": [
+        "dtype 이 달라서 — float() 을 호출한다",
+        "DDP 래퍼 때문에 키에 `module.` 접두사가 붙었다 — `model.module.state_dict()` 로 저장한다",
+        "GPU 개수가 달라서 — 4-GPU 로 로드해야 한다",
+        "map_location 을 지정하지 않아서"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "`DDP(model)` 은 원본 모델을 `.module` 속성에 감싸므로 `state_dict()` 의 모든 키에 **`module.` 접두사**가 붙는다. 저장할 때 **`model.module.state_dict()`** 로 벗겨내는 것이 정석이다. 이미 저장한 파일은 키에서 접두사를 제거해 로드할 수도 있다.",
+      "difficulty": 2,
+      "lessonId": "pt-distributed",
+      "tags": [
+        "DDP",
+        "체크포인트"
+      ]
+    },
+    {
+      "id": "pt-db-q18",
+      "type": "mcq",
+      "stem": "DDP + 기울기 누적(4스텝)을 함께 쓴다. `model.no_sync()` 를 쓰지 않으면?",
+      "choices": [
+        "결과가 틀려진다",
+        "결과는 같지만 all-reduce 통신을 4배로 낭비한다",
+        "에러가 발생한다",
+        "메모리가 4배 필요하다"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "누적 중간 단계의 기울기를 동기화할 필요가 없는데도 매 backward 마다 all-reduce 가 일어난다. **결과는 같지만 통신 비용이 4배**다. 마지막 스텝만 동기화하도록 앞 3스텝을 `with model.no_sync():` 로 감싼다. 통신이 병목인 다중 노드 환경에서 특히 체감된다.",
+      "difficulty": 3,
+      "lessonId": "pt-distributed",
+      "tags": [
+        "DDP",
+        "기울기누적"
+      ]
+    },
+    {
+      "id": "pt-db-q19",
+      "type": "mcq",
+      "stem": "모델 파라미터가 GPU 한 장 메모리에 충분히 들어간다. 그래도 FSDP 를 쓰는 것이 좋은가?",
+      "choices": [
+        "그렇다 — 항상 FSDP 가 우월하다",
+        "아니다 — 들어가면 DDP 가 낫다. FSDP 는 파라미터까지 통신해 느릴 수 있고 체크포인트·디버깅이 복잡해진다",
+        "상관없다",
+        "GPU 가 4장 이상이면 무조건 FSDP"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "FSDP 는 파라미터·기울기·옵티마이저 상태를 샤딩해 **모델이 한 장에 안 들어갈 때** 쓰는 도구다. 계산할 때마다 파라미터를 all-gather 해야 하므로 **통신량이 DDP 보다 많고**, 체크포인트는 `StateDictType` 을 다뤄야 해 복잡하다. \"요즘 다들 FSDP 쓴다\"는 선택 기준이 아니다.",
+      "difficulty": 3,
+      "lessonId": "pt-distributed",
+      "tags": [
+        "FSDP"
+      ]
+    },
+    {
+      "id": "pt-db-q20",
+      "type": "short",
+      "stem": "GPU 4장, per-GPU 배치 32, 기울기 누적 2스텝으로 DDP 학습한다. **유효 배치 크기(effective batch size)** 는 얼마인가? 숫자만 쓰세요.",
+      "answer": [
+        "256"
+      ],
+      "explanation": "$32 \\times 4 \\times 2 = 256$ 이다. 유효 배치가 커지면 스텝당 기울기 노이즈가 줄어 **같은 학습률로는 학습이 느려진다** — 선형 또는 제곱근 스케일링으로 학습률을 올리고 **워밍업**을 반드시 붙인다. 워밍업 없이 큰 학습률을 초반부터 주면 발산한다.",
+      "difficulty": 2,
+      "lessonId": "pt-distributed",
+      "tags": [
+        "배치",
+        "학습률"
+      ]
+    }
+  ]
+}

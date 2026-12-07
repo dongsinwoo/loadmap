@@ -1,0 +1,101 @@
+{
+  "chapterId": "op-constrained",
+  "items": [
+    {
+      "id": "op-co-q01",
+      "type": "mcq",
+      "stem": "라쏘 $\\min\\|A\\mathbf{x}-\\mathbf{b}\\|^2+\\lambda\\|\\mathbf{x}\\|_1$ 를 근접 경사법으로 풀 때 prox 연산자는?",
+      "choices": [
+        "정사영",
+        "소프트 임계화 $\\text{sign}(v)\\max(|v|-\\alpha\\lambda, 0)$",
+        "정규화",
+        "행렬 역변환"
+      ],
+      "answer": [1],
+      "explanation": "$L_1$ 의 근접 연산자가 소프트 임계화이며, 이 값이 정확히 0이 되는 구간이 있어 희소해가 나온다. 이것이 ISTA 이고, Nesterov 가속을 붙이면 FISTA($O(1/k^2)$)가 된다.",
+      "difficulty": 3,
+      "lessonId": "op-constrained-methods",
+      "tags": ["근접경사법", "라쏘"]
+    },
+    {
+      "id": "op-co-q02",
+      "type": "mcq",
+      "stem": "단순 벌점법 $f+\\frac{\\rho}{2}\\|h\\|^2$ 의 치명적 단점은?",
+      "choices": [
+        "볼록성이 깨진다",
+        "$\\rho\\to\\infty$ 로 키워야 정확한 해에 가까워지는데 그럴수록 조건수가 폭발한다",
+        "제약을 표현할 수 없다",
+        "미분이 불가능하다"
+      ],
+      "answer": [1],
+      "explanation": "증강 라그랑주는 라그랑주 항을 함께 두고 승수를 갱신함으로써 **$\\rho$ 를 무한대로 보내지 않고도 정확한 해**에 수렴한다. ADMM 이 이 아이디어의 현대적 형태다.",
+      "difficulty": 3,
+      "lessonId": "op-constrained-methods",
+      "tags": ["벌점법", "증강라그랑주"]
+    },
+    {
+      "id": "op-co-q03",
+      "type": "mcq",
+      "stem": "내부점법에서 로그 장벽 $-\\mu\\sum\\log(-g_i(\\mathbf{x}))$ 의 역할은?",
+      "choices": [
+        "목적함수를 선형화한다",
+        "경계에 다가가면 $+\\infty$ 로 발산해 반복점이 실행가능 영역 **내부**에 머물게 한다",
+        "제약을 제거한다",
+        "변수를 정수로 만든다"
+      ],
+      "answer": [1],
+      "explanation": "$\\mu\\to0$ 으로 줄이며 풀면 해가 최적점으로 수렴한다($\\mu$ 별 해의 자취가 중심 경로). 반복 수가 $O(\\sqrt m\\log\\frac1\\epsilon)$ 로 적어 상용 솔버의 주력 알고리즘이다.",
+      "difficulty": 3,
+      "lessonId": "op-constrained-methods",
+      "tags": ["내부점법"]
+    },
+    {
+      "id": "op-co-q04",
+      "type": "mcq",
+      "stem": "MPC 처럼 비슷한 QP 를 매 주기 반복해 풀 때 유리한 방법은?",
+      "choices": [
+        "매번 처음부터 내부점법",
+        "웜스타트가 강력한 활성집합법 — 이전 활성집합에서 출발하면 몇 반복이면 수렴",
+        "무작위 탐색",
+        "유전 알고리즘"
+      ],
+      "answer": [1],
+      "explanation": "연속된 두 문제가 거의 같으므로 이전 해가 좋은 출발점이다. 내부점법은 내부에서 시작해야 해 웜스타트가 어렵다. 10ms 제어 주기를 맞추는 핵심 기법이다.",
+      "difficulty": 3,
+      "lessonId": "op-constrained-methods",
+      "tags": ["활성집합법", "MPC"]
+    },
+    {
+      "id": "op-co-q05",
+      "type": "mcq",
+      "stem": "사영 경사법을 쓸 수 있는 조건은?",
+      "choices": [
+        "목적함수가 선형일 때",
+        "실행가능 집합으로의 정사영이 값싸게 계산될 때 (상자·노름 공·단체 등)",
+        "제약이 등식일 때",
+        "변수가 정수일 때"
+      ],
+      "answer": [1],
+      "explanation": "상자 제약은 성분별 clip($O(n)$), $L_2$ 공은 스케일링으로 끝난다. 반면 일반 다면체로의 사영은 그 자체가 QP 라 실용적이지 않다. 사영 비용이 방법 선택을 결정한다.",
+      "difficulty": 2,
+      "lessonId": "op-constrained-methods",
+      "tags": ["사영경사법"]
+    },
+    {
+      "id": "op-co-q06",
+      "type": "mcq",
+      "stem": "SQP(순차 이차 계획법)의 기본 아이디어는?",
+      "choices": [
+        "제약을 무시하고 푼다",
+        "매 반복 목적함수를 2차, 제약을 1차로 근사해 QP 를 풀고 그 방향으로 이동한다",
+        "무작위 초기값을 여러 개 시도한다",
+        "정수 변수를 완화한다"
+      ],
+      "answer": [1],
+      "explanation": "'제약 있는 뉴턴법'에 해당하며, 헤시안은 라그랑주 함수의 것(또는 BFGS 근사)을 쓴다. SciPy 의 SLSQP, 상용 SNOPT 가 이 계열이고 비선형 제약 문제의 표준이다.",
+      "difficulty": 3,
+      "lessonId": "op-constrained-methods",
+      "tags": ["SQP"]
+    }
+  ]
+}

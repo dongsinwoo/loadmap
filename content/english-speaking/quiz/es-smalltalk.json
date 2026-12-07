@@ -1,0 +1,96 @@
+{
+  "chapterId": "es-smalltalk",
+  "items": [
+    {
+      "id": "es-sm-q01",
+      "type": "cloze",
+      "stem": "스몰토크 대화입니다. 빈칸을 채우세요.\n\n> **A**: Hey, how's it (1)_____?\n> **B**: Pretty good, (2)_____?\n\n각각 한 단어 (되묻는 표현 포함)",
+      "answer": ["going", "you"],
+      "explanation": "`How's it going?` 은 `How are you?` 의 캐주얼 버전이다. 핵심은 **반드시 되묻는 것** — `you?` 한 단어면 충분하다. 되묻지 않으면 대화가 바로 끊긴다.",
+      "difficulty": 1,
+      "lessonId": "es-greeting",
+      "tags": ["인사"],
+      "hint": "답한 뒤 공을 넘기는 한 단어가 필요합니다."
+    },
+    {
+      "id": "es-sm-q02",
+      "type": "short",
+      "stem": "\"답 + 살 + 되묻기\" 공식을 적용하세요. B의 답변을 **세 부분이 모두 들어간 영어**로 쓰되, 아래 한국어 그대로 옮기세요.\n\n> **A**: How was your weekend?\n> **B**: 좋았어. 친구들이랑 등산 갔어. 너는? (go hiking with some friends)",
+      "answer": [
+        "It was good. I went hiking with some friends. What about you?",
+        "It was good. I went hiking with some friends. What about you",
+        "It was good. I went hiking with some friends. How about you?",
+        "It was good. I went hiking with some friends. How about you",
+        "It was good. I went hiking with some friends. And you?",
+        "It was good. I went hiking with some friends. And you"
+      ],
+      "explanation": "**Answer + Extra info + Question back** 이 스몰토크의 전부다. `It was good.` 만 말하면 상대가 계속 질문을 짜내야 한다. 항상 문장 하나를 더 붙이고 `What about you?` 로 공을 넘긴다.",
+      "difficulty": 2,
+      "lessonId": "es-greeting",
+      "tags": ["스몰토크", "구조"],
+      "hint": "세 문장으로 씁니다: 답 / 추가 정보 / 되묻기"
+    },
+    {
+      "id": "es-sm-q03",
+      "type": "short",
+      "stem": "상대가 \"이번 주 내내 야근했어\" 라고 말했습니다. **강한 공감**을 나타내는 관용 표현을 쓰세요. (Tell 로 시작하는 4단어)",
+      "answer": ["Tell me about it.", "Tell me about it"],
+      "explanation": "`Tell me about it.` 은 \"그것에 대해 말해봐\"가 아니라 **\"내 말이!\" / \"누가 아니래\"** 라는 강한 공감 표현이다. 직역하면 완전히 반대로 이해하게 되는 대표적인 관용구다.",
+      "difficulty": 3,
+      "lessonId": "es-greeting",
+      "tags": ["리액션", "관용표현"]
+    },
+    {
+      "id": "es-sm-q04",
+      "type": "cloze",
+      "stem": "리액션 표현입니다. 상황에 맞게 빈칸을 채우세요.\n\n> A: I got promoted last week.\n> B: (1)_____ for you!  ← 잘됐다!\n>\n> A: My laptop died right before the deadline.\n> B: That's too (2)_____.  ← 저런, 안됐네\n\n각각 한 단어",
+      "answer": ["good", "bad"],
+      "explanation": "`Good for you!` = 상대의 좋은 소식에 축하, `That's too bad.` = 나쁜 소식에 위로. 리액션이 없으면 영어권에서는 **듣지 않는 것으로 받아들여진다.** 짧아도 반드시 소리를 내는 것이 중요하다.",
+      "difficulty": 1,
+      "lessonId": "es-greeting",
+      "tags": ["리액션"]
+    },
+    {
+      "id": "es-sm-q05",
+      "type": "short",
+      "stem": "대화를 자연스럽게 끝내려 합니다. \"이제 가봐야겠다\" 는 **신호 문장**을 영어로 쓰세요. (I should 로 시작하는 4단어)",
+      "answer": [
+        "I should get going.",
+        "I should get going",
+        "I should be going.",
+        "I should be going"
+      ],
+      "explanation": "대화 종료는 **신호 → 마무리 인사** 2단계다. `I should get going.` 으로 신호를 준 뒤 `It was nice talking to you.` 로 닫는다. 신호 없이 갑자기 끊으면 무례하게 느껴진다.",
+      "difficulty": 2,
+      "lessonId": "es-greeting",
+      "tags": ["마무리"]
+    },
+    {
+      "id": "es-sm-q06",
+      "type": "short",
+      "stem": "오랜만에 만난 사람에게 하는 인사입니다. 다음을 영어로 옮기세요.\n\n> 오랜만이네요! (It's 로 시작하는 4단어)",
+      "answer": [
+        "It's been a while.",
+        "It's been a while",
+        "It has been a while.",
+        "It has been a while",
+        "It's been a while!",
+        "It's been a while !"
+      ],
+      "explanation": "`It's been a while.` 이 가장 자연스러운 \"오랜만이야\"다. `Long time no see.` 도 통하지만 다소 정형화된 표현이라 원어민끼리는 앞의 표현을 더 자주 쓴다. 인사로 `How have you been?` 을 함께 붙이면 완성된다.",
+      "difficulty": 2,
+      "lessonId": "es-greeting",
+      "tags": ["인사"]
+    },
+    {
+      "id": "es-sm-q07",
+      "type": "cloze",
+      "stem": "주말 계획을 묻고 답하는 대화입니다. 빈칸을 채우세요.\n\n> **A**: Any (1)_____ for the weekend?\n> **B**: Not really. I'll probably just stay (2)_____.\n\n(1) 명사 복수형 · (2) 부사 한 단어 (\"집에 있다\"의 의미)",
+      "answer": ["plans", "in"],
+      "explanation": "`Any plans for the weekend?` 은 스몰토크 3대 주제 중 하나다. `stay in` = 집에 있다 (↔ `go out` 나가서 놀다). `stay home` 도 맞지만 여기서는 in/out 짝 표현을 익히는 것이 목적이다.",
+      "difficulty": 2,
+      "lessonId": "es-greeting",
+      "tags": ["스몰토크", "구동사"]
+    }
+  ]
+}

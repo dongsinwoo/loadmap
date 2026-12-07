@@ -1,0 +1,133 @@
+{
+  "chapterId": "nlp-transformer",
+  "items": [
+    {
+      "id": "nlp-tf-q01",
+      "type": "mcq",
+      "stem": "현대 대형 트랜스포머가 Post-LN 대신 Pre-LN 을 쓰는 이유는?",
+      "choices": [
+        "파라미터 수가 줄어들기 때문",
+        "잔차 경로에 정규화가 개입하지 않아 항등 경로가 깨끗하게 유지되고, 기울기가 층을 관통해 흘러 깊은 모델의 학습이 안정되기 때문",
+        "추론 속도가 빠르기 때문",
+        "위치 인코딩이 필요 없어지기 때문"
+      ],
+      "answer": [1],
+      "explanation": "ResNet 의 사전 활성화와 정확히 같은 논리다. Post-LN 은 워밍업 없이는 학습이 불안정하다.",
+      "difficulty": 3,
+      "lessonId": "nlp-transformer-detail",
+      "tags": ["정규화"]
+    },
+    {
+      "id": "nlp-tf-q02",
+      "type": "mcq",
+      "stem": "RMSNorm 이 LayerNorm 의 평균 빼기를 생략하고도 성능을 유지한다는 사실이 시사하는 바는?",
+      "choices": [
+        "정규화가 불필요하다",
+        "정규화의 본질적 기여가 재중심화(re-centering)가 아니라 재스케일링(re-scaling)에 있다",
+        "평균이 항상 0 이기 때문에 무의미하다",
+        "LayerNorm 은 잘못 설계되었다"
+      ],
+      "answer": [1],
+      "explanation": "연산이 줄어 대형 모델의 기본값이 되었다. 어떤 구성 요소가 실제로 무엇을 하는지 실증적으로 밝힌 사례다.",
+      "difficulty": 4,
+      "lessonId": "nlp-transformer-detail",
+      "tags": ["RMSNorm"]
+    },
+    {
+      "id": "nlp-tf-q03",
+      "type": "mcq",
+      "stem": "RoPE 가 절대 위치로 구현되면서도 상대 위치 효과를 내는 원리는?",
+      "choices": [
+        "위치 임베딩을 입력에 더하기 때문",
+        "위치 $m$ 의 쿼리와 위치 $n$ 의 키를 각각 회전시키면 내적이 $\\langle q, R_{n-m}k\\rangle$ 가 되어 상대 위치에만 의존하기 때문",
+        "어텐션 점수에 거리 페널티를 더하기 때문",
+        "학습형 임베딩을 사용하기 때문"
+      ],
+      "answer": [1],
+      "explanation": "거리 비례 선형 페널티는 ALiBi 다. RoPE 는 구현이 간단하고 KV 캐시와 잘 맞아 사실상 표준이 되었으며, 문맥 확장은 회전 주파수 조정(위치 보간, YaRN)으로 한다.",
+      "difficulty": 4,
+      "lessonId": "nlp-transformer-detail",
+      "tags": ["RoPE"]
+    },
+    {
+      "id": "nlp-tf-q04",
+      "type": "mcq",
+      "stem": "MQA/GQA 가 도입된 주된 동기는?",
+      "choices": [
+        "학습 정확도 향상",
+        "추론 시 KV 캐시가 차지하는 메모리와 그 대역폭 비용을 줄이기 위해 — 학습이 아니라 배포 제약에서 나온 설계다",
+        "위치 인코딩 개선",
+        "어텐션 헤드 수를 늘리기 위해"
+      ],
+      "answer": [1],
+      "explanation": "MQA 는 모든 헤드가 K,V 를 공유해 품질 저하가 있고, GQA 는 그룹 단위 공유로 절충한 현재 표준이다.",
+      "difficulty": 3,
+      "lessonId": "nlp-transformer-detail",
+      "tags": ["GQA"]
+    },
+    {
+      "id": "nlp-tf-q05",
+      "type": "multi",
+      "stem": "FlashAttention 에 대해 옳은 것을 모두 고르시오.",
+      "choices": [
+        "어텐션을 근사하지 않고 수학적으로 동일한 결과를 낸다",
+        "타일링과 재계산으로 GPU 고대역폭 메모리 접근을 최소화한다",
+        "어텐션이 계산 한계가 아니라 메모리 대역폭 한계 연산이라는 관찰에서 출발했다",
+        "어텐션 복잡도를 $O(T^2)$ 에서 $O(T)$ 로 낮춘다"
+      ],
+      "answer": [0, 1, 2],
+      "explanation": "점근 복잡도는 그대로다. 그럼에도 실측 속도와 메모리를 크게 개선해 긴 문맥 학습을 실용화했고, 결과적으로 근사 어텐션 연구의 유인을 줄였다.",
+      "difficulty": 4,
+      "lessonId": "nlp-transformer-detail",
+      "tags": ["FlashAttention"]
+    },
+    {
+      "id": "nlp-tf-q06",
+      "type": "mcq",
+      "stem": "스트리밍 추론에서 KV 캐시를 축출할 때 첫 토큰(어텐션 싱크)을 반드시 남겨야 하는 이유는?",
+      "choices": [
+        "문장의 시작을 표시하기 때문",
+        "모델이 '볼 곳이 없을 때' 어텐션을 버리는 자리로 이 토큰을 사용하므로, 제거하면 어텐션 분포가 왜곡되어 성능이 무너지기 때문",
+        "위치 인코딩의 기준점이기 때문",
+        "BOS 토큰에 문장 전체 요약이 담기기 때문"
+      ],
+      "answer": [1],
+      "explanation": "StreamingLLM 이 보고한 현상이다. 소수의 싱크 토큰만 유지하면 긴 스트리밍에서도 안정적으로 동작한다.",
+      "difficulty": 4,
+      "lessonId": "nlp-transformer-detail",
+      "tags": ["어텐션싱크"]
+    },
+    {
+      "id": "nlp-tf-q07",
+      "type": "mcq",
+      "stem": "선형·희소 어텐션 연구 대부분이 표준이 되지 못한 이유로 가장 적절한 것은?",
+      "choices": [
+        "구현이 어려웠기 때문",
+        "정밀한 검색·복사 능력이 떨어지고, 점근 복잡도는 줄어도 메모리 접근 패턴 때문에 실측 속도 이득이 작았으며, FlashAttention 이 정확한 어텐션을 충분히 빠르게 만들었기 때문",
+        "특허 문제 때문",
+        "긴 문맥이 필요 없었기 때문"
+      ],
+      "answer": [1],
+      "explanation": "점근 복잡도 개선이 실제 개선을 뜻하지 않는다는 교훈이다. 하드웨어 특성을 고려하지 않은 최적화는 실패한다.",
+      "difficulty": 4,
+      "lessonId": "nlp-long-context",
+      "tags": ["효율어텐션"]
+    },
+    {
+      "id": "nlp-tf-q08",
+      "type": "mcq",
+      "stem": "'중간 소실(lost in the middle)' 현상이 긴 문맥 활용에 주는 함의는?",
+      "choices": [
+        "문맥 창을 늘리면 항상 성능이 오른다",
+        "문맥 창 크기가 곧 능력이 아니며, 관련 정보가 중간에 있으면 활용도가 떨어지므로 중요한 내용을 앞뒤에 배치하거나 검색으로 문맥을 좁히는 편이 낫다",
+        "문맥 중간의 토큰은 어텐션을 받지 못한다",
+        "긴 문맥은 항상 RAG 보다 낫다"
+      ],
+      "answer": [1],
+      "explanation": "바늘 찾기는 잘해도 여러 곳의 정보를 종합하는 추론은 훨씬 어렵다. 단순 검색 벤치마크로 긴 문맥 능력을 과대평가하기 쉽다.",
+      "difficulty": 3,
+      "lessonId": "nlp-long-context",
+      "tags": ["긴문맥"]
+    }
+  ]
+}

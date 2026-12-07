@@ -1,0 +1,101 @@
+{
+  "chapterId": "op-convex",
+  "items": [
+    {
+      "id": "op-cv-q01",
+      "type": "mcq",
+      "stem": "볼록 문제에서 '국소 최적 = 전역 최적'이 성립하는 이유를 1차 조건으로 설명하면?",
+      "choices": [
+        "볼록함수는 항상 미분가능하기 때문",
+        "$f(\\mathbf{y})\\ge f(\\mathbf{x})+\\nabla f(\\mathbf{x})^T(\\mathbf{y}-\\mathbf{x})$ 이므로 $\\nabla f(\\mathbf{x}^*)=0$ 이면 모든 $\\mathbf{y}$ 에서 $f(\\mathbf{y})\\ge f(\\mathbf{x}^*)$ 이기 때문",
+        "볼록함수는 최솟값이 하나뿐이기 때문",
+        "헤시안이 항상 단위행렬이기 때문"
+      ],
+      "answer": [1],
+      "explanation": "접평면이 함수를 아래에서 받치므로, 기울기가 0인 점에서는 함수 전체가 그 값 이상이 된다. 증명이 한 줄이며 볼록 최적화의 근본 결과다.",
+      "difficulty": 3,
+      "lessonId": "op-convexity",
+      "tags": ["볼록성"]
+    },
+    {
+      "id": "op-cv-q02",
+      "type": "multi",
+      "stem": "볼록성을 **보존하는** 연산을 모두 고르시오.",
+      "choices": [
+        "볼록함수들의 점별 최댓값 $\\max_i f_i$",
+        "볼록함수들의 음이 아닌 가중합",
+        "볼록집합들의 합집합",
+        "아핀 합성 $f(A\\mathbf{x}+\\mathbf{b})$"
+      ],
+      "answer": [0, 1, 3],
+      "explanation": "합집합은 볼록성을 깬다(교집합은 보존). 이것이 'OR' 형태 제약이나 정수 제약($x=0$ 또는 $x=1$)이 어려운 근본 이유다. 최솟값(min)도 일반적으로 볼록성을 보존하지 않는다.",
+      "difficulty": 3,
+      "lessonId": "op-convexity",
+      "tags": ["볼록성보존"]
+    },
+    {
+      "id": "op-cv-q03",
+      "type": "mcq",
+      "stem": "로지스틱 손실 $\\log(1+e^{-y\\mathbf{w}^T\\mathbf{x}})$ 이 볼록임을 보이는 가장 간단한 방법은?",
+      "choices": [
+        "헤시안을 직접 계산한다",
+        "$h(t)=\\log(1+e^t)$ 가 볼록·비감소이고 내부가 아핀이므로 합성이 볼록임을 쓴다",
+        "정의로 직접 확인한다",
+        "볼록이 아니다"
+      ],
+      "answer": [1],
+      "explanation": "'볼록·비감소 함수 ∘ 볼록(아핀) 함수 = 볼록' 규칙이다. 이런 조립 규칙을 알면 매번 헤시안을 계산할 필요가 없으며, CVXPY 의 DCP 규칙이 정확히 이 원리로 동작한다.",
+      "difficulty": 3,
+      "lessonId": "op-convexity",
+      "tags": ["볼록성판정"]
+    },
+    {
+      "id": "op-cv-q04",
+      "type": "mcq",
+      "stem": "$L_2$ 정규화 $\\frac{\\lambda}{2}\\|\\mathbf{x}\\|^2$ 를 목적함수에 더하면 최적화 관점에서 얻는 이득은?",
+      "choices": [
+        "목적함수가 선형이 된다",
+        "$\\mu\\ge\\lambda$ 인 강볼록성이 생겨 최적해가 유일해지고 선형 수렴이 보장된다",
+        "제약이 사라진다",
+        "차원이 줄어든다"
+      ],
+      "answer": [1],
+      "explanation": "헤시안에 $\\lambda I$ 가 더해져 최소 고유값이 $\\lambda$ 이상이 된다. 조건수도 개선되고, 강제성(coercivity) 덕분에 해의 존재성까지 보장된다. 통계적 효과(편향-분산)와 별개의 최적화적 이득이다.",
+      "difficulty": 3,
+      "lessonId": "op-convexity",
+      "tags": ["강볼록", "정규화"]
+    },
+    {
+      "id": "op-cv-q05",
+      "type": "mcq",
+      "stem": "$L$-smooth 성질이 알고리즘에 주는 직접적 정보는?",
+      "choices": [
+        "최적해의 위치",
+        "안전한 학습률의 상한 ($\\alpha\\le1/L$)",
+        "반복 횟수",
+        "제약의 개수"
+      ],
+      "answer": [1],
+      "explanation": "$L$ 은 헤시안의 최대 고유값이며 $f(\\mathbf{y})\\le f(\\mathbf{x})+\\nabla f^T(\\mathbf{y}-\\mathbf{x})+\\frac{L}{2}\\|\\mathbf{y}-\\mathbf{x}\\|^2$ 를 준다. $\\alpha=1/L$ 이면 매 단계 함수값이 확실히 감소한다.",
+      "difficulty": 2,
+      "lessonId": "op-convexity",
+      "tags": ["L-smooth"]
+    },
+    {
+      "id": "op-cv-q06",
+      "type": "mcq",
+      "stem": "라쏘가 $L_0$(0이 아닌 계수 개수) 최소화의 대안으로 쓰이는 이론적 근거는?",
+      "choices": [
+        "$L_1$ 이 계산이 빠르기 때문",
+        "$L_1$ 이 $L_0$ 의 볼록 포락(convex envelope)이기 때문",
+        "$L_1$ 과 $L_0$ 가 같은 함수이기 때문",
+        "$L_0$ 가 볼록이기 때문"
+      ],
+      "answer": [1],
+      "explanation": "$L_0$ 최소화는 조합적 문제(NP-난해)다. $L_1$ 은 그것의 가장 좋은 볼록 근사이며, 일정 조건(RIP 등) 하에서 두 문제의 해가 일치함이 증명되어 있다. 압축센싱의 이론적 기반이다.",
+      "difficulty": 3,
+      "lessonId": "op-convexity",
+      "tags": ["볼록완화"]
+    }
+  ]
+}

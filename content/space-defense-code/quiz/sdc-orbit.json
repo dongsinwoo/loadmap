@@ -1,0 +1,776 @@
+{
+ "items": [
+  {
+   "id": "sdc-or-q01",
+   "type": "fillin",
+   "lang": "python",
+   "stem": "### [OR-01] TLE 줄 체크섬 검증\n\n> **상황** 궤도 결정 파이프라인은 매일 외부에서 TLE(Two-Line Element)를 받아 온다. 전송 중 한 글자만 바뀌어도 궤도 예측이 수백 km 틀어진다. 그래서 **각 줄 마지막 글자(69번째)인 체크섬** 을 먼저 검증한다.\n\n**TLE 체크섬 규칙**\n- 줄의 **앞 68글자** 만 본다.\n- 숫자는 그 값만큼, `-`(마이너스) 기호는 **1** 로 더한다. 나머지 글자(공백, 문자, `.`, `+`)는 0이다.\n- 합계를 10으로 나눈 나머지가 69번째 글자(숫자)와 같아야 한다.\n\n**요구사항**\n- **REQ-1** 줄 길이가 정확히 69가 아니거나 마지막 글자가 숫자가 아니면 `False`.\n- **REQ-2** 위 규칙으로 검증해 `True/False` 를 반환한다.\n\n```python\ntle_checksum_ok(\"1 25544U 98067A   08264.51782528 -.00002182  00000-0 -11606-4 0  2927\")  # → True\n```",
+   "template": "def tle_checksum_ok(line):\n    if len(line) != 69 or not line[68].isdigit():\n        return False\n    total = 0\n    for ch in {{1}}:\n        if ch.isdigit():\n            total += {{2}}\n        elif {{3}}:\n            total += 1\n    return {{4}} == int(line[68])\n",
+   "answer": [
+    [
+     "line[:68]",
+     "line[0:68]"
+    ],
+    "int(ch)",
+    [
+     "ch == '-'",
+     "ch == \"-\"",
+     "'-' == ch"
+    ],
+    "total % 10"
+   ],
+   "entry": "tle_checksum_ok",
+   "tests": [
+    {
+     "name": "ISS 1행",
+     "args": [
+      "1 25544U 98067A   08264.51782528 -.00002182  00000-0 -11606-4 0  2927"
+     ],
+     "expect": true
+    },
+    {
+     "name": "ISS 2행",
+     "args": [
+      "2 25544  51.6416 247.4627 0006703 130.5360 325.0288 15.72125391563537"
+     ],
+     "expect": true
+    },
+    {
+     "name": "숫자 한 글자 변조",
+     "args": [
+      "1 25544U 98067A   08264.51782529 -.00002182  00000-0 -11606-4 0  2927"
+     ],
+     "expect": false
+    },
+    {
+     "name": "마이너스 → 플러스 변조",
+     "args": [
+      "1 25544U 98067A   08264.51782528 +.00002182  00000-0 -11606-4 0  2927"
+     ],
+     "expect": false
+    },
+    {
+     "name": "68글자 — 체크섬 누락",
+     "args": [
+      "1 25544U 98067A   08264.51782528 -.00002182  00000-0 -11606-4 0  292"
+     ],
+     "expect": false
+    },
+    {
+     "name": "체크섬 자리가 문자",
+     "args": [
+      "1 25544U 98067A   08264.51782528 -.00002182  00000-0 -11606-4 0  292X"
+     ],
+     "expect": false
+    }
+   ],
+   "explanation": "- 체크섬 자리(69번째)까지 더하면 안 된다. 반드시 `line[:68]` 만 돌린다.\n- `-` 를 1로 세는 것이 TLE 규칙의 특이점이다. 지수 표기 `-11606-4` 같은 부호가 바뀌는 오류를 잡기 위해서다. `+` 는 0이다.\n- 체크섬은 단순해서 **두 글자가 서로 바뀐 오류**(자리 바꿈)는 못 잡는다. 그래서 실무에서는 체크섬에 더해 epoch 가 너무 오래되지 않았는지, 경사각이 0~180° 범위인지 같은 **값 범위 검증** 도 함께 한다.",
+   "difficulty": 1,
+   "lessonId": "sdc-orbit-brief"
+  },
+  {
+   "id": "sdc-or-q02",
+   "type": "assemble",
+   "lang": "python",
+   "stem": "### [OR-02] TLE epoch 를 UTC 시각으로\n\n> **상황** TLE 1행 19~32열의 epoch 는 `YYDDD.DDDDDDDD` 형식이다. 연도 두 자리 + 그 해의 **몇 번째 날(1월 1일 = 1일째)** + 하루 중 경과 비율이다. 궤도 전파기에 넣으려면 UTC 시각으로 바꿔야 한다.\n\n**요구사항**\n- **REQ-1** `YY` 가 57 미만이면 20YY 년, 57 이상이면 19YY 년이다. 첫 인공위성(1957년)이 기준이다.\n- **REQ-2** `DDD.DDDDDDDD` 는 소수 부분까지 포함한 날짜다. 1월 1일 0시가 `1.0` 이다.\n- **REQ-3** 초 아래는 **버리고** ISO 형식 문자열(`YYYY-MM-DDTHH:MM:SS`)을 반환한다.\n\n```python\ntle_epoch(\"08264.51782528\")  # → \"2008-09-20T12:25:40\"\n```",
+   "template": "from datetime import datetime, timedelta\n\n\ndef tle_epoch(epoch):\n    yy = {{1}}\n    year = {{2}}\n    doy = {{3}}\n    dt = datetime(year, 1, 1) + {{4}}\n    return dt.replace(microsecond=0).isoformat()\n",
+   "tiles": [
+    "int(epoch[:2])",
+    "2000 + yy if yy < 57 else 1900 + yy",
+    "float(epoch[2:])",
+    "timedelta(days=doy - 1)",
+    "int(epoch[:4])",
+    "2000 + yy",
+    "int(epoch[2:5])",
+    "timedelta(days=doy)",
+    "1900 + yy if yy < 57 else 2000 + yy"
+   ],
+   "answer": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "entry": "tle_epoch",
+   "tests": [
+    {
+     "name": "ISS 2008",
+     "args": [
+      "08264.51782528"
+     ],
+     "expect": "2008-09-20T12:25:40"
+    },
+    {
+     "name": "1월 1일 0시",
+     "args": [
+      "98001.00000000"
+     ],
+     "expect": "1998-01-01T00:00:00"
+    },
+    {
+     "name": "57년은 1957",
+     "args": [
+      "57001.50000000"
+     ],
+     "expect": "1957-01-01T12:00:00"
+    },
+    {
+     "name": "윤년 마지막 날",
+     "args": [
+      "24366.75000000"
+     ],
+     "expect": "2024-12-31T18:00:00"
+    },
+    {
+     "name": "2000년 2월 29일",
+     "args": [
+      "00060.25000000"
+     ],
+     "expect": "2000-02-29T06:00:00"
+    }
+   ],
+   "explanation": "- 1월 1일이 **1일째** 라서 `datetime(year, 1, 1)` 에 `doy - 1` 일을 더한다. `timedelta(days=doy)` 를 쓰면 하루가 밀린다. 저궤도 위성은 하루에 지구를 15바퀴 돈다. 하루 오차는 위치를 완전히 잘못 계산한다는 뜻이다.\n- `timedelta(days=264.51782528)` 처럼 소수 일수를 그대로 넣으면 시·분·초가 자동으로 계산된다. `int(epoch[2:5])` 로 정수만 쓰면 시각 정보가 사라진다.\n- 윤년 계산은 `datetime` 이 해 준다. 날짜 연산을 직접 구현하지 않는 것이 실무 원칙이다.",
+   "difficulty": 2,
+   "lessonId": "sdc-orbit-brief"
+  },
+  {
+   "id": "sdc-or-q03",
+   "type": "assemble",
+   "lang": "python",
+   "stem": "### [OR-03] 지상국 가시 구간(패스) 추출\n\n> **상황** 궤도 전파 결과로 지상국에서 본 위성의 **앙각(elevation, °)** 을 일정 간격으로 얻었다. 안테나 운용 계획에는 \"언제 보이기 시작해(AOS) 언제 사라지는지(LOS)\" 와 최대 앙각이 필요하다.\n\n**요구사항**\n- **REQ-1** `samples` 는 `(t, el)` 리스트(시간 오름차순)다. `el >= mask` 이면 보이는 상태다.\n- **REQ-2** 보이는 샘플이 연속된 구간 하나가 패스 하나다. `aos` = 첫 샘플 시각, `los` = 마지막 보이는 샘플 시각, `max_el` = 구간 최대 앙각.\n- **REQ-3** `los - aos >= min_dur` 인 패스만 남긴다. 짧은 패스는 데이터 다운링크에 쓸 수 없다.\n- **REQ-4** 데이터 끝까지 보이는 중이면 마지막 샘플에서 닫는다.",
+   "template": "def find_passes(samples, mask, min_dur):\n    passes = []\n\n    def close(p):\n        if {{1}}:\n            passes.append(p)\n\n    cur = None\n    for t, el in samples:\n        if el >= mask:\n            if {{2}}:\n                cur = {\"aos\": t, \"los\": t, \"max_el\": el}\n            else:\n                cur[\"los\"] = t\n                cur[\"max_el\"] = {{3}}\n        elif cur is not None:\n            {{4}}\n            cur = None\n    if cur is not None:\n        {{5}}\n    return passes\n",
+   "tiles": [
+    "p[\"los\"] - p[\"aos\"] >= min_dur",
+    "cur is None",
+    "max(cur[\"max_el\"], el)",
+    "close(cur)",
+    "close(cur)",
+    "p[\"los\"] - p[\"aos\"] > min_dur",
+    "cur == {}",
+    "max(cur[\"max_el\"], t)",
+    "passes.append(cur)",
+    "break"
+   ],
+   "answer": [
+    0,
+    1,
+    2,
+    3,
+    4
+   ],
+   "entry": "find_passes",
+   "tests": [
+    {
+     "name": "패스 2개",
+     "args": [
+      [
+       [
+        0,
+        2
+       ],
+       [
+        60,
+        8
+       ],
+       [
+        120,
+        15
+       ],
+       [
+        180,
+        9
+       ],
+       [
+        240,
+        3
+       ],
+       [
+        300,
+        1
+       ],
+       [
+        360,
+        12
+       ],
+       [
+        420,
+        20
+       ],
+       [
+        480,
+        11
+       ],
+       [
+        540,
+        4
+       ]
+      ],
+      5,
+      60
+     ],
+     "expect": [
+      {
+       "aos": 60,
+       "los": 180,
+       "max_el": 15
+      },
+      {
+       "aos": 360,
+       "los": 480,
+       "max_el": 20
+      }
+     ]
+    },
+    {
+     "name": "마스크와 같으면 보임",
+     "args": [
+      [
+       [
+        0,
+        4
+       ],
+       [
+        60,
+        5
+       ],
+       [
+        120,
+        5
+       ],
+       [
+        180,
+        4
+       ]
+      ],
+      5,
+      60
+     ],
+     "expect": [
+      {
+       "aos": 60,
+       "los": 120,
+       "max_el": 5
+      }
+     ]
+    },
+    {
+     "name": "짧은 패스 제외",
+     "args": [
+      [
+       [
+        0,
+        1
+       ],
+       [
+        60,
+        7
+       ],
+       [
+        120,
+        1
+       ],
+       [
+        180,
+        9
+       ],
+       [
+        240,
+        10
+       ],
+       [
+        300,
+        2
+       ]
+      ],
+      5,
+      60
+     ],
+     "expect": [
+      {
+       "aos": 180,
+       "los": 240,
+       "max_el": 10
+      }
+     ]
+    },
+    {
+     "name": "끝까지 보이는 중",
+     "args": [
+      [
+       [
+        0,
+        1
+       ],
+       [
+        60,
+        30
+       ],
+       [
+        120,
+        45
+       ],
+       [
+        180,
+        60
+       ]
+      ],
+      10,
+      60
+     ],
+     "expect": [
+      {
+       "aos": 60,
+       "los": 180,
+       "max_el": 60
+      }
+     ]
+    },
+    {
+     "name": "끝에서 짧게 잡힌 패스도 제외",
+     "args": [
+      [
+       [
+        0,
+        1
+       ],
+       [
+        60,
+        12
+       ],
+       [
+        120,
+        1
+       ],
+       [
+        180,
+        8
+       ]
+      ],
+      5,
+      60
+     ],
+     "expect": []
+    },
+    {
+     "name": "한 번도 안 보임",
+     "args": [
+      [
+       [
+        0,
+        1
+       ],
+       [
+        60,
+        2
+       ]
+      ],
+      5,
+      0
+     ],
+     "expect": []
+    },
+    {
+     "name": "min_dur=0 이면 한 샘플도 패스",
+     "args": [
+      [
+       [
+        0,
+        1
+       ],
+       [
+        60,
+        6
+       ],
+       [
+        120,
+        1
+       ]
+      ],
+      5,
+      0
+     ],
+     "expect": [
+      {
+       "aos": 60,
+       "los": 60,
+       "max_el": 6
+      }
+     ]
+    }
+   ],
+   "explanation": "- `close(cur)` 가 두 번 나온다. 구간이 끝날 때 한 번, **데이터가 끝났는데 아직 보이는 중일 때** 한 번이다. 두 번째를 빠뜨리면 마지막 패스가 통째로 사라진다. 실무 버그 리포트에 자주 올라오는 패턴이다.\n- 최소 길이 조건을 한곳(`close`)에서만 검사하면 두 경로가 같은 규칙을 쓴다. `passes.append(cur)` 를 직접 쓰면 그 경로만 필터를 건너뛴다.\n- 실제 시스템에서는 샘플 사이를 보간해 AOS/LOS 를 초 단위로 정밀하게 잡는다. 여기서는 샘플 시각을 그대로 쓴다.",
+   "difficulty": 3,
+   "hint": "close(cur) 를 부르는 곳이 두 군데다.",
+   "lessonId": "sdc-orbit-brief"
+  },
+  {
+   "id": "sdc-or-q04",
+   "type": "fillin",
+   "lang": "python",
+   "stem": "### [OR-04] 위성 직하점이 지상국 커버리지 안인가\n\n> **상황** 저궤도 위성의 **직하점(sub-satellite point)** 위도·경도가 주어진다. 지상국과의 대권(great-circle) 거리가 `radius_km` 이내면 교신 가능 영역으로 본다.\n\n**요구사항**\n- **REQ-1** 하버사인(haversine) 공식, 지구 반지름 `R = 6371.0` km.\n  $$h = \\sin^2\\frac{\\Delta\\varphi}{2} + \\cos\\varphi_1\\cos\\varphi_2\\sin^2\\frac{\\Delta\\lambda}{2}, \\qquad d = 2R\\arcsin\\sqrt{h}$$\n- **REQ-2** 입력 각도는 **도(degree)** 다. 삼각함수에 넣기 전에 라디안으로 바꾼다.\n- **REQ-3** `{\"dist_km\": round(d, 1), \"visible\": d <= radius_km}` 를 반환한다.\n- **REQ-4** 경도 180° 를 넘나드는 경우(예: 179° ↔ −179°)에도 맞아야 한다.",
+   "template": "import math\n\n\ndef in_footprint(gs_lat, gs_lon, ssp_lat, ssp_lon, radius_km):\n    R = 6371.0\n    p1, p2 = math.radians(gs_lat), math.radians(ssp_lat)\n    dp = {{1}}\n    dl = {{2}}\n    h = math.sin(dp / 2) ** 2 + {{3}} * math.sin(dl / 2) ** 2\n    d = 2 * R * {{4}}\n    return {\"dist_km\": round(d, 1), \"visible\": d <= radius_km}\n",
+   "answer": [
+    [
+     "p2 - p1",
+     "math.radians(ssp_lat - gs_lat)",
+     "p1 - p2"
+    ],
+    [
+     "math.radians(ssp_lon - gs_lon)",
+     "math.radians(gs_lon - ssp_lon)"
+    ],
+    [
+     "math.cos(p1) * math.cos(p2)",
+     "math.cos(p2) * math.cos(p1)"
+    ],
+    [
+     "math.asin(math.sqrt(h))",
+     "math.asin(h ** 0.5)",
+     "math.atan2(math.sqrt(h), math.sqrt(1 - h))"
+    ]
+   ],
+   "entry": "in_footprint",
+   "tests": [
+    {
+     "name": "대전 → 서울 상공",
+     "args": [
+      36.35,
+      127.38,
+      37.57,
+      126.98,
+      500
+     ],
+     "expect": {
+      "dist_km": 140.2,
+      "visible": true
+     }
+    },
+    {
+     "name": "같은 지점",
+     "args": [
+      36.35,
+      127.38,
+      36.35,
+      127.38,
+      1
+     ],
+     "expect": {
+      "dist_km": 0.0,
+      "visible": true
+     }
+    },
+    {
+     "name": "날짜변경선 횡단",
+     "args": [
+      0.0,
+      179.5,
+      0.0,
+      -179.5,
+      200
+     ],
+     "expect": {
+      "dist_km": 111.2,
+      "visible": true
+     }
+    },
+    {
+     "name": "멀리 떨어진 직하점",
+     "args": [
+      36.35,
+      127.38,
+      10.0,
+      100.0,
+      2500
+     ],
+     "expect": {
+      "dist_km": 4022.2,
+      "visible": false
+     }
+    },
+    {
+     "name": "적도 위 경도 1도",
+     "args": [
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      111
+     ],
+     "expect": {
+      "dist_km": 111.2,
+      "visible": false
+     }
+    }
+   ],
+   "explanation": "- 각도를 라디안으로 바꾸지 않고 `math.sin` 에 도(degree)를 넣는 실수가 가장 흔하다. 에러 없이 **엉뚱한 숫자** 가 나와서 더 위험하다.\n- 하버사인은 경도 차이를 `sin²(Δλ/2)` 로만 쓴다. 그래서 179.5° 와 −179.5° 의 차이 −359° 를 넣어도 1° 와 같은 결과가 나온다. 날짜변경선을 따로 처리할 필요가 없다.\n- 적도에서 경도 1° ≈ 111.2 km. 이런 **손 검산값** 을 테스트에 하나씩 넣어 두면 단위 실수를 바로 잡을 수 있다.",
+   "difficulty": 2,
+   "lessonId": "sdc-orbit-brief"
+  },
+  {
+   "id": "sdc-or-q05",
+   "type": "code",
+   "lang": "python",
+   "entry": "orbit_summary",
+   "stem": "### [OR-05] 평균운동으로 궤도 요약 만들기\n\n> **상황** 위성 카탈로그 화면에 궤도 주기·고도·궤도 종류를 표시해야 한다. TLE 2행의 **평균운동(mean motion, 하루 회전수)** 하나로 계산할 수 있다.\n\n**공식**\n- 주기 $T = 1440 / n$ (분), $n$ = 하루 회전수\n- 각속도 $\\omega = n \\cdot 2\\pi / 86400$ (rad/s)\n- 케플러 제3법칙 $a = (\\mu / \\omega^2)^{1/3}$, $\\mu = 398600.4418$ km³/s²\n- 고도 $= a - R_E$, $R_E = 6378.137$ km (적도 반지름)\n\n**요구사항**\n- **REQ-1** 반환값은 `{\"period_min\": round(T, 2), \"a_km\": round(a, 1), \"alt_km\": round(alt, 1), \"regime\": str}`. 고도는 반올림 전 값으로 분류한다.\n- **REQ-2** `regime` 기준\n  - `alt < 2000` → `\"LEO\"`\n  - `|alt − 35786| <= 200` → `\"GEO\"`\n  - `2000 <= alt < 35586` → `\"MEO\"`\n  - 그 밖(정지궤도보다 높음) → `\"HIGH\"`\n- **REQ-3** `n <= 0` 이면 `None`.",
+   "starter": "import math\n\nMU = 398600.4418\nRE = 6378.137\n\n\ndef orbit_summary(n):\n    # TODO\n    return None\n",
+   "model": "import math\n\nMU = 398600.4418\nRE = 6378.137\n\n\ndef orbit_summary(n):\n    if n <= 0:\n        return None\n    period = 1440 / n\n    w = n * 2 * math.pi / 86400\n    a = (MU / w ** 2) ** (1 / 3)\n    alt = a - RE\n    if alt < 2000:\n        regime = \"LEO\"\n    elif abs(alt - 35786) <= 200:\n        regime = \"GEO\"\n    elif alt < 35586:\n        regime = \"MEO\"\n    else:\n        regime = \"HIGH\"\n    return {\"period_min\": round(period, 2), \"a_km\": round(a, 1), \"alt_km\": round(alt, 1), \"regime\": regime}\n",
+   "tests": [
+    {
+     "name": "ISS (2008)",
+     "args": [
+      15.72125391
+     ],
+     "expect": {
+      "period_min": 91.6,
+      "a_km": 6731.0,
+      "alt_km": 352.8,
+      "regime": "LEO"
+     }
+    },
+    {
+     "name": "다목적실용위성급 태양동기궤도",
+     "args": [
+      14.83
+     ],
+     "expect": {
+      "period_min": 97.1,
+      "a_km": 6998.0,
+      "alt_km": 619.9,
+      "regime": "LEO"
+     }
+    },
+    {
+     "name": "GPS (MEO)",
+     "args": [
+      2.00563
+     ],
+     "expect": {
+      "period_min": 717.98,
+      "a_km": 26560.4,
+      "alt_km": 20182.3,
+      "regime": "MEO"
+     }
+    },
+    {
+     "name": "정지궤도",
+     "args": [
+      1.00273791
+     ],
+     "expect": {
+      "period_min": 1436.07,
+      "a_km": 42164.2,
+      "alt_km": 35786.0,
+      "regime": "GEO"
+     }
+    },
+    {
+     "name": "정지궤도보다 높음",
+     "args": [
+      0.5
+     ],
+     "expect": {
+      "period_min": 2880.0,
+      "a_km": 67053.6,
+      "alt_km": 60675.4,
+      "regime": "HIGH"
+     }
+    },
+    {
+     "name": "잘못된 입력",
+     "args": [
+      0
+     ],
+     "expect": null
+    }
+   ],
+   "explanation": "- 단위 변환이 핵심이다. 회전수/일 → rad/s 는 `× 2π / 86400`. 이 변환을 빠뜨리면 반지름이 수백만 km 로 나온다.\n- 세제곱근은 `x ** (1/3)`. 파이썬 3 에서 `1/3` 은 실수 나눗셈이라 괜찮다. 다른 언어(C 의 정수 나눗셈)에서는 `1/3 == 0` 이 될 수 있다.\n- 지구는 완전한 구가 아니고 TLE 의 평균운동은 SGP4 모델 기준 \"평균\" 값이다. 그래서 이 계산은 **화면 표시용 근사** 다. 정밀 궤도 결정에는 SGP4 전파기를 쓴다.",
+   "difficulty": 2,
+   "lessonId": "sdc-orbit-brief"
+  },
+  {
+   "id": "sdc-or-q06",
+   "type": "code",
+   "lang": "python",
+   "entry": "schedule",
+   "stem": "### [OR-06] 단일 안테나 교신 스케줄링\n\n> **상황** 지상국 안테나 하나로 여러 위성을 교신한다. 한 패스를 끝낸 뒤 다음 위성 방향으로 안테나를 돌리는 데 `slew` 초가 걸린다. 하루 패스 후보 중 **최대한 많은 패스** 를 잡되, **긴급(emergency) 패스는 무조건** 포함해야 한다.\n\n**요구사항**\n- **REQ-1** `passes` 는 `{\"id\", \"aos\", \"los\", \"emergency\"}` dict 리스트다.\n- **REQ-2** 두 패스 a, b 는 `a.los + slew <= b.aos` 또는 `b.los + slew <= a.aos` 일 때만 함께 잡을 수 있다.\n- **REQ-3** 긴급 패스는 전부 포함한다. 긴급 패스끼리는 겹치지 않는다고 가정한다.\n- **REQ-4** 일반 패스는 긴급 패스와 충돌하지 않는 것 중에서 **개수가 최대** 가 되게 고른다. 방법: 끝나는 시각(`los`)이 이른 것부터 고르는 그리디. `los` 가 같으면 `aos` 가 이른 것, 그것도 같으면 `id` 사전순.\n- **REQ-5** 선택된 패스의 `id` 를 `aos` 오름차순으로 반환한다.",
+   "starter": "def schedule(passes, slew):\n    # TODO\n    return []\n",
+   "model": "def schedule(passes, slew):\n    def ok(a, b):\n        return a[\"los\"] + slew <= b[\"aos\"] or b[\"los\"] + slew <= a[\"aos\"]\n\n    chosen = [p for p in passes if p[\"emergency\"]]\n    normal = [p for p in passes if not p[\"emergency\"] and all(ok(p, e) for e in chosen)]\n    normal.sort(key=lambda p: (p[\"los\"], p[\"aos\"], p[\"id\"]))\n    last = None\n    for p in normal:\n        if last is None or ok(last, p):\n            chosen.append(p)\n            last = p\n    chosen.sort(key=lambda p: p[\"aos\"])\n    return [p[\"id\"] for p in chosen]\n",
+   "tests": [
+    {
+     "name": "기본 그리디",
+     "args": [
+      [
+       {
+        "id": "A",
+        "aos": 0,
+        "los": 600,
+        "emergency": false
+       },
+       {
+        "id": "B",
+        "aos": 500,
+        "los": 900,
+        "emergency": false
+       },
+       {
+        "id": "C",
+        "aos": 700,
+        "los": 1200,
+        "emergency": false
+       },
+       {
+        "id": "D",
+        "aos": 1300,
+        "los": 1500,
+        "emergency": false
+       }
+      ],
+      60
+     ],
+     "expect": [
+      "A",
+      "C",
+      "D"
+     ]
+    },
+    {
+     "name": "안테나 회전 시간 때문에 충돌",
+     "args": [
+      [
+       {
+        "id": "A",
+        "aos": 0,
+        "los": 600,
+        "emergency": false
+       },
+       {
+        "id": "B",
+        "aos": 630,
+        "los": 900,
+        "emergency": false
+       },
+       {
+        "id": "C",
+        "aos": 960,
+        "los": 1200,
+        "emergency": false
+       }
+      ],
+      60
+     ],
+     "expect": [
+      "A",
+      "C"
+     ]
+    },
+    {
+     "name": "긴 패스 하나보다 짧은 패스 둘",
+     "args": [
+      [
+       {
+        "id": "LONG",
+        "aos": 0,
+        "los": 2000,
+        "emergency": false
+       },
+       {
+        "id": "S1",
+        "aos": 100,
+        "los": 500,
+        "emergency": false
+       },
+       {
+        "id": "S2",
+        "aos": 600,
+        "los": 1000,
+        "emergency": false
+       }
+      ],
+      30
+     ],
+     "expect": [
+      "S1",
+      "S2"
+     ]
+    },
+    {
+     "name": "긴급 패스 우선",
+     "args": [
+      [
+       {
+        "id": "S1",
+        "aos": 100,
+        "los": 500,
+        "emergency": false
+       },
+       {
+        "id": "S2",
+        "aos": 600,
+        "los": 1000,
+        "emergency": false
+       },
+       {
+        "id": "EMG",
+        "aos": 450,
+        "los": 700,
+        "emergency": true
+       },
+       {
+        "id": "S3",
+        "aos": 800,
+        "los": 1100,
+        "emergency": false
+       }
+      ],
+      30
+     ],
+     "expect": [
+      "EMG",
+      "S3"
+     ]
+    },
+    {
+     "name": "동점 — aos, id 순",
+     "args": [
+      [
+       {
+        "id": "Y",
+        "aos": 100,
+        "los": 500,
+        "emergency": false
+       },
+       {
+        "id": "X",
+        "aos": 100,
+        "los": 500,
+        "emergency": false
+       },
+       {
+        "id": "Z",
+        "aos": 50,
+        "los": 500,
+        "emergency": false
+       }
+      ],
+      10
+     ],
+     "expect": [
+      "Z"
+     ]
+    },
+    {
+     "name": "빈 목록",
+     "args": [
+      [],
+      60
+     ],
+     "expect": []
+    }
+   ],
+   "explanation": "- \"개수 최대\" 구간 스케줄링은 **끝나는 시각이 이른 순 그리디** 가 최적이다. 일찍 끝날수록 뒤에 남는 시간이 많다(교환 논증). 시작 시각순이나 길이순은 반례가 있다.\n- 긴급 패스를 먼저 확정하고, 그와 충돌하는 일반 패스를 **후보에서 제거한 뒤** 그리디를 돌린다. 그리디 도중에 긴급 패스를 끼워 넣으면 최적이 깨진다.\n- 동점 규칙을 명시하지 않으면 같은 입력에 실행할 때마다 다른 계획이 나올 수 있다. 운용 계획은 **재현 가능** 해야 감사·사후 분석이 된다.",
+   "difficulty": 4,
+   "hint": "긴급 패스와 충돌하는 일반 패스를 먼저 지우고, 남은 것을 los 순으로 그리디.",
+   "lessonId": "sdc-orbit-brief"
+  }
+ ]
+}

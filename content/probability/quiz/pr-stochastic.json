@@ -1,0 +1,91 @@
+{
+  "chapterId": "pr-stochastic",
+  "items": [
+    {
+      "id": "pr-st-q01",
+      "type": "mcq",
+      "stem": "마르코프 연쇄의 정상분포는 전이행렬의 어떤 고유값에 대응하는 고유벡터인가?",
+      "choices": ["$\\lambda=0$", "$\\lambda=1$", "$\\lambda=-1$", "가장 작은 고유값"],
+      "answer": [1],
+      "explanation": "행의 합이 1이므로 $P\\mathbf{1}=\\mathbf{1}$, 즉 $\\lambda=1$ 이 항상 존재한다. 그 좌고유벡터(정규화한 것)가 정상분포 $\\boldsymbol\\pi P=\\boldsymbol\\pi$ 다. PageRank 가 정확히 이 계산이다.",
+      "difficulty": 2,
+      "lessonId": "pr-markov",
+      "tags": ["마르코프연쇄", "정상분포"]
+    },
+    {
+      "id": "pr-st-q02",
+      "type": "mcq",
+      "stem": "마르코프 연쇄가 정상분포로 수렴하는 **속도**를 결정하는 것은?",
+      "choices": [
+        "상태의 개수",
+        "두 번째로 큰 고유값의 절댓값 $|\\lambda_2|$ (스펙트럼 갭)",
+        "초기분포",
+        "전이행렬의 행렬식"
+      ],
+      "answer": [1],
+      "explanation": "$\\|\\boldsymbol\\pi_n-\\boldsymbol\\pi\\|=O(|\\lambda_2|^n)$ 이고 $t_{mix}\\approx\\frac{1}{1-|\\lambda_2|}$ 다. MCMC 에서 '체인이 섞이지 않는다'는 말은 $|\\lambda_2|\\approx1$ 이라는 뜻이다.",
+      "difficulty": 3,
+      "lessonId": "pr-markov",
+      "tags": ["수렴속도", "MCMC"]
+    },
+    {
+      "id": "pr-st-q03",
+      "type": "mcq",
+      "stem": "메트로폴리스-헤이스팅스 알고리즘이 정규화 상수를 모르는 분포에서도 샘플링할 수 있는 이유는?",
+      "choices": [
+        "정규화 상수를 근사하기 때문",
+        "수락 확률이 $\\pi(x')/\\pi(x)$ 비율 형태라 정규화 상수가 약분되기 때문",
+        "균등분포를 쓰기 때문",
+        "표본이 많으면 상수가 무시되기 때문"
+      ],
+      "answer": [1],
+      "explanation": "베이지안 사후분포는 $p(\\theta|D)\\propto p(D|\\theta)p(\\theta)$ 로 비례식만 알고 분모(증거)는 계산하기 어렵다. 비율만 필요한 MH 알고리즘이 이 문제를 우회한다.",
+      "difficulty": 3,
+      "lessonId": "pr-markov",
+      "tags": ["MCMC", "세부균형"]
+    },
+    {
+      "id": "pr-st-q04",
+      "type": "mcq",
+      "stem": "M/M/1 대기행렬에서 이용률 $\\rho=\\lambda/\\mu$ 가 1에 가까워지면?",
+      "choices": [
+        "대기 인원이 선형으로 증가한다",
+        "평균 대기 인원 $\\rho/(1-\\rho)$ 가 폭발적으로 증가한다",
+        "대기가 사라진다",
+        "변화가 없다"
+      ],
+      "answer": [1],
+      "explanation": "$\\rho=0.9$ 면 평균 9명, $\\rho=0.99$ 면 99명이다. 서버 이용률을 100% 가까이 올리면 지연시간이 급증하는 이유이며, 시스템 설계에서 여유(headroom)를 두는 근거다.",
+      "difficulty": 3,
+      "lessonId": "pr-markov",
+      "tags": ["대기행렬"]
+    },
+    {
+      "id": "pr-st-q05",
+      "type": "mcq",
+      "stem": "단순 랜덤워크에서 $n$ 걸음 후 원점으로부터의 거리는 대략 어떻게 증가하는가?",
+      "choices": ["$n$ 에 비례", "$\\sqrt n$ 에 비례", "$n^2$ 에 비례", "$\\log n$ 에 비례"],
+      "answer": [1],
+      "explanation": "$\\text{Var}(S_n)=n$ 이므로 표준편차가 $\\sqrt n$ 이다. 확산 현상의 보편적 특징이며, 브라운 운동과 확산 방정식에서도 같은 스케일링이 나타난다.",
+      "difficulty": 2,
+      "lessonId": "pr-markov",
+      "tags": ["랜덤워크"]
+    },
+    {
+      "id": "pr-st-q06",
+      "type": "mcq",
+      "stem": "위치만으로는 마르코프 성질을 만족하지 않는 물체를 마르코프 과정으로 만들려면?",
+      "choices": [
+        "시간 간격을 줄인다",
+        "상태를 (위치, 속도)로 확장한다",
+        "확률을 균등하게 만든다",
+        "불가능하다"
+      ],
+      "answer": [1],
+      "explanation": "'현재 상태가 필요한 정보를 모두 담도록' 상태를 확장하면 된다. 강화학습에서 게임 프레임 여러 장을 쌓아 상태로 쓰는 이유가 정확히 이것이다.",
+      "difficulty": 2,
+      "lessonId": "pr-markov",
+      "tags": ["마르코프성질"]
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "chapterId": "op-duality",
+  "items": [
+    {
+      "id": "op-du-q01",
+      "type": "mcq",
+      "stem": "쌍대함수 $q(\\boldsymbol\\mu,\\boldsymbol\\lambda)=\\inf_\\mathbf{x}\\mathcal{L}$ 이 갖는 가장 중요한 성질은?",
+      "choices": [
+        "항상 선형이다",
+        "원 문제가 비볼록이어도 **항상 오목**하다",
+        "항상 미분가능하다",
+        "원 문제와 항상 같은 값을 갖는다"
+      ],
+      "answer": [1],
+      "explanation": "아핀 함수들의 점별 하한이므로 오목성이 보존된다. 이 덕분에 비볼록 문제에서도 쌍대 문제는 풀 수 있고, 그 값이 하한을 준다.",
+      "difficulty": 3,
+      "lessonId": "op-duality",
+      "tags": ["쌍대성"]
+    },
+    {
+      "id": "op-du-q02",
+      "type": "mcq",
+      "stem": "약쌍대성 $d^*\\le p^*$ 가 성립하는 조건은?",
+      "choices": [
+        "볼록 문제일 때만",
+        "슬레이터 조건이 성립할 때만",
+        "조건 없이 항상",
+        "선형 문제일 때만"
+      ],
+      "answer": [2],
+      "explanation": "약쌍대성은 어떤 문제에도 성립한다. 그래서 정수계획 같은 어려운 문제에서도 하한을 얻어 분기한정법의 가지치기에 쓸 수 있다. **강**쌍대성($d^*=p^*$)이 볼록+슬레이터를 요구한다.",
+      "difficulty": 3,
+      "lessonId": "op-duality",
+      "tags": ["약쌍대성"]
+    },
+    {
+      "id": "op-du-q03",
+      "type": "mcq",
+      "stem": "SVM 을 쌍대 형태로 푸는 가장 큰 실익은?",
+      "choices": [
+        "계산이 항상 빠르다",
+        "데이터가 내적 $\\mathbf{x}_i^T\\mathbf{x}_j$ 로만 등장해 커널 트릭이 가능해진다",
+        "제약이 사라진다",
+        "볼록성이 생긴다"
+      ],
+      "answer": [1],
+      "explanation": "내적을 커널 $K(\\mathbf{x}_i,\\mathbf{x}_j)$ 로 바꾸면 고차원(심지어 무한 차원) 특징공간에 명시적으로 가지 않고 비선형 분류가 된다. **쌍대로 가지 않으면 커널 트릭이 불가능**하다. 덤으로 $d\\gg n$ 일 때 변수 수도 줄어든다.",
+      "difficulty": 3,
+      "lessonId": "op-duality",
+      "tags": ["SVM", "커널"]
+    },
+    {
+      "id": "op-du-q04",
+      "type": "mcq",
+      "stem": "강쌍대성을 최소최대 관점으로 표현하면?",
+      "choices": [
+        "$\\inf\\sup > \\sup\\inf$",
+        "$\\inf\\sup = \\sup\\inf$ — 안장점이 존재한다",
+        "$\\inf\\sup < \\sup\\inf$",
+        "최소최대와 무관하다"
+      ],
+      "answer": [1],
+      "explanation": "약쌍대성이 최소최대 부등식 $\\inf\\sup\\ge\\sup\\inf$ 이고, 강쌍대성은 순서 교환 가능성이다. GAN 의 $\\min_G\\max_D$ 학습이 이 구조이며, 불안정성은 '안장점 찾기가 어렵다'는 문제로 이해된다.",
+      "difficulty": 3,
+      "lessonId": "op-duality",
+      "tags": ["최소최대"]
+    },
+    {
+      "id": "op-du-q05",
+      "type": "mcq",
+      "stem": "슬레이터 조건의 내용은?",
+      "choices": [
+        "목적함수가 선형이어야 한다",
+        "볼록 문제이고 부등식 제약을 **강하게(strictly)** 만족하는 점이 존재해야 한다",
+        "제약이 없어야 한다",
+        "변수가 유한해야 한다"
+      ],
+      "answer": [1],
+      "explanation": "$g_i(\\mathbf{x})<0$ 인 내부점의 존재를 요구한다(아핀 제약은 등호 허용). 볼록 + 슬레이터 ⟹ 강쌍대성 ⟹ KKT 가 필요충분조건이 되며, 이것이 볼록 최적화 이론의 핵심 결론이다.",
+      "difficulty": 3,
+      "lessonId": "op-duality",
+      "tags": ["슬레이터조건"]
+    }
+  ]
+}

@@ -1,0 +1,349 @@
+{
+  "chapterId": "lm1-network",
+  "items": [
+    {
+      "id": "lm1-n-q01",
+      "type": "numeric",
+      "stem": "서브넷 마스크가 /26 일 때 하나의 서브넷에서 실제로 호스트에 할당 가능한 IP 개수는?",
+      "answer": {
+        "value": 62,
+        "tol": 0.1
+      },
+      "explanation": "$2^{32-26}-2=64-2=62$ 다. 네트워크 주소와 브로드캐스트 주소를 뺀다. 블록 크기는 $256-192=64$ 이므로 구간이 0-63, 64-127, ... 로 나뉜다.",
+      "difficulty": 3,
+      "lessonId": "lm1-network",
+      "tags": [
+        "서브넷"
+      ],
+      "hint": "2^(32-prefix) - 2"
+    },
+    {
+      "id": "lm1-n-q02",
+      "type": "mcq",
+      "stem": "192.168.1.100/26 이 속한 서브넷의 네트워크 주소와 브로드캐스트 주소는?",
+      "choices": [
+        "192.168.1.0 / 192.168.1.255",
+        "192.168.1.64 / 192.168.1.127",
+        "192.168.1.96 / 192.168.1.127",
+        "192.168.1.100 / 192.168.1.163"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "블록 크기 64 이므로 구간은 0-63, 64-127, 128-191, 192-255 다. 100 은 두 번째 구간에 속하므로 네트워크는 .64, 브로드캐스트는 .127, 사용 가능 범위는 .65~.126 이다.",
+      "difficulty": 3,
+      "lessonId": "lm1-network",
+      "tags": [
+        "서브넷"
+      ]
+    },
+    {
+      "id": "lm1-n-q03",
+      "type": "mcq",
+      "stem": "`ping 8.8.8.8` 은 성공하는데 `ping google.com` 은 실패한다. 원인은?",
+      "choices": [
+        "기본 게이트웨이 설정 오류",
+        "DNS 설정 문제 — /etc/resolv.conf 의 nameserver 나 DNS 서버 도달성을 확인해야 한다",
+        "방화벽이 ICMP 를 차단",
+        "네트워크 케이블 불량"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "IP 로는 통신이 되므로 L3 경로는 정상이고 이름 해석 단계만 실패한 것이다. `dig`/`nslookup` 으로 DNS 서버 응답을 확인하고, /etc/nsswitch.conf 의 hosts 항목 순서도 점검한다.",
+      "difficulty": 2,
+      "lessonId": "lm1-network",
+      "tags": [
+        "진단"
+      ]
+    },
+    {
+      "id": "lm1-n-q04",
+      "type": "mcq",
+      "stem": "DNS 가 UDP 53 번뿐 아니라 TCP 53 번도 사용하는 경우는?",
+      "choices": [
+        "모든 질의에 TCP 를 사용한다",
+        "응답 크기가 512 바이트를 초과하거나 영역 전송(zone transfer)을 수행할 때",
+        "재귀 질의를 할 때",
+        "역방향 조회를 할 때"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "일반 질의는 오버헤드가 적은 UDP 를 쓰지만, 큰 응답(DNSSEC 등)이나 마스터-슬레이브 간 영역 전송은 신뢰성이 필요해 TCP 를 쓴다. 방화벽에서 TCP 53 을 막으면 영역 전송이 실패한다.",
+      "difficulty": 3,
+      "lessonId": "lm1-network",
+      "tags": [
+        "DNS"
+      ]
+    },
+    {
+      "id": "lm1-n-q05",
+      "type": "multi",
+      "stem": "UDP 를 사용하는 서비스를 **모두** 고르시오.",
+      "choices": [
+        "DNS(일반 질의)",
+        "DHCP",
+        "TFTP",
+        "SSH"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "SSH(22)는 신뢰성 있는 세션이 필요해 TCP 를 쓴다. DNS·DHCP·TFTP·NTP·SNMP·syslog 는 UDP 기반이며, 빠른 응답이나 브로드캐스트가 필요한 특성 때문이다.",
+      "difficulty": 2,
+      "lessonId": "lm1-network",
+      "tags": [
+        "포트"
+      ]
+    },
+    {
+      "id": "lm1-n-q06",
+      "type": "mcq",
+      "stem": "현재 시스템에서 LISTEN 상태인 TCP 포트와 해당 프로세스를 확인하는 명령은?",
+      "choices": [
+        "ip addr show",
+        "ss -tulpn (또는 netstat -tulpn)",
+        "ping -c 4 localhost",
+        "arp -a"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "-t(TCP) -u(UDP) -l(LISTEN) -p(프로세스) -n(숫자 표시) 조합이다. netstat 은 net-tools 의 구 명령이고 iproute2 의 ss 가 더 빠르고 현대적인 대체다.",
+      "difficulty": 2,
+      "lessonId": "lm1-network",
+      "tags": [
+        "진단명령"
+      ]
+    },
+    {
+      "id": "lm1-n-q07",
+      "type": "mcq",
+      "stem": "/etc/hosts 와 DNS 서버 중 이름 해석에서 우선순위가 높은 쪽과, 그 순서를 결정하는 파일은?",
+      "choices": [
+        "DNS 가 우선이며 /etc/resolv.conf 가 결정한다",
+        "/etc/hosts 가 우선이며 순서는 /etc/nsswitch.conf 의 hosts 항목이 결정한다",
+        "항상 동시에 조회한다",
+        "배포판마다 임의로 다르다"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "기본값이 `hosts: files dns` 이므로 로컬 파일을 먼저 본다. 그래서 /etc/hosts 에 잘못된 항목이 남아 있으면 DNS 가 정상이어도 엉뚱한 IP 로 접속되는 문제가 생긴다.",
+      "difficulty": 3,
+      "lessonId": "lm1-network",
+      "tags": [
+        "이름해석"
+      ]
+    },
+    {
+      "id": "lm1-n-q08",
+      "type": "order",
+      "stem": "네트워크 장애를 진단하는 합리적인 점검 순서를 나열하시오.",
+      "choices": [
+        "ip addr 로 인터페이스에 IP 가 할당되었는지 확인",
+        "ip route 로 기본 게이트웨이 존재 확인 후 게이트웨이로 ping",
+        "외부 IP(8.8.8.8)로 ping 하여 인터넷 도달성 확인",
+        "dig/nslookup 으로 DNS 이름 해석 확인"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "가까운 계층부터 순차적으로 좁혀 간다. 각 단계에서 실패하는 지점이 곧 원인 계층이며, 모두 정상인데 서비스만 안 되면 ss 로 포트 LISTEN 여부와 방화벽을 확인한다.",
+      "difficulty": 3,
+      "lessonId": "lm1-network",
+      "tags": [
+        "진단"
+      ]
+    },
+    {
+      "id": "lm1x-nw-01",
+      "type": "short",
+      "stem": "192.168.10.100/26 이 속한 네트워크 주소를 쓰시오.",
+      "answer": [
+        "192.168.10.64"
+      ],
+      "explanation": "/26 은 블록 크기 64(256-192)이므로 경계는 0,64,128,192 다. 100 은 64~127 구간이므로 네트워크 주소는 192.168.10.64, 브로드캐스트는 192.168.10.127 이다.",
+      "difficulty": 3,
+      "lessonId": "lm1-subnet",
+      "tags": [
+        "서브넷"
+      ]
+    },
+    {
+      "id": "lm1x-nw-02",
+      "type": "numeric",
+      "stem": "/27 서브넷에서 실제 사용 가능한 호스트 IP 개수는?",
+      "answer": {
+        "value": 30,
+        "tol": 0
+      },
+      "explanation": "2^(32-27) - 2 = 32 - 2 = 30 개다. 네트워크 주소와 브로드캐스트를 제외한다.",
+      "difficulty": 2,
+      "lessonId": "lm1-subnet",
+      "tags": [
+        "서브넷"
+      ]
+    },
+    {
+      "id": "lm1x-nw-03",
+      "type": "short",
+      "stem": "172.16.35.200/21 의 네트워크 주소를 쓰시오.",
+      "answer": [
+        "172.16.32.0"
+      ],
+      "explanation": "/21 은 셋째 옥텟 마스크 248, 블록 크기 8 이므로 경계는 0,8,16,24,32,40 이다. 35 는 32~39 구간 → 172.16.32.0, 브로드캐스트 172.16.39.255.",
+      "difficulty": 4,
+      "lessonId": "lm1-subnet",
+      "tags": [
+        "서브넷"
+      ]
+    },
+    {
+      "id": "lm1x-nw-04",
+      "type": "mcq",
+      "stem": "다음 중 사설 IP 대역이 아닌 것은?",
+      "choices": [
+        "10.0.0.0/8",
+        "172.16.0.0/12",
+        "192.168.0.0/16",
+        "172.32.0.0/16"
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "B 클래스 사설 대역은 172.16.0.0 ~ 172.31.255.255 이다. 172.32 는 공인 대역이다.",
+      "difficulty": 3,
+      "lessonId": "lm1-subnet",
+      "tags": [
+        "IP"
+      ]
+    },
+    {
+      "id": "lm1x-nw-05",
+      "type": "mcq",
+      "stem": "OSI 7계층에서 라우터가 동작하는 계층과 데이터 단위로 옳은 것은?",
+      "choices": [
+        "2계층 - 프레임",
+        "3계층 - 패킷",
+        "4계층 - 세그먼트",
+        "1계층 - 비트"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "라우터는 3계층(네트워크)에서 패킷을 다룬다. 스위치·브리지는 2계층 프레임, L4 스위치는 세그먼트를 다룬다.",
+      "difficulty": 2,
+      "lessonId": "lm1-subnet",
+      "tags": [
+        "OSI"
+      ]
+    },
+    {
+      "id": "lm1x-nw-06",
+      "type": "mcq",
+      "stem": "TCP 3-way handshake 의 순서로 옳은 것은?",
+      "choices": [
+        "SYN → ACK → SYN",
+        "SYN → SYN/ACK → ACK",
+        "ACK → SYN → FIN",
+        "SYN → FIN → ACK"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "연결 종료는 FIN → ACK → FIN → ACK 의 4-way 다.",
+      "difficulty": 2,
+      "lessonId": "lm1-subnet",
+      "tags": [
+        "TCP"
+      ]
+    },
+    {
+      "id": "lm1x-nw-07",
+      "type": "mcq",
+      "stem": "다음 중 UDP 를 사용하는 서비스로만 묶인 것은?",
+      "choices": [
+        "HTTP, FTP",
+        "DNS 질의, DHCP, TFTP",
+        "SSH, SMTP",
+        "IMAP, POP3"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "DNS 질의(53), DHCP(67/68), TFTP(69), SNMP(161), NTP(123)가 UDP 를 쓴다. 대용량 DNS 응답이나 존 전송은 TCP 를 쓴다.",
+      "difficulty": 2,
+      "lessonId": "lm1-subnet",
+      "tags": [
+        "프로토콜"
+      ]
+    },
+    {
+      "id": "lm1x-nw-08",
+      "type": "mcq",
+      "stem": "netstat -tulpn 과 동일한 기능을 하는 최신 명령은?",
+      "choices": [
+        "ip route",
+        "ss -tulpn",
+        "arp -a",
+        "ifconfig -a"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "iproute2 패키지의 ss 가 netstat 를 대체한다. ip addr(ifconfig), ip route(route), ip neigh(arp) 도 함께 기억한다.",
+      "difficulty": 2,
+      "lessonId": "lm1-subnet",
+      "tags": [
+        "명령"
+      ]
+    },
+    {
+      "id": "lm1x-nw-09",
+      "type": "mcq",
+      "stem": "IP 주소로는 접속되는데 도메인 이름으로는 접속되지 않는다. 가장 먼저 확인할 파일은?",
+      "choices": [
+        "/etc/hosts.allow",
+        "/etc/resolv.conf",
+        "/etc/fstab",
+        "/etc/services"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "이름 해석 실패이므로 네임서버 설정(/etc/resolv.conf)과 /etc/hosts, nsswitch.conf 조회 순서를 확인한다.",
+      "difficulty": 2,
+      "lessonId": "lm1-subnet",
+      "tags": [
+        "DNS"
+      ]
+    },
+    {
+      "id": "lm1x-nw-10",
+      "type": "mcq",
+      "stem": "리눅스에서 라우터처럼 패킷을 전달하도록 하려면 활성화해야 하는 커널 파라미터는?",
+      "choices": [
+        "net.ipv4.tcp_syncookies",
+        "net.ipv4.ip_forward",
+        "net.core.somaxconn",
+        "net.ipv4.icmp_echo_ignore_all"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "sysctl -w net.ipv4.ip_forward=1 로 임시 설정하고 /etc/sysctl.conf 에 기록해 영구화한다.",
+      "difficulty": 3,
+      "lessonId": "lm1-subnet",
+      "tags": [
+        "라우팅"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,368 @@
+{
+  "chapterId": "lm1-kernel",
+  "items": [
+    {
+      "id": "lm1-k-q01",
+      "type": "mcq",
+      "stem": "`insmod` 대신 `modprobe` 사용이 권장되는 이유는?",
+      "choices": [
+        "속도가 빠르기 때문",
+        "modules.dep 를 참조해 의존 모듈을 자동으로 함께 적재하며 파일 경로 대신 모듈명만으로 동작하기 때문",
+        "root 권한이 필요 없기 때문",
+        "커널을 재컴파일하기 때문"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "insmod 는 지정한 .ko 파일 하나만 올리므로 의존 모듈이 없으면 실패한다. 의존성 정보는 `depmod -a` 로 갱신하며, 제거도 `modprobe -r` 이 안전하다.",
+      "difficulty": 2,
+      "lessonId": "lm1-kernel",
+      "tags": [
+        "커널모듈"
+      ]
+    },
+    {
+      "id": "lm1-k-q02",
+      "type": "mcq",
+      "stem": "커널 파라미터 net.ipv4.ip_forward 를 재부팅 후에도 유지되도록 설정하는 방법은?",
+      "choices": [
+        "sysctl -w net.ipv4.ip_forward=1 만 실행",
+        "/etc/sysctl.conf 또는 /etc/sysctl.d/*.conf 에 기록한 뒤 sysctl -p 로 적용",
+        "echo 1 > /proc/sys/net/ipv4/ip_forward 만 실행",
+        "modprobe ip_forward"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "sysctl -w 와 /proc 쓰기는 모두 메모리상 임시 변경이라 재부팅 시 사라진다. 라우터·NAT 구성이나 컨테이너 네트워크 설정에서 자주 필요한 작업이다.",
+      "difficulty": 2,
+      "lessonId": "lm1-kernel",
+      "tags": [
+        "sysctl"
+      ]
+    },
+    {
+      "id": "lm1-k-q03",
+      "type": "order",
+      "stem": "커널을 소스에서 컴파일해 설치하는 순서를 나열하시오.",
+      "choices": [
+        "make menuconfig 로 커널 옵션 설정(.config 생성)",
+        "make 로 커널 이미지 빌드",
+        "make modules_install 로 모듈 설치",
+        "make install 후 부트로더 설정 갱신"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "설정 → 빌드 → 모듈 설치 → 커널 설치 → 부트로더 갱신 순이다. 새 커널이 부팅에 실패할 수 있으므로 기존 커널 엔트리를 반드시 남겨 두어야 한다.",
+      "difficulty": 3,
+      "lessonId": "lm1-kernel",
+      "tags": [
+        "커널컴파일"
+      ]
+    },
+    {
+      "id": "lm1-k-q04",
+      "type": "mcq",
+      "stem": "특정 파일 /usr/bin/ls 가 어느 패키지에서 설치되었는지 확인하는 명령은? (레드햇 계열)",
+      "choices": [
+        "rpm -ql ls",
+        "rpm -qf /usr/bin/ls",
+        "rpm -qi ls",
+        "rpm -qa | grep ls"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "-qf 는 파일에서 패키지를 역추적한다. -ql 은 반대로 패키지에 포함된 파일 목록을 보여 준다. 데비안 계열의 대응 명령은 `dpkg -S /usr/bin/ls` 다.",
+      "difficulty": 2,
+      "lessonId": "lm1-kernel",
+      "tags": [
+        "rpm"
+      ]
+    },
+    {
+      "id": "lm1-k-q05",
+      "type": "mcq",
+      "stem": "커널 패키지를 업데이트할 때 `rpm -Uvh` 대신 `rpm -ivh` 를 권장하는 이유는?",
+      "choices": [
+        "설치 속도가 빨라서",
+        "-U 는 기존 버전을 대체해 제거하지만 -i 는 병존시키므로, 새 커널로 부팅이 실패했을 때 이전 커널로 되돌아갈 수 있기 때문",
+        "-U 는 커널에 사용할 수 없어서",
+        "의존성 처리 방식이 달라서"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "일반 패키지는 -Uvh 가 안전하지만 커널은 예외다. 부팅 불가 상황을 대비해 최소 두 개 이상의 커널 엔트리를 유지하는 것이 원칙이다.",
+      "difficulty": 3,
+      "lessonId": "lm1-kernel",
+      "tags": [
+        "rpm"
+      ]
+    },
+    {
+      "id": "lm1-k-q06",
+      "type": "mcq",
+      "stem": "rpm/dpkg 와 yum/apt 의 가장 본질적인 차이는?",
+      "choices": [
+        "지원하는 아키텍처가 다르다",
+        "rpm/dpkg 는 개별 패키지만 다루고 의존성을 처리하지 않지만, yum/apt 는 저장소를 통해 의존 패키지를 자동으로 함께 설치한다",
+        "rpm 은 삭제를 지원하지 않는다",
+        "apt 는 소스 컴파일 전용이다"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "저수준 도구(rpm/dpkg) 위에 의존성 해결과 저장소 관리를 얹은 것이 고수준 도구(yum·dnf/apt)다. 그래서 실무에서는 고수준 도구를 쓰고, rpm/dpkg 는 조회·검증에 주로 사용한다.",
+      "difficulty": 2,
+      "lessonId": "lm1-kernel",
+      "tags": [
+        "패키지관리"
+      ]
+    },
+    {
+      "id": "lm1-k-q07",
+      "type": "mcq",
+      "stem": "데비안 계열에서 `apt install` 전에 `apt update` 를 실행해야 하는 이유는?",
+      "choices": [
+        "설치된 패키지를 업그레이드하기 위해",
+        "저장소의 패키지 목록·버전 정보를 로컬 캐시에 갱신하기 위해 — 갱신하지 않으면 오래된 버전 정보로 설치가 실패할 수 있다",
+        "디스크 공간을 확보하기 위해",
+        "GPG 키를 생성하기 위해"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "패키지를 실제로 업그레이드하는 것은 `apt upgrade` 다. yum/dnf 는 메타데이터를 자동 갱신하므로 이 단계가 별도로 필요 없다는 점이 대비된다.",
+      "difficulty": 2,
+      "lessonId": "lm1-kernel",
+      "tags": [
+        "apt"
+      ]
+    },
+    {
+      "id": "lm1-k-q08",
+      "type": "mcq",
+      "stem": "NVIDIA 독점 드라이버 설치 시 기본 nouveau 드라이버가 적재되지 않도록 막는 방법은?",
+      "choices": [
+        "rmmod nouveau 를 매 부팅마다 실행",
+        "/etc/modprobe.d/blacklist.conf 에 `blacklist nouveau` 를 추가하고 initramfs 를 재생성",
+        "커널을 재컴파일",
+        "sysctl 로 비활성화"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "블랙리스트는 modprobe 가 해당 모듈을 자동 적재하지 않게 한다. initramfs 안에 이미 포함된 경우가 있어 dracut/mkinitramfs 로 재생성해야 완전히 적용된다.",
+      "difficulty": 3,
+      "lessonId": "lm1-kernel",
+      "tags": [
+        "커널모듈"
+      ]
+    },
+    {
+      "id": "lm1x-kn-01",
+      "type": "mcq",
+      "stem": "특정 파일이 어느 rpm 패키지에 속하는지 확인하는 명령은?",
+      "choices": [
+        "rpm -ql 파일",
+        "rpm -qf 파일",
+        "rpm -qi 파일",
+        "rpm -V 파일"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "-qf 는 파일→패키지, -ql 은 패키지→파일 목록이다. 방향을 반대로 묻는 함정이 자주 나온다.",
+      "difficulty": 2,
+      "lessonId": "lm1-package",
+      "tags": [
+        "rpm"
+      ]
+    },
+    {
+      "id": "lm1x-kn-02",
+      "type": "mcq",
+      "stem": "아직 설치하지 않은 rpm 파일에 포함된 파일 목록을 보는 명령은?",
+      "choices": [
+        "rpm -ql pkg.rpm",
+        "rpm -qlp pkg.rpm",
+        "rpm -qa pkg.rpm",
+        "rpm -i --test pkg.rpm"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "p 옵션은 '패키지 파일'을 대상으로 조회한다는 뜻이다.",
+      "difficulty": 3,
+      "lessonId": "lm1-package",
+      "tags": [
+        "rpm"
+      ]
+    },
+    {
+      "id": "lm1x-kn-03",
+      "type": "mcq",
+      "stem": "apt 에서 저장소 패키지 목록만 갱신하는 명령은?",
+      "choices": [
+        "apt upgrade",
+        "apt update",
+        "apt install",
+        "apt refresh"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "apt update 는 목록 갱신, apt upgrade 가 실제 설치다. yum update 와 의미가 달라 자주 출제된다.",
+      "difficulty": 2,
+      "lessonId": "lm1-package",
+      "tags": [
+        "apt"
+      ]
+    },
+    {
+      "id": "lm1x-kn-04",
+      "type": "mcq",
+      "stem": "insmod 대신 modprobe 를 권장하는 이유로 옳은 것은?",
+      "choices": [
+        "더 빠르기 때문",
+        "의존 모듈을 자동으로 함께 적재하기 때문",
+        "커널 재컴파일이 필요 없기 때문",
+        "루트 권한이 필요 없기 때문"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "modprobe 는 modules.dep 를 참조해 의존성을 해결한다. depmod -a 로 의존성 정보를 갱신한다.",
+      "difficulty": 2,
+      "lessonId": "lm1-package",
+      "tags": [
+        "모듈"
+      ]
+    },
+    {
+      "id": "lm1x-kn-05",
+      "type": "mcq",
+      "stem": "커널 파라미터를 재부팅 후에도 유지하려면?",
+      "choices": [
+        "sysctl -w 로 설정",
+        "/etc/sysctl.conf 에 기록 후 sysctl -p",
+        "/proc/sys 파일을 직접 수정",
+        "modprobe.conf 에 추가"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "sysctl -w 와 /proc/sys 직접 수정은 재부팅 시 사라진다. 설정 파일에 기록하고 sysctl -p 로 적용한다.",
+      "difficulty": 2,
+      "lessonId": "lm1-package",
+      "tags": [
+        "sysctl"
+      ]
+    },
+    {
+      "id": "lm1x-kn-06",
+      "type": "mcq",
+      "stem": "소스 컴파일 설치에서 ./configure 단계가 하는 일은?",
+      "choices": [
+        "소스를 기계어로 번역",
+        "시스템 환경을 검사해 Makefile 을 생성",
+        "바이너리를 설치 경로로 복사",
+        "의존 패키지를 자동 설치"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "--prefix 로 설치 경로를 지정하는 것도 이 단계다. 컴파일은 make, 설치는 make install 이 담당한다.",
+      "difficulty": 2,
+      "lessonId": "lm1-package",
+      "tags": [
+        "소스설치"
+      ]
+    },
+    {
+      "id": "lm1x-kn-07",
+      "type": "mcq",
+      "stem": "현재 실행 중인 커널 버전을 확인하는 명령은?",
+      "choices": [
+        "uname -r",
+        "cat /etc/redhat-release",
+        "lsmod",
+        "dmesg | head"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "uname -r 은 커널 릴리스, uname -a 는 전체 정보를 출력한다. /etc/*-release 는 배포판 버전이다.",
+      "difficulty": 1,
+      "lessonId": "lm1-package",
+      "tags": [
+        "커널"
+      ]
+    },
+    {
+      "id": "lm1x-kn-08",
+      "type": "mcq",
+      "stem": "yum 에서 특정 파일을 제공하는 패키지를 찾는 명령은?",
+      "choices": [
+        "yum search",
+        "yum provides */파일명",
+        "yum list",
+        "yum info"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "provides(또는 whatprovides)는 파일 경로로 패키지를 역추적한다. 명령이 없을 때 어떤 패키지를 깔아야 하는지 찾을 때 쓴다.",
+      "difficulty": 3,
+      "lessonId": "lm1-package",
+      "tags": [
+        "yum"
+      ]
+    },
+    {
+      "id": "lm1x-kn-09",
+      "type": "mcq",
+      "stem": "커널 컴파일 과정에서 .config 파일을 생성하는 단계는?",
+      "choices": [
+        "make mrproper",
+        "make menuconfig",
+        "make modules_install",
+        "make install"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "menuconfig/xconfig/config 로 설정하면 .config 가 만들어진다. mrproper 는 이전 설정과 산출물을 모두 지운다.",
+      "difficulty": 3,
+      "lessonId": "lm1-package",
+      "tags": [
+        "커널컴파일"
+      ]
+    },
+    {
+      "id": "lm1x-kn-10",
+      "type": "mcq",
+      "stem": "공유 라이브러리 경로를 추가한 뒤 캐시를 갱신하는 명령은?",
+      "choices": [
+        "ldd",
+        "ldconfig",
+        "depmod",
+        "ldd -v"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "/etc/ld.so.conf(.d) 에 경로를 추가하고 ldconfig 를 실행한다. ldd 는 실행 파일의 의존 라이브러리를 조회한다.",
+      "difficulty": 3,
+      "lessonId": "lm1-package",
+      "tags": [
+        "라이브러리"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "title": "강화학습",
+  "tagline": "보상으로부터 정책을 배우는 문제 — MDP에서 정책경사까지",
+  "about": "탐험-활용, 벨만 방정식, 가치기반/정책기반의 계보를 정리하고 실제 학습이 왜 불안정한지를 다룬다.",
+  "chapters": [
+    { "id": "rl-mdp", "title": "1. MDP와 문제 정의", "desc": "상태·행동·보상, 할인, 정책과 가치함수" },
+    { "id": "rl-dp", "title": "2. 동적계획법", "desc": "벨만 기대/최적 방정식, 정책반복, 가치반복" },
+    { "id": "rl-mc-td", "title": "3. 모델프리 예측", "desc": "몬테카를로, TD(0), TD(λ), 자격흔적" },
+    { "id": "rl-control", "title": "4. 모델프리 제어", "desc": "SARSA, Q-러닝, on/off-policy 차이" },
+    { "id": "rl-approx", "title": "5. 함수근사와 DQN", "desc": "치명적 삼중주, 리플레이 버퍼, 타깃 네트워크" },
+    { "id": "rl-pg", "title": "6. 정책경사", "desc": "REINFORCE, 베이스라인, 액터-크리틱" },
+    { "id": "rl-advanced-pg", "title": "7. 신뢰영역 계열", "desc": "TRPO, PPO, 어드밴티지 추정(GAE)" },
+    { "id": "rl-continuous", "title": "8. 연속제어", "desc": "DDPG, TD3, SAC, 엔트로피 정규화" },
+    { "id": "rl-modelbased", "title": "9. 모델기반 RL", "desc": "월드모델, MPC 결합, 샘플 효율" },
+    { "id": "rl-practice", "title": "10. 실전 이슈", "desc": "보상설계, 재현성, 시뮬-실물 격차" }
+  ]
+}

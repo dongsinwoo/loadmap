@@ -1,0 +1,325 @@
+{
+  "chapterId": "to-part6",
+  "items": [
+    {
+      "id": "to-p6-q01",
+      "type": "mcq",
+      "stem": "Part 6 의 각 지문(4문항)에 반드시 하나씩 출제되는 유형은?",
+      "choices": [
+        "어휘 문제",
+        "시제 문제",
+        "문장 삽입 문제",
+        "대명사 문제"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "문장 삽입은 지문마다 1 문항 고정으로 총 4 문항이다. 완전한 문장을 고르는 유형이라 반드시 앞뒤 문맥을 읽어야 하며, Part 6 에서 가장 어렵고 시간이 많이 드는 유형이다.",
+      "difficulty": 2,
+      "lessonId": "to-part6-strategy",
+      "tags": [
+        "문장삽입"
+      ]
+    },
+    {
+      "id": "to-p6-q02",
+      "type": "mcq",
+      "stem": "Part 5 와 달리 Part 6 에서 시제 문제를 풀 때 주의할 점은?",
+      "choices": [
+        "시제는 항상 현재로 통일된다",
+        "빈칸이 있는 문장만 봐서는 안 되고, 앞뒤 문장의 시간 흐름을 함께 봐야 하는 경우가 많다",
+        "시제 문제는 Part 6 에 출제되지 않는다",
+        "동사 대신 항상 분사를 쓴다"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "'공사는 지난달 완료되었다 → 사무실은 이제 완전히 운영 중이다' 처럼 앞 문장이 시점을 정해 준다. 품사 문제는 Part 5 처럼 빠르게 처리해도 되지만 시제는 예외라는 점이 핵심이다.",
+      "difficulty": 3,
+      "lessonId": "to-part6-strategy",
+      "tags": [
+        "시제"
+      ]
+    },
+    {
+      "id": "to-p6-q03",
+      "type": "mcq",
+      "stem": "Part 6 의 연결어 문제를 푸는 올바른 방법은?",
+      "choices": [
+        "빈칸이 포함된 문장만 정확히 해석한다",
+        "빈칸 앞 문장과 뒤 문장을 모두 읽고 논리 관계(역접·인과·추가)를 판단한다",
+        "지문의 첫 문장만 확인한다",
+        "선택지 중 가장 긴 것을 고른다"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "연결어는 두 문장의 관계를 나타내므로 한쪽만 봐서는 절대 결정할 수 없다. 한국어로 '그러나 / 그래서 / 게다가' 중 무엇이 어울리는지 판단하면 대개 맞는다.",
+      "difficulty": 2,
+      "lessonId": "to-part6-strategy",
+      "tags": [
+        "연결어"
+      ]
+    },
+    {
+      "id": "to-p6-q04",
+      "type": "mcq",
+      "stem": "앞 문장이 원인이고 뒤 문장이 그 결과일 때 빈칸에 들어갈 연결어로 적절한 것은?",
+      "choices": [
+        "However",
+        "Therefore",
+        "For example",
+        "Nevertheless"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "인과는 Therefore, Thus, As a result, Consequently 다. However·Nevertheless 는 역접, For example 은 예시다. 논리 관계별 연결어 목록을 묶어서 외우면 Part 6·7 에서 함께 쓰인다.",
+      "difficulty": 1,
+      "lessonId": "to-part6-strategy",
+      "tags": [
+        "연결어"
+      ]
+    },
+    {
+      "id": "to-p6-q05",
+      "type": "mcq",
+      "stem": "문장 삽입 문제에서 선지에 'This policy will take effect next month.' 가 있을 때 반드시 확인해야 할 것은?",
+      "choices": [
+        "문장의 시제가 미래인지",
+        "지시어 This 가 가리킬 정책(policy)이 앞 문장에 실제로 언급되어 있는지",
+        "문장의 길이가 적절한지",
+        "수동태인지 능동태인지"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "지시어·대명사는 가장 강력한 단서다. 앞에 policy 언급이 없는데 This policy 로 시작하면 오답이다. 마찬가지로 They 로 시작하면 앞에 복수 사물이 나와 있어야 한다.",
+      "difficulty": 3,
+      "lessonId": "to-part6-strategy",
+      "tags": [
+        "문장삽입"
+      ]
+    },
+    {
+      "id": "to-p6-q06",
+      "type": "mcq",
+      "stem": "문장 삽입 문제의 정답 판단 기준으로 가장 정확한 것은?",
+      "choices": [
+        "앞 문장과만 자연스럽게 이어지면 된다",
+        "앞 문장과 뒤 문장 모두와 자연스럽게 이어져야 한다",
+        "지문 주제와 관련만 있으면 된다",
+        "문법적으로 오류가 없으면 된다"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "'앞과는 맞는데 뒤와 모순되는' 선지가 대표적 오답 패턴이다. 넣어 본 뒤 반드시 뒤 문장까지 읽어 흐름이 끊기지 않는지 확인해야 한다.",
+      "difficulty": 3,
+      "lessonId": "to-part6-strategy",
+      "tags": [
+        "문장삽입"
+      ]
+    },
+    {
+      "id": "to-p6-q07",
+      "type": "mcq",
+      "stem": "지문 하나의 4 문항을 푸는 권장 순서에서 문장 삽입을 마지막에 푸는 이유는?",
+      "choices": [
+        "배점이 낮기 때문",
+        "다른 문제를 풀며 지문 내용을 이미 파악한 상태가 되어 앞뒤 흐름 판단이 훨씬 쉬워지기 때문",
+        "문법 지식이 필요 없기 때문",
+        "정답률이 낮아 포기해도 되기 때문"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "먼저 풀면 지문 정보가 부족해 불리하다. 첫 문장으로 목적을 파악(10 초) → 문법 문제 처리 → 어휘·연결어 → 문장 삽입 순이 효율적이며, 지문당 2 분 × 4 지문 = 8 분이 목표다.",
+      "difficulty": 3,
+      "lessonId": "to-part6-strategy",
+      "tags": [
+        "풀이순서"
+      ]
+    },
+    {
+      "id": "to-p6-q08",
+      "type": "mcq",
+      "stem": "Part 6 에서 시간을 아끼려고 지문을 읽지 않고 빈칸 주변만 보는 전략이 위험한 이유는?",
+      "choices": [
+        "지문에 정답이 직접 적혀 있기 때문",
+        "4 문항 중 최소 2 문항(어휘·연결어·문장삽입)이 문맥에 의존하므로 지문을 읽지 않으면 절반을 잃기 때문",
+        "빈칸 주변에 함정이 많기 때문",
+        "지문을 읽어야 시간이 더 절약되기 때문"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Part 6 은 '긴 Part 5' 가 아니다. 다만 정독이 아니라 흐름을 잡는 수준으로 빠르게 읽으면 되며, 지문 읽기 30 초 + 문제 4 개 90 초로 2 분에 마치는 것이 기준이다.",
+      "difficulty": 2,
+      "lessonId": "to-part6-strategy",
+      "tags": [
+        "풀이전략"
+      ]
+    },
+    {
+      "id": "to-p6x-01",
+      "type": "mcq",
+      "stem": "Part 6 지문 하나(4문항)에 배정하는 적정 시간은?",
+      "choices": [
+        "약 1분",
+        "약 2분 15초",
+        "약 4분",
+        "약 6분"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "16문항 9분 기준으로 지문당 2분 15초다. 문장 삽입은 마지막에 푼다.",
+      "difficulty": 2,
+      "lessonId": "to-part6-insertion",
+      "tags": [
+        "시간관리"
+      ]
+    },
+    {
+      "id": "to-p6x-02",
+      "type": "mcq",
+      "stem": "Part 6 각 지문에 반드시 하나씩 포함되는 문항 유형은?",
+      "choices": [
+        "동의어 문항",
+        "문장 삽입 문항",
+        "시각자료 문항",
+        "의도 파악 문항"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "지문 4개 × 4문항 = 16문항이며 각 지문에 문장 삽입이 1문항씩 들어간다.",
+      "difficulty": 2,
+      "lessonId": "to-part6-insertion",
+      "tags": [
+        "Part6"
+      ]
+    },
+    {
+      "id": "to-p6x-03",
+      "type": "mcq",
+      "stem": "문장 삽입 문제를 풀 때 가장 먼저 확인해야 하는 것은?",
+      "choices": [
+        "선지의 길이",
+        "빈칸 앞 문장",
+        "지문의 제목",
+        "마지막 문장"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "앞 문장과의 연결(지시어·대명사·시제)이 가장 강력한 단서다. 그다음 뒤 문장과의 흐름을 본다.",
+      "difficulty": 2,
+      "lessonId": "to-part6-insertion",
+      "tags": [
+        "문장삽입"
+      ]
+    },
+    {
+      "id": "to-p6x-04",
+      "type": "mcq",
+      "stem": "다음 중 문장 삽입 문제의 전형적 오답 유형이 아닌 것은?",
+      "choices": [
+        "주제에서 벗어난 문장",
+        "앞 문장과 시제가 맞지 않는 문장",
+        "지시 대상이 없는 'these changes' 를 포함한 문장",
+        "앞 문장의 기간을 'During this period' 로 받는 문장"
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "앞 문장을 지시어로 받는 것은 오히려 정답의 신호다. 나머지 셋은 대표적 오답 패턴이다.",
+      "difficulty": 3,
+      "lessonId": "to-part6-insertion",
+      "tags": [
+        "문장삽입"
+      ]
+    },
+    {
+      "id": "to-p6x-05",
+      "type": "mcq",
+      "stem": "'Unfortunately, the item you ordered is temporarily ______.' 빈칸에 알맞은 것은?",
+      "choices": [
+        "available",
+        "unavailable",
+        "affordable",
+        "reliable"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Unfortunately 가 부정적 방향을 지정한다. Part 6 어휘 문항은 문맥 신호어가 정답 방향을 알려 준다.",
+      "difficulty": 2,
+      "lessonId": "to-part6-insertion",
+      "tags": [
+        "문맥어휘"
+      ]
+    },
+    {
+      "id": "to-p6x-06",
+      "type": "mcq",
+      "stem": "앞 문장이 'Our store will relocate next month.' 일 때 다음 문장의 동사 시제로 알맞은 것은?",
+      "choices": [
+        "offered",
+        "will offer",
+        "had offered",
+        "was offering"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "앞 문장이 미래이므로 이어지는 서술도 미래가 자연스럽다. Part 6 시제 문항은 반드시 앞 문장을 확인한다.",
+      "difficulty": 2,
+      "lessonId": "to-part6-insertion",
+      "tags": [
+        "시제"
+      ]
+    },
+    {
+      "id": "to-p6x-07",
+      "type": "mcq",
+      "stem": "Part 6 에서 시간이 부족할 때 가장 먼저 포기해도 되는 문항은?",
+      "choices": [
+        "품사 문항",
+        "동사 문항",
+        "문장 삽입 문항",
+        "전치사 문항"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "문장 삽입은 시간 대비 효율이 가장 낮다. 배점이 같으므로 빠른 문법 문항을 먼저 확보하는 것이 합리적이다.",
+      "difficulty": 3,
+      "lessonId": "to-part6-insertion",
+      "tags": [
+        "전략"
+      ]
+    },
+    {
+      "id": "to-p6x-08",
+      "type": "mcq",
+      "stem": "다음 중 Part 6 의 문맥 신호어로 방향(대조)을 알려 주는 것은?",
+      "choices": [
+        "In addition",
+        "However",
+        "For example",
+        "Therefore"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "However·Instead 는 대조, In addition·Moreover 는 추가, Therefore·As a result 는 인과, For example 은 예시를 알린다.",
+      "difficulty": 2,
+      "lessonId": "to-part6-insertion",
+      "tags": [
+        "연결어"
+      ]
+    }
+  ]
+}

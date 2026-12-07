@@ -1,0 +1,96 @@
+{
+  "chapterId": "la-numerical",
+  "items": [
+    {
+      "id": "la-n-q01",
+      "type": "mcq",
+      "stem": "조건수 $\\kappa(A)\\approx 10^{12}$ 인 시스템을 double(유효숫자 약 16자리)로 풀 때 기대할 수 있는 해의 유효숫자는?",
+      "choices": ["약 16자리", "약 12자리", "약 4자리", "0자리"],
+      "answer": [2],
+      "explanation": "경험칙상 $\\kappa\\approx10^k$ 이면 $k$ 자리를 잃는다. $16-12=4$ 자리가 남는다. 이것은 알고리즘을 바꿔도 개선되지 않는 **문제 자체의 한계**다.",
+      "difficulty": 2,
+      "lessonId": "la-conditioning",
+      "tags": ["조건수"]
+    },
+    {
+      "id": "la-n-q02",
+      "type": "mcq",
+      "stem": "'ill-conditioned 문제'와 '불안정한 알고리즘'의 차이로 옳은 것은?",
+      "choices": [
+        "같은 말이다",
+        "전자는 문제 자체의 성질이라 알고리즘을 바꿔도 개선되지 않고, 후자는 알고리즘을 바꾸면 해결된다",
+        "전자는 알고리즘 문제, 후자는 데이터 문제다",
+        "전자는 항상 발산하고 후자는 수렴한다"
+      ],
+      "answer": [1],
+      "explanation": "well-conditioned 문제인데 답이 틀렸다면 알고리즘 탓이다(예: 피벗팅 없는 LU). 반대로 ill-conditioned 라면 어떤 알고리즘도 정확한 답을 줄 수 없고, 정규화나 문제 재정식화가 필요하다.",
+      "difficulty": 3,
+      "lessonId": "la-conditioning",
+      "tags": ["수치안정성"]
+    },
+    {
+      "id": "la-n-q03",
+      "type": "multi",
+      "stem": "수치적으로 위험한 코딩 습관을 **모두** 고르시오.",
+      "choices": [
+        "`np.linalg.inv(A) @ b` 로 연립방정식 풀기",
+        "부동소수점 값을 `==` 로 비교하기",
+        "분산을 $E[X^2]-(E[X])^2$ 로 계산하기",
+        "`np.linalg.solve(A, b)` 사용하기"
+      ],
+      "answer": [0, 1, 2],
+      "explanation": "역행렬은 비용·정확도·희소성 모두 불리하고, 부동소수점 동등 비교는 반올림 때문에 실패하며, $E[X^2]-(E[X])^2$ 는 평균이 크고 분산이 작을 때 상쇄로 음수 분산까지 나온다. `solve` 가 올바른 방법이다.",
+      "difficulty": 2,
+      "lessonId": "la-conditioning",
+      "tags": ["수치안정성"]
+    },
+    {
+      "id": "la-n-q04",
+      "type": "mcq",
+      "stem": "$n=10^6$ 인 희소 대칭 양정치 시스템을 풀 때 적절한 방법은?",
+      "choices": [
+        "LU 분해",
+        "전처리 켤레기울기법(PCG)",
+        "크래머 공식",
+        "역행렬 계산"
+      ],
+      "answer": [1],
+      "explanation": "직접법은 채움(fill-in) 때문에 희소성을 파괴하고 메모리가 폭발한다. CG 는 행렬-벡터 곱만 사용해 희소성을 보존하며, SPD 행렬의 표준 해법이다. 성능은 전처리기 선택이 좌우한다.",
+      "difficulty": 2,
+      "lessonId": "la-iterative",
+      "tags": ["반복법", "CG"]
+    },
+    {
+      "id": "la-n-q05",
+      "type": "mcq",
+      "stem": "켤레기울기법이 경사하강법보다 빠른 이유를 수렴률로 표현하면?",
+      "choices": [
+        "$\\kappa$ 가 $\\kappa^2$ 로 바뀐다",
+        "$\\kappa$ 가 $\\sqrt{\\kappa}$ 로 바뀐다",
+        "$\\kappa$ 가 $\\log\\kappa$ 로 바뀐다",
+        "조건수와 무관해진다"
+      ],
+      "answer": [1],
+      "explanation": "경사하강은 $\\frac{\\kappa-1}{\\kappa+1}$, CG 는 $\\frac{\\sqrt\\kappa-1}{\\sqrt\\kappa+1}$ 이다. $\\kappa=10^4$ 이면 유효 조건수가 100으로 줄어 극적으로 빨라진다. 이전 방향을 다시 탐색하지 않는 $A$-켤레 방향 선택이 그 원리다.",
+      "difficulty": 3,
+      "lessonId": "la-iterative",
+      "tags": ["CG", "수렴률"]
+    },
+    {
+      "id": "la-n-q06",
+      "type": "mcq",
+      "stem": "딥러닝에서 헤시안 $H$ 를 만들지 않고도 2차 정보를 쓸 수 있는 이유는?",
+      "choices": [
+        "$H$ 가 항상 대각행렬이라서",
+        "크릴로프 계열 반복법은 $H$ 자체가 아니라 $H\\mathbf{v}$ 곱만 필요하고, 이는 자동미분으로 계산 가능하기 때문",
+        "$H$ 를 근사할 필요가 없어서",
+        "$H$ 가 항상 단위행렬이라서"
+      ],
+      "answer": [1],
+      "explanation": "파라미터가 1억 개면 $H$ 는 $10^{16}$ 개 원소라 저장이 불가능하다. 하지만 $H\\mathbf{v}$ 는 역전파 두 번이면 얻어지고, CG 같은 반복법은 이 곱만 있으면 동작한다. 이것이 무행렬(matrix-free) 방식이다.",
+      "difficulty": 3,
+      "lessonId": "la-iterative",
+      "tags": ["무행렬", "크릴로프"]
+    }
+  ]
+}

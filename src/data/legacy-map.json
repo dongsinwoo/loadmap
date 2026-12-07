@@ -1,0 +1,1984 @@
+{
+  "note": "구버전 52주 로드맵 키 → 새 콘텐츠 id 매핑",
+  "generatedAt": "2026-08-04T04:43:30.211Z",
+  "checks": {
+    "w1t": "ec-w01",
+    "w1x": "ec-w01",
+    "w1c": "ec-w01",
+    "w2t": "ec-w02",
+    "w2x": "ec-w02",
+    "w2c": "ec-w02",
+    "w3t": "ec-w03",
+    "w3x": "ec-w03",
+    "w3c": "ec-w03",
+    "w4t": "ec-w04",
+    "w4x": "ec-w04",
+    "w4c": "ec-w04",
+    "w5t": "ec-w05",
+    "w5x": "ec-w05",
+    "w5c": "ec-w05",
+    "w6t": "ec-w06",
+    "w6x": "ec-w06",
+    "w6c": "ec-w06",
+    "w7t": "ec-w07",
+    "w7x": "ec-w07",
+    "w7c": "ec-w07",
+    "w8t": "ec-w08",
+    "w8x": "ec-w08",
+    "w8c": "ec-w08",
+    "w9t": "ec-w09",
+    "w9x": "ec-w09",
+    "w9c": "ec-w09",
+    "w10t": "ec-w10",
+    "w10x": "ec-w10",
+    "w10c": "ec-w10",
+    "w11t": "ec-w11",
+    "w11x": "ec-w11",
+    "w11c": "ec-w11",
+    "w12t": "ec-w12",
+    "w12x": "ec-w12",
+    "w12c": "ec-w12",
+    "w13t": "ec-w13",
+    "w13x": "ec-w13",
+    "w13c": "ec-w13",
+    "w14t": "ec-w14",
+    "w14x": "ec-w14",
+    "w14c": "ec-w14",
+    "w15t": "ec-w15",
+    "w15x": "ec-w15",
+    "w15c": "ec-w15",
+    "w16t": "ec-w16",
+    "w16x": "ec-w16",
+    "w16c": "ec-w16",
+    "w17t": "ec-w17",
+    "w17x": "ec-w17",
+    "w17c": "ec-w17",
+    "w18t": "ec-w18",
+    "w18x": "ec-w18",
+    "w18c": "ec-w18",
+    "w19t": "ec-w19",
+    "w19x": "ec-w19",
+    "w19c": "ec-w19",
+    "w20t": "ec-w20",
+    "w20x": "ec-w20",
+    "w20c": "ec-w20",
+    "w21t": "ec-w21",
+    "w21x": "ec-w21",
+    "w21c": "ec-w21",
+    "w22t": "ec-w22",
+    "w22x": "ec-w22",
+    "w22c": "ec-w22",
+    "w23t": "ec-w23",
+    "w23x": "ec-w23",
+    "w23c": "ec-w23",
+    "w24t": "ec-w24",
+    "w24x": "ec-w24",
+    "w24c": "ec-w24",
+    "w25t": "ec-w25",
+    "w25x": "ec-w25",
+    "w25c": "ec-w25",
+    "w26t": "ec-w26",
+    "w26x": "ec-w26",
+    "w26c": "ec-w26",
+    "w27t": "ec-w27",
+    "w27x": "ec-w27",
+    "w27c": "ec-w27",
+    "w28t": "ec-w28",
+    "w28x": "ec-w28",
+    "w28c": "ec-w28",
+    "w29t": "ec-w29",
+    "w29x": "ec-w29",
+    "w29c": "ec-w29",
+    "w30t": "ec-w30",
+    "w30x": "ec-w30",
+    "w30c": "ec-w30",
+    "w31t": "ec-w31",
+    "w31x": "ec-w31",
+    "w31c": "ec-w31",
+    "w32t": "ec-w32",
+    "w32x": "ec-w32",
+    "w32c": "ec-w32",
+    "w33t": "ec-w33",
+    "w33x": "ec-w33",
+    "w33c": "ec-w33",
+    "w34t": "ec-w34",
+    "w34x": "ec-w34",
+    "w34c": "ec-w34",
+    "w35t": "ec-w35",
+    "w35x": "ec-w35",
+    "w35c": "ec-w35",
+    "w36t": "ec-w36",
+    "w36x": "ec-w36",
+    "w36c": "ec-w36",
+    "w37t": "ec-w37",
+    "w37x": "ec-w37",
+    "w37c": "ec-w37",
+    "w38t": "ec-w38",
+    "w38x": "ec-w38",
+    "w38c": "ec-w38",
+    "w39t": "ec-w39",
+    "w39x": "ec-w39",
+    "w39c": "ec-w39",
+    "w40t": "ec-w40",
+    "w40x": "ec-w40",
+    "w40c": "ec-w40",
+    "w41t": "ec-w41",
+    "w41x": "ec-w41",
+    "w41c": "ec-w41",
+    "w42t": "ec-w42",
+    "w42x": "ec-w42",
+    "w42c": "ec-w42",
+    "w43t": "ec-w43",
+    "w43x": "ec-w43",
+    "w43c": "ec-w43",
+    "w44t": "ec-w44",
+    "w44x": "ec-w44",
+    "w44c": "ec-w44",
+    "w45t": "ec-w45",
+    "w45x": "ec-w45",
+    "w45c": "ec-w45",
+    "w46t": "ec-w46",
+    "w46x": "ec-w46",
+    "w46c": "ec-w46",
+    "w47t": "ec-w47",
+    "w47x": "ec-w47",
+    "w47c": "ec-w47",
+    "w48t": "ec-w48",
+    "w48x": "ec-w48",
+    "w48c": "ec-w48",
+    "w49t": "ec-w49",
+    "w49x": "ec-w49",
+    "w49c": "ec-w49",
+    "w50t": "ec-w50",
+    "w50x": "ec-w50",
+    "w50c": "ec-w50",
+    "w51t": "ec-w51",
+    "w51x": "ec-w51",
+    "w51c": "ec-w51",
+    "w52t": "ec-w52",
+    "w52x": "ec-w52",
+    "w52c": "ec-w52"
+  },
+  "memos": {
+    "w1": {
+      "id": "lesson:ec-w01",
+      "lessonId": "ec-w01",
+      "kind": "lesson"
+    },
+    "w1q0": {
+      "id": "interview:ec-w01:0",
+      "lessonId": "ec-w01",
+      "kind": "interview"
+    },
+    "w1q1": {
+      "id": "interview:ec-w01:1",
+      "lessonId": "ec-w01",
+      "kind": "interview"
+    },
+    "w1q2": {
+      "id": "interview:ec-w01:2",
+      "lessonId": "ec-w01",
+      "kind": "interview"
+    },
+    "w1p0": {
+      "id": "problem:ec-w01:0",
+      "lessonId": "ec-w01",
+      "kind": "problem"
+    },
+    "w1p1": {
+      "id": "problem:ec-w01:1",
+      "lessonId": "ec-w01",
+      "kind": "problem"
+    },
+    "w1p2": {
+      "id": "problem:ec-w01:2",
+      "lessonId": "ec-w01",
+      "kind": "problem"
+    },
+    "w2": {
+      "id": "lesson:ec-w02",
+      "lessonId": "ec-w02",
+      "kind": "lesson"
+    },
+    "w2q0": {
+      "id": "interview:ec-w02:0",
+      "lessonId": "ec-w02",
+      "kind": "interview"
+    },
+    "w2q1": {
+      "id": "interview:ec-w02:1",
+      "lessonId": "ec-w02",
+      "kind": "interview"
+    },
+    "w2q2": {
+      "id": "interview:ec-w02:2",
+      "lessonId": "ec-w02",
+      "kind": "interview"
+    },
+    "w2p0": {
+      "id": "problem:ec-w02:0",
+      "lessonId": "ec-w02",
+      "kind": "problem"
+    },
+    "w2p1": {
+      "id": "problem:ec-w02:1",
+      "lessonId": "ec-w02",
+      "kind": "problem"
+    },
+    "w2p2": {
+      "id": "problem:ec-w02:2",
+      "lessonId": "ec-w02",
+      "kind": "problem"
+    },
+    "w3": {
+      "id": "lesson:ec-w03",
+      "lessonId": "ec-w03",
+      "kind": "lesson"
+    },
+    "w3q0": {
+      "id": "interview:ec-w03:0",
+      "lessonId": "ec-w03",
+      "kind": "interview"
+    },
+    "w3q1": {
+      "id": "interview:ec-w03:1",
+      "lessonId": "ec-w03",
+      "kind": "interview"
+    },
+    "w3q2": {
+      "id": "interview:ec-w03:2",
+      "lessonId": "ec-w03",
+      "kind": "interview"
+    },
+    "w3p0": {
+      "id": "problem:ec-w03:0",
+      "lessonId": "ec-w03",
+      "kind": "problem"
+    },
+    "w3p1": {
+      "id": "problem:ec-w03:1",
+      "lessonId": "ec-w03",
+      "kind": "problem"
+    },
+    "w3p2": {
+      "id": "problem:ec-w03:2",
+      "lessonId": "ec-w03",
+      "kind": "problem"
+    },
+    "w4": {
+      "id": "lesson:ec-w04",
+      "lessonId": "ec-w04",
+      "kind": "lesson"
+    },
+    "w4q0": {
+      "id": "interview:ec-w04:0",
+      "lessonId": "ec-w04",
+      "kind": "interview"
+    },
+    "w4q1": {
+      "id": "interview:ec-w04:1",
+      "lessonId": "ec-w04",
+      "kind": "interview"
+    },
+    "w4q2": {
+      "id": "interview:ec-w04:2",
+      "lessonId": "ec-w04",
+      "kind": "interview"
+    },
+    "w4p0": {
+      "id": "problem:ec-w04:0",
+      "lessonId": "ec-w04",
+      "kind": "problem"
+    },
+    "w4p1": {
+      "id": "problem:ec-w04:1",
+      "lessonId": "ec-w04",
+      "kind": "problem"
+    },
+    "w4p2": {
+      "id": "problem:ec-w04:2",
+      "lessonId": "ec-w04",
+      "kind": "problem"
+    },
+    "w5": {
+      "id": "lesson:ec-w05",
+      "lessonId": "ec-w05",
+      "kind": "lesson"
+    },
+    "w5q0": {
+      "id": "interview:ec-w05:0",
+      "lessonId": "ec-w05",
+      "kind": "interview"
+    },
+    "w5q1": {
+      "id": "interview:ec-w05:1",
+      "lessonId": "ec-w05",
+      "kind": "interview"
+    },
+    "w5q2": {
+      "id": "interview:ec-w05:2",
+      "lessonId": "ec-w05",
+      "kind": "interview"
+    },
+    "w5p0": {
+      "id": "problem:ec-w05:0",
+      "lessonId": "ec-w05",
+      "kind": "problem"
+    },
+    "w5p1": {
+      "id": "problem:ec-w05:1",
+      "lessonId": "ec-w05",
+      "kind": "problem"
+    },
+    "w5p2": {
+      "id": "problem:ec-w05:2",
+      "lessonId": "ec-w05",
+      "kind": "problem"
+    },
+    "w6": {
+      "id": "lesson:ec-w06",
+      "lessonId": "ec-w06",
+      "kind": "lesson"
+    },
+    "w6q0": {
+      "id": "interview:ec-w06:0",
+      "lessonId": "ec-w06",
+      "kind": "interview"
+    },
+    "w6q1": {
+      "id": "interview:ec-w06:1",
+      "lessonId": "ec-w06",
+      "kind": "interview"
+    },
+    "w6q2": {
+      "id": "interview:ec-w06:2",
+      "lessonId": "ec-w06",
+      "kind": "interview"
+    },
+    "w6p0": {
+      "id": "problem:ec-w06:0",
+      "lessonId": "ec-w06",
+      "kind": "problem"
+    },
+    "w6p1": {
+      "id": "problem:ec-w06:1",
+      "lessonId": "ec-w06",
+      "kind": "problem"
+    },
+    "w6p2": {
+      "id": "problem:ec-w06:2",
+      "lessonId": "ec-w06",
+      "kind": "problem"
+    },
+    "w7": {
+      "id": "lesson:ec-w07",
+      "lessonId": "ec-w07",
+      "kind": "lesson"
+    },
+    "w7q0": {
+      "id": "interview:ec-w07:0",
+      "lessonId": "ec-w07",
+      "kind": "interview"
+    },
+    "w7q1": {
+      "id": "interview:ec-w07:1",
+      "lessonId": "ec-w07",
+      "kind": "interview"
+    },
+    "w7q2": {
+      "id": "interview:ec-w07:2",
+      "lessonId": "ec-w07",
+      "kind": "interview"
+    },
+    "w7p0": {
+      "id": "problem:ec-w07:0",
+      "lessonId": "ec-w07",
+      "kind": "problem"
+    },
+    "w7p1": {
+      "id": "problem:ec-w07:1",
+      "lessonId": "ec-w07",
+      "kind": "problem"
+    },
+    "w7p2": {
+      "id": "problem:ec-w07:2",
+      "lessonId": "ec-w07",
+      "kind": "problem"
+    },
+    "w8": {
+      "id": "lesson:ec-w08",
+      "lessonId": "ec-w08",
+      "kind": "lesson"
+    },
+    "w8q0": {
+      "id": "interview:ec-w08:0",
+      "lessonId": "ec-w08",
+      "kind": "interview"
+    },
+    "w8q1": {
+      "id": "interview:ec-w08:1",
+      "lessonId": "ec-w08",
+      "kind": "interview"
+    },
+    "w8q2": {
+      "id": "interview:ec-w08:2",
+      "lessonId": "ec-w08",
+      "kind": "interview"
+    },
+    "w8p0": {
+      "id": "problem:ec-w08:0",
+      "lessonId": "ec-w08",
+      "kind": "problem"
+    },
+    "w8p1": {
+      "id": "problem:ec-w08:1",
+      "lessonId": "ec-w08",
+      "kind": "problem"
+    },
+    "w8p2": {
+      "id": "problem:ec-w08:2",
+      "lessonId": "ec-w08",
+      "kind": "problem"
+    },
+    "w9": {
+      "id": "lesson:ec-w09",
+      "lessonId": "ec-w09",
+      "kind": "lesson"
+    },
+    "w9q0": {
+      "id": "interview:ec-w09:0",
+      "lessonId": "ec-w09",
+      "kind": "interview"
+    },
+    "w9q1": {
+      "id": "interview:ec-w09:1",
+      "lessonId": "ec-w09",
+      "kind": "interview"
+    },
+    "w9q2": {
+      "id": "interview:ec-w09:2",
+      "lessonId": "ec-w09",
+      "kind": "interview"
+    },
+    "w9p0": {
+      "id": "problem:ec-w09:0",
+      "lessonId": "ec-w09",
+      "kind": "problem"
+    },
+    "w9p1": {
+      "id": "problem:ec-w09:1",
+      "lessonId": "ec-w09",
+      "kind": "problem"
+    },
+    "w9p2": {
+      "id": "problem:ec-w09:2",
+      "lessonId": "ec-w09",
+      "kind": "problem"
+    },
+    "w10": {
+      "id": "lesson:ec-w10",
+      "lessonId": "ec-w10",
+      "kind": "lesson"
+    },
+    "w10q0": {
+      "id": "interview:ec-w10:0",
+      "lessonId": "ec-w10",
+      "kind": "interview"
+    },
+    "w10q1": {
+      "id": "interview:ec-w10:1",
+      "lessonId": "ec-w10",
+      "kind": "interview"
+    },
+    "w10q2": {
+      "id": "interview:ec-w10:2",
+      "lessonId": "ec-w10",
+      "kind": "interview"
+    },
+    "w10p0": {
+      "id": "problem:ec-w10:0",
+      "lessonId": "ec-w10",
+      "kind": "problem"
+    },
+    "w10p1": {
+      "id": "problem:ec-w10:1",
+      "lessonId": "ec-w10",
+      "kind": "problem"
+    },
+    "w10p2": {
+      "id": "problem:ec-w10:2",
+      "lessonId": "ec-w10",
+      "kind": "problem"
+    },
+    "w11": {
+      "id": "lesson:ec-w11",
+      "lessonId": "ec-w11",
+      "kind": "lesson"
+    },
+    "w11q0": {
+      "id": "interview:ec-w11:0",
+      "lessonId": "ec-w11",
+      "kind": "interview"
+    },
+    "w11q1": {
+      "id": "interview:ec-w11:1",
+      "lessonId": "ec-w11",
+      "kind": "interview"
+    },
+    "w11q2": {
+      "id": "interview:ec-w11:2",
+      "lessonId": "ec-w11",
+      "kind": "interview"
+    },
+    "w11p0": {
+      "id": "problem:ec-w11:0",
+      "lessonId": "ec-w11",
+      "kind": "problem"
+    },
+    "w11p1": {
+      "id": "problem:ec-w11:1",
+      "lessonId": "ec-w11",
+      "kind": "problem"
+    },
+    "w11p2": {
+      "id": "problem:ec-w11:2",
+      "lessonId": "ec-w11",
+      "kind": "problem"
+    },
+    "w12": {
+      "id": "lesson:ec-w12",
+      "lessonId": "ec-w12",
+      "kind": "lesson"
+    },
+    "w12q0": {
+      "id": "interview:ec-w12:0",
+      "lessonId": "ec-w12",
+      "kind": "interview"
+    },
+    "w12q1": {
+      "id": "interview:ec-w12:1",
+      "lessonId": "ec-w12",
+      "kind": "interview"
+    },
+    "w12q2": {
+      "id": "interview:ec-w12:2",
+      "lessonId": "ec-w12",
+      "kind": "interview"
+    },
+    "w12p0": {
+      "id": "problem:ec-w12:0",
+      "lessonId": "ec-w12",
+      "kind": "problem"
+    },
+    "w12p1": {
+      "id": "problem:ec-w12:1",
+      "lessonId": "ec-w12",
+      "kind": "problem"
+    },
+    "w12p2": {
+      "id": "problem:ec-w12:2",
+      "lessonId": "ec-w12",
+      "kind": "problem"
+    },
+    "w13": {
+      "id": "lesson:ec-w13",
+      "lessonId": "ec-w13",
+      "kind": "lesson"
+    },
+    "w13q0": {
+      "id": "interview:ec-w13:0",
+      "lessonId": "ec-w13",
+      "kind": "interview"
+    },
+    "w13q1": {
+      "id": "interview:ec-w13:1",
+      "lessonId": "ec-w13",
+      "kind": "interview"
+    },
+    "w13q2": {
+      "id": "interview:ec-w13:2",
+      "lessonId": "ec-w13",
+      "kind": "interview"
+    },
+    "w13p0": {
+      "id": "problem:ec-w13:0",
+      "lessonId": "ec-w13",
+      "kind": "problem"
+    },
+    "w13p1": {
+      "id": "problem:ec-w13:1",
+      "lessonId": "ec-w13",
+      "kind": "problem"
+    },
+    "w13p2": {
+      "id": "problem:ec-w13:2",
+      "lessonId": "ec-w13",
+      "kind": "problem"
+    },
+    "w14": {
+      "id": "lesson:ec-w14",
+      "lessonId": "ec-w14",
+      "kind": "lesson"
+    },
+    "w14q0": {
+      "id": "interview:ec-w14:0",
+      "lessonId": "ec-w14",
+      "kind": "interview"
+    },
+    "w14q1": {
+      "id": "interview:ec-w14:1",
+      "lessonId": "ec-w14",
+      "kind": "interview"
+    },
+    "w14q2": {
+      "id": "interview:ec-w14:2",
+      "lessonId": "ec-w14",
+      "kind": "interview"
+    },
+    "w14p0": {
+      "id": "problem:ec-w14:0",
+      "lessonId": "ec-w14",
+      "kind": "problem"
+    },
+    "w14p1": {
+      "id": "problem:ec-w14:1",
+      "lessonId": "ec-w14",
+      "kind": "problem"
+    },
+    "w14p2": {
+      "id": "problem:ec-w14:2",
+      "lessonId": "ec-w14",
+      "kind": "problem"
+    },
+    "w15": {
+      "id": "lesson:ec-w15",
+      "lessonId": "ec-w15",
+      "kind": "lesson"
+    },
+    "w15q0": {
+      "id": "interview:ec-w15:0",
+      "lessonId": "ec-w15",
+      "kind": "interview"
+    },
+    "w15q1": {
+      "id": "interview:ec-w15:1",
+      "lessonId": "ec-w15",
+      "kind": "interview"
+    },
+    "w15q2": {
+      "id": "interview:ec-w15:2",
+      "lessonId": "ec-w15",
+      "kind": "interview"
+    },
+    "w15p0": {
+      "id": "problem:ec-w15:0",
+      "lessonId": "ec-w15",
+      "kind": "problem"
+    },
+    "w15p1": {
+      "id": "problem:ec-w15:1",
+      "lessonId": "ec-w15",
+      "kind": "problem"
+    },
+    "w15p2": {
+      "id": "problem:ec-w15:2",
+      "lessonId": "ec-w15",
+      "kind": "problem"
+    },
+    "w16": {
+      "id": "lesson:ec-w16",
+      "lessonId": "ec-w16",
+      "kind": "lesson"
+    },
+    "w16q0": {
+      "id": "interview:ec-w16:0",
+      "lessonId": "ec-w16",
+      "kind": "interview"
+    },
+    "w16q1": {
+      "id": "interview:ec-w16:1",
+      "lessonId": "ec-w16",
+      "kind": "interview"
+    },
+    "w16q2": {
+      "id": "interview:ec-w16:2",
+      "lessonId": "ec-w16",
+      "kind": "interview"
+    },
+    "w16p0": {
+      "id": "problem:ec-w16:0",
+      "lessonId": "ec-w16",
+      "kind": "problem"
+    },
+    "w16p1": {
+      "id": "problem:ec-w16:1",
+      "lessonId": "ec-w16",
+      "kind": "problem"
+    },
+    "w16p2": {
+      "id": "problem:ec-w16:2",
+      "lessonId": "ec-w16",
+      "kind": "problem"
+    },
+    "w17": {
+      "id": "lesson:ec-w17",
+      "lessonId": "ec-w17",
+      "kind": "lesson"
+    },
+    "w17q0": {
+      "id": "interview:ec-w17:0",
+      "lessonId": "ec-w17",
+      "kind": "interview"
+    },
+    "w17q1": {
+      "id": "interview:ec-w17:1",
+      "lessonId": "ec-w17",
+      "kind": "interview"
+    },
+    "w17q2": {
+      "id": "interview:ec-w17:2",
+      "lessonId": "ec-w17",
+      "kind": "interview"
+    },
+    "w17p0": {
+      "id": "problem:ec-w17:0",
+      "lessonId": "ec-w17",
+      "kind": "problem"
+    },
+    "w17p1": {
+      "id": "problem:ec-w17:1",
+      "lessonId": "ec-w17",
+      "kind": "problem"
+    },
+    "w17p2": {
+      "id": "problem:ec-w17:2",
+      "lessonId": "ec-w17",
+      "kind": "problem"
+    },
+    "w18": {
+      "id": "lesson:ec-w18",
+      "lessonId": "ec-w18",
+      "kind": "lesson"
+    },
+    "w18q0": {
+      "id": "interview:ec-w18:0",
+      "lessonId": "ec-w18",
+      "kind": "interview"
+    },
+    "w18q1": {
+      "id": "interview:ec-w18:1",
+      "lessonId": "ec-w18",
+      "kind": "interview"
+    },
+    "w18q2": {
+      "id": "interview:ec-w18:2",
+      "lessonId": "ec-w18",
+      "kind": "interview"
+    },
+    "w18p0": {
+      "id": "problem:ec-w18:0",
+      "lessonId": "ec-w18",
+      "kind": "problem"
+    },
+    "w18p1": {
+      "id": "problem:ec-w18:1",
+      "lessonId": "ec-w18",
+      "kind": "problem"
+    },
+    "w18p2": {
+      "id": "problem:ec-w18:2",
+      "lessonId": "ec-w18",
+      "kind": "problem"
+    },
+    "w19": {
+      "id": "lesson:ec-w19",
+      "lessonId": "ec-w19",
+      "kind": "lesson"
+    },
+    "w19q0": {
+      "id": "interview:ec-w19:0",
+      "lessonId": "ec-w19",
+      "kind": "interview"
+    },
+    "w19q1": {
+      "id": "interview:ec-w19:1",
+      "lessonId": "ec-w19",
+      "kind": "interview"
+    },
+    "w19q2": {
+      "id": "interview:ec-w19:2",
+      "lessonId": "ec-w19",
+      "kind": "interview"
+    },
+    "w19p0": {
+      "id": "problem:ec-w19:0",
+      "lessonId": "ec-w19",
+      "kind": "problem"
+    },
+    "w19p1": {
+      "id": "problem:ec-w19:1",
+      "lessonId": "ec-w19",
+      "kind": "problem"
+    },
+    "w19p2": {
+      "id": "problem:ec-w19:2",
+      "lessonId": "ec-w19",
+      "kind": "problem"
+    },
+    "w20": {
+      "id": "lesson:ec-w20",
+      "lessonId": "ec-w20",
+      "kind": "lesson"
+    },
+    "w20q0": {
+      "id": "interview:ec-w20:0",
+      "lessonId": "ec-w20",
+      "kind": "interview"
+    },
+    "w20q1": {
+      "id": "interview:ec-w20:1",
+      "lessonId": "ec-w20",
+      "kind": "interview"
+    },
+    "w20q2": {
+      "id": "interview:ec-w20:2",
+      "lessonId": "ec-w20",
+      "kind": "interview"
+    },
+    "w20p0": {
+      "id": "problem:ec-w20:0",
+      "lessonId": "ec-w20",
+      "kind": "problem"
+    },
+    "w20p1": {
+      "id": "problem:ec-w20:1",
+      "lessonId": "ec-w20",
+      "kind": "problem"
+    },
+    "w20p2": {
+      "id": "problem:ec-w20:2",
+      "lessonId": "ec-w20",
+      "kind": "problem"
+    },
+    "w21": {
+      "id": "lesson:ec-w21",
+      "lessonId": "ec-w21",
+      "kind": "lesson"
+    },
+    "w21q0": {
+      "id": "interview:ec-w21:0",
+      "lessonId": "ec-w21",
+      "kind": "interview"
+    },
+    "w21q1": {
+      "id": "interview:ec-w21:1",
+      "lessonId": "ec-w21",
+      "kind": "interview"
+    },
+    "w21q2": {
+      "id": "interview:ec-w21:2",
+      "lessonId": "ec-w21",
+      "kind": "interview"
+    },
+    "w21p0": {
+      "id": "problem:ec-w21:0",
+      "lessonId": "ec-w21",
+      "kind": "problem"
+    },
+    "w21p1": {
+      "id": "problem:ec-w21:1",
+      "lessonId": "ec-w21",
+      "kind": "problem"
+    },
+    "w21p2": {
+      "id": "problem:ec-w21:2",
+      "lessonId": "ec-w21",
+      "kind": "problem"
+    },
+    "w22": {
+      "id": "lesson:ec-w22",
+      "lessonId": "ec-w22",
+      "kind": "lesson"
+    },
+    "w22q0": {
+      "id": "interview:ec-w22:0",
+      "lessonId": "ec-w22",
+      "kind": "interview"
+    },
+    "w22q1": {
+      "id": "interview:ec-w22:1",
+      "lessonId": "ec-w22",
+      "kind": "interview"
+    },
+    "w22q2": {
+      "id": "interview:ec-w22:2",
+      "lessonId": "ec-w22",
+      "kind": "interview"
+    },
+    "w22p0": {
+      "id": "problem:ec-w22:0",
+      "lessonId": "ec-w22",
+      "kind": "problem"
+    },
+    "w22p1": {
+      "id": "problem:ec-w22:1",
+      "lessonId": "ec-w22",
+      "kind": "problem"
+    },
+    "w22p2": {
+      "id": "problem:ec-w22:2",
+      "lessonId": "ec-w22",
+      "kind": "problem"
+    },
+    "w23": {
+      "id": "lesson:ec-w23",
+      "lessonId": "ec-w23",
+      "kind": "lesson"
+    },
+    "w23q0": {
+      "id": "interview:ec-w23:0",
+      "lessonId": "ec-w23",
+      "kind": "interview"
+    },
+    "w23q1": {
+      "id": "interview:ec-w23:1",
+      "lessonId": "ec-w23",
+      "kind": "interview"
+    },
+    "w23q2": {
+      "id": "interview:ec-w23:2",
+      "lessonId": "ec-w23",
+      "kind": "interview"
+    },
+    "w23p0": {
+      "id": "problem:ec-w23:0",
+      "lessonId": "ec-w23",
+      "kind": "problem"
+    },
+    "w23p1": {
+      "id": "problem:ec-w23:1",
+      "lessonId": "ec-w23",
+      "kind": "problem"
+    },
+    "w23p2": {
+      "id": "problem:ec-w23:2",
+      "lessonId": "ec-w23",
+      "kind": "problem"
+    },
+    "w24": {
+      "id": "lesson:ec-w24",
+      "lessonId": "ec-w24",
+      "kind": "lesson"
+    },
+    "w24q0": {
+      "id": "interview:ec-w24:0",
+      "lessonId": "ec-w24",
+      "kind": "interview"
+    },
+    "w24q1": {
+      "id": "interview:ec-w24:1",
+      "lessonId": "ec-w24",
+      "kind": "interview"
+    },
+    "w24q2": {
+      "id": "interview:ec-w24:2",
+      "lessonId": "ec-w24",
+      "kind": "interview"
+    },
+    "w24p0": {
+      "id": "problem:ec-w24:0",
+      "lessonId": "ec-w24",
+      "kind": "problem"
+    },
+    "w24p1": {
+      "id": "problem:ec-w24:1",
+      "lessonId": "ec-w24",
+      "kind": "problem"
+    },
+    "w24p2": {
+      "id": "problem:ec-w24:2",
+      "lessonId": "ec-w24",
+      "kind": "problem"
+    },
+    "w25": {
+      "id": "lesson:ec-w25",
+      "lessonId": "ec-w25",
+      "kind": "lesson"
+    },
+    "w25q0": {
+      "id": "interview:ec-w25:0",
+      "lessonId": "ec-w25",
+      "kind": "interview"
+    },
+    "w25q1": {
+      "id": "interview:ec-w25:1",
+      "lessonId": "ec-w25",
+      "kind": "interview"
+    },
+    "w25q2": {
+      "id": "interview:ec-w25:2",
+      "lessonId": "ec-w25",
+      "kind": "interview"
+    },
+    "w25p0": {
+      "id": "problem:ec-w25:0",
+      "lessonId": "ec-w25",
+      "kind": "problem"
+    },
+    "w25p1": {
+      "id": "problem:ec-w25:1",
+      "lessonId": "ec-w25",
+      "kind": "problem"
+    },
+    "w25p2": {
+      "id": "problem:ec-w25:2",
+      "lessonId": "ec-w25",
+      "kind": "problem"
+    },
+    "w26": {
+      "id": "lesson:ec-w26",
+      "lessonId": "ec-w26",
+      "kind": "lesson"
+    },
+    "w26q0": {
+      "id": "interview:ec-w26:0",
+      "lessonId": "ec-w26",
+      "kind": "interview"
+    },
+    "w26q1": {
+      "id": "interview:ec-w26:1",
+      "lessonId": "ec-w26",
+      "kind": "interview"
+    },
+    "w26q2": {
+      "id": "interview:ec-w26:2",
+      "lessonId": "ec-w26",
+      "kind": "interview"
+    },
+    "w26p0": {
+      "id": "problem:ec-w26:0",
+      "lessonId": "ec-w26",
+      "kind": "problem"
+    },
+    "w26p1": {
+      "id": "problem:ec-w26:1",
+      "lessonId": "ec-w26",
+      "kind": "problem"
+    },
+    "w26p2": {
+      "id": "problem:ec-w26:2",
+      "lessonId": "ec-w26",
+      "kind": "problem"
+    },
+    "w27": {
+      "id": "lesson:ec-w27",
+      "lessonId": "ec-w27",
+      "kind": "lesson"
+    },
+    "w27q0": {
+      "id": "interview:ec-w27:0",
+      "lessonId": "ec-w27",
+      "kind": "interview"
+    },
+    "w27q1": {
+      "id": "interview:ec-w27:1",
+      "lessonId": "ec-w27",
+      "kind": "interview"
+    },
+    "w27q2": {
+      "id": "interview:ec-w27:2",
+      "lessonId": "ec-w27",
+      "kind": "interview"
+    },
+    "w27p0": {
+      "id": "problem:ec-w27:0",
+      "lessonId": "ec-w27",
+      "kind": "problem"
+    },
+    "w27p1": {
+      "id": "problem:ec-w27:1",
+      "lessonId": "ec-w27",
+      "kind": "problem"
+    },
+    "w27p2": {
+      "id": "problem:ec-w27:2",
+      "lessonId": "ec-w27",
+      "kind": "problem"
+    },
+    "w28": {
+      "id": "lesson:ec-w28",
+      "lessonId": "ec-w28",
+      "kind": "lesson"
+    },
+    "w28q0": {
+      "id": "interview:ec-w28:0",
+      "lessonId": "ec-w28",
+      "kind": "interview"
+    },
+    "w28q1": {
+      "id": "interview:ec-w28:1",
+      "lessonId": "ec-w28",
+      "kind": "interview"
+    },
+    "w28q2": {
+      "id": "interview:ec-w28:2",
+      "lessonId": "ec-w28",
+      "kind": "interview"
+    },
+    "w28p0": {
+      "id": "problem:ec-w28:0",
+      "lessonId": "ec-w28",
+      "kind": "problem"
+    },
+    "w28p1": {
+      "id": "problem:ec-w28:1",
+      "lessonId": "ec-w28",
+      "kind": "problem"
+    },
+    "w28p2": {
+      "id": "problem:ec-w28:2",
+      "lessonId": "ec-w28",
+      "kind": "problem"
+    },
+    "w29": {
+      "id": "lesson:ec-w29",
+      "lessonId": "ec-w29",
+      "kind": "lesson"
+    },
+    "w29q0": {
+      "id": "interview:ec-w29:0",
+      "lessonId": "ec-w29",
+      "kind": "interview"
+    },
+    "w29q1": {
+      "id": "interview:ec-w29:1",
+      "lessonId": "ec-w29",
+      "kind": "interview"
+    },
+    "w29q2": {
+      "id": "interview:ec-w29:2",
+      "lessonId": "ec-w29",
+      "kind": "interview"
+    },
+    "w29p0": {
+      "id": "problem:ec-w29:0",
+      "lessonId": "ec-w29",
+      "kind": "problem"
+    },
+    "w29p1": {
+      "id": "problem:ec-w29:1",
+      "lessonId": "ec-w29",
+      "kind": "problem"
+    },
+    "w29p2": {
+      "id": "problem:ec-w29:2",
+      "lessonId": "ec-w29",
+      "kind": "problem"
+    },
+    "w30": {
+      "id": "lesson:ec-w30",
+      "lessonId": "ec-w30",
+      "kind": "lesson"
+    },
+    "w30q0": {
+      "id": "interview:ec-w30:0",
+      "lessonId": "ec-w30",
+      "kind": "interview"
+    },
+    "w30q1": {
+      "id": "interview:ec-w30:1",
+      "lessonId": "ec-w30",
+      "kind": "interview"
+    },
+    "w30q2": {
+      "id": "interview:ec-w30:2",
+      "lessonId": "ec-w30",
+      "kind": "interview"
+    },
+    "w30p0": {
+      "id": "problem:ec-w30:0",
+      "lessonId": "ec-w30",
+      "kind": "problem"
+    },
+    "w30p1": {
+      "id": "problem:ec-w30:1",
+      "lessonId": "ec-w30",
+      "kind": "problem"
+    },
+    "w30p2": {
+      "id": "problem:ec-w30:2",
+      "lessonId": "ec-w30",
+      "kind": "problem"
+    },
+    "w31": {
+      "id": "lesson:ec-w31",
+      "lessonId": "ec-w31",
+      "kind": "lesson"
+    },
+    "w31q0": {
+      "id": "interview:ec-w31:0",
+      "lessonId": "ec-w31",
+      "kind": "interview"
+    },
+    "w31q1": {
+      "id": "interview:ec-w31:1",
+      "lessonId": "ec-w31",
+      "kind": "interview"
+    },
+    "w31q2": {
+      "id": "interview:ec-w31:2",
+      "lessonId": "ec-w31",
+      "kind": "interview"
+    },
+    "w31p0": {
+      "id": "problem:ec-w31:0",
+      "lessonId": "ec-w31",
+      "kind": "problem"
+    },
+    "w31p1": {
+      "id": "problem:ec-w31:1",
+      "lessonId": "ec-w31",
+      "kind": "problem"
+    },
+    "w31p2": {
+      "id": "problem:ec-w31:2",
+      "lessonId": "ec-w31",
+      "kind": "problem"
+    },
+    "w32": {
+      "id": "lesson:ec-w32",
+      "lessonId": "ec-w32",
+      "kind": "lesson"
+    },
+    "w32q0": {
+      "id": "interview:ec-w32:0",
+      "lessonId": "ec-w32",
+      "kind": "interview"
+    },
+    "w32q1": {
+      "id": "interview:ec-w32:1",
+      "lessonId": "ec-w32",
+      "kind": "interview"
+    },
+    "w32q2": {
+      "id": "interview:ec-w32:2",
+      "lessonId": "ec-w32",
+      "kind": "interview"
+    },
+    "w32p0": {
+      "id": "problem:ec-w32:0",
+      "lessonId": "ec-w32",
+      "kind": "problem"
+    },
+    "w32p1": {
+      "id": "problem:ec-w32:1",
+      "lessonId": "ec-w32",
+      "kind": "problem"
+    },
+    "w32p2": {
+      "id": "problem:ec-w32:2",
+      "lessonId": "ec-w32",
+      "kind": "problem"
+    },
+    "w33": {
+      "id": "lesson:ec-w33",
+      "lessonId": "ec-w33",
+      "kind": "lesson"
+    },
+    "w33q0": {
+      "id": "interview:ec-w33:0",
+      "lessonId": "ec-w33",
+      "kind": "interview"
+    },
+    "w33q1": {
+      "id": "interview:ec-w33:1",
+      "lessonId": "ec-w33",
+      "kind": "interview"
+    },
+    "w33q2": {
+      "id": "interview:ec-w33:2",
+      "lessonId": "ec-w33",
+      "kind": "interview"
+    },
+    "w33p0": {
+      "id": "problem:ec-w33:0",
+      "lessonId": "ec-w33",
+      "kind": "problem"
+    },
+    "w33p1": {
+      "id": "problem:ec-w33:1",
+      "lessonId": "ec-w33",
+      "kind": "problem"
+    },
+    "w33p2": {
+      "id": "problem:ec-w33:2",
+      "lessonId": "ec-w33",
+      "kind": "problem"
+    },
+    "w34": {
+      "id": "lesson:ec-w34",
+      "lessonId": "ec-w34",
+      "kind": "lesson"
+    },
+    "w34q0": {
+      "id": "interview:ec-w34:0",
+      "lessonId": "ec-w34",
+      "kind": "interview"
+    },
+    "w34q1": {
+      "id": "interview:ec-w34:1",
+      "lessonId": "ec-w34",
+      "kind": "interview"
+    },
+    "w34q2": {
+      "id": "interview:ec-w34:2",
+      "lessonId": "ec-w34",
+      "kind": "interview"
+    },
+    "w34p0": {
+      "id": "problem:ec-w34:0",
+      "lessonId": "ec-w34",
+      "kind": "problem"
+    },
+    "w34p1": {
+      "id": "problem:ec-w34:1",
+      "lessonId": "ec-w34",
+      "kind": "problem"
+    },
+    "w34p2": {
+      "id": "problem:ec-w34:2",
+      "lessonId": "ec-w34",
+      "kind": "problem"
+    },
+    "w35": {
+      "id": "lesson:ec-w35",
+      "lessonId": "ec-w35",
+      "kind": "lesson"
+    },
+    "w35q0": {
+      "id": "interview:ec-w35:0",
+      "lessonId": "ec-w35",
+      "kind": "interview"
+    },
+    "w35q1": {
+      "id": "interview:ec-w35:1",
+      "lessonId": "ec-w35",
+      "kind": "interview"
+    },
+    "w35q2": {
+      "id": "interview:ec-w35:2",
+      "lessonId": "ec-w35",
+      "kind": "interview"
+    },
+    "w35p0": {
+      "id": "problem:ec-w35:0",
+      "lessonId": "ec-w35",
+      "kind": "problem"
+    },
+    "w35p1": {
+      "id": "problem:ec-w35:1",
+      "lessonId": "ec-w35",
+      "kind": "problem"
+    },
+    "w35p2": {
+      "id": "problem:ec-w35:2",
+      "lessonId": "ec-w35",
+      "kind": "problem"
+    },
+    "w36": {
+      "id": "lesson:ec-w36",
+      "lessonId": "ec-w36",
+      "kind": "lesson"
+    },
+    "w36q0": {
+      "id": "interview:ec-w36:0",
+      "lessonId": "ec-w36",
+      "kind": "interview"
+    },
+    "w36q1": {
+      "id": "interview:ec-w36:1",
+      "lessonId": "ec-w36",
+      "kind": "interview"
+    },
+    "w36q2": {
+      "id": "interview:ec-w36:2",
+      "lessonId": "ec-w36",
+      "kind": "interview"
+    },
+    "w36p0": {
+      "id": "problem:ec-w36:0",
+      "lessonId": "ec-w36",
+      "kind": "problem"
+    },
+    "w36p1": {
+      "id": "problem:ec-w36:1",
+      "lessonId": "ec-w36",
+      "kind": "problem"
+    },
+    "w36p2": {
+      "id": "problem:ec-w36:2",
+      "lessonId": "ec-w36",
+      "kind": "problem"
+    },
+    "w37": {
+      "id": "lesson:ec-w37",
+      "lessonId": "ec-w37",
+      "kind": "lesson"
+    },
+    "w37q0": {
+      "id": "interview:ec-w37:0",
+      "lessonId": "ec-w37",
+      "kind": "interview"
+    },
+    "w37q1": {
+      "id": "interview:ec-w37:1",
+      "lessonId": "ec-w37",
+      "kind": "interview"
+    },
+    "w37q2": {
+      "id": "interview:ec-w37:2",
+      "lessonId": "ec-w37",
+      "kind": "interview"
+    },
+    "w37p0": {
+      "id": "problem:ec-w37:0",
+      "lessonId": "ec-w37",
+      "kind": "problem"
+    },
+    "w37p1": {
+      "id": "problem:ec-w37:1",
+      "lessonId": "ec-w37",
+      "kind": "problem"
+    },
+    "w37p2": {
+      "id": "problem:ec-w37:2",
+      "lessonId": "ec-w37",
+      "kind": "problem"
+    },
+    "w38": {
+      "id": "lesson:ec-w38",
+      "lessonId": "ec-w38",
+      "kind": "lesson"
+    },
+    "w38q0": {
+      "id": "interview:ec-w38:0",
+      "lessonId": "ec-w38",
+      "kind": "interview"
+    },
+    "w38q1": {
+      "id": "interview:ec-w38:1",
+      "lessonId": "ec-w38",
+      "kind": "interview"
+    },
+    "w38q2": {
+      "id": "interview:ec-w38:2",
+      "lessonId": "ec-w38",
+      "kind": "interview"
+    },
+    "w38p0": {
+      "id": "problem:ec-w38:0",
+      "lessonId": "ec-w38",
+      "kind": "problem"
+    },
+    "w38p1": {
+      "id": "problem:ec-w38:1",
+      "lessonId": "ec-w38",
+      "kind": "problem"
+    },
+    "w38p2": {
+      "id": "problem:ec-w38:2",
+      "lessonId": "ec-w38",
+      "kind": "problem"
+    },
+    "w39": {
+      "id": "lesson:ec-w39",
+      "lessonId": "ec-w39",
+      "kind": "lesson"
+    },
+    "w39q0": {
+      "id": "interview:ec-w39:0",
+      "lessonId": "ec-w39",
+      "kind": "interview"
+    },
+    "w39q1": {
+      "id": "interview:ec-w39:1",
+      "lessonId": "ec-w39",
+      "kind": "interview"
+    },
+    "w39q2": {
+      "id": "interview:ec-w39:2",
+      "lessonId": "ec-w39",
+      "kind": "interview"
+    },
+    "w39p0": {
+      "id": "problem:ec-w39:0",
+      "lessonId": "ec-w39",
+      "kind": "problem"
+    },
+    "w39p1": {
+      "id": "problem:ec-w39:1",
+      "lessonId": "ec-w39",
+      "kind": "problem"
+    },
+    "w39p2": {
+      "id": "problem:ec-w39:2",
+      "lessonId": "ec-w39",
+      "kind": "problem"
+    },
+    "w40": {
+      "id": "lesson:ec-w40",
+      "lessonId": "ec-w40",
+      "kind": "lesson"
+    },
+    "w40q0": {
+      "id": "interview:ec-w40:0",
+      "lessonId": "ec-w40",
+      "kind": "interview"
+    },
+    "w40q1": {
+      "id": "interview:ec-w40:1",
+      "lessonId": "ec-w40",
+      "kind": "interview"
+    },
+    "w40q2": {
+      "id": "interview:ec-w40:2",
+      "lessonId": "ec-w40",
+      "kind": "interview"
+    },
+    "w40p0": {
+      "id": "problem:ec-w40:0",
+      "lessonId": "ec-w40",
+      "kind": "problem"
+    },
+    "w40p1": {
+      "id": "problem:ec-w40:1",
+      "lessonId": "ec-w40",
+      "kind": "problem"
+    },
+    "w40p2": {
+      "id": "problem:ec-w40:2",
+      "lessonId": "ec-w40",
+      "kind": "problem"
+    },
+    "w41": {
+      "id": "lesson:ec-w41",
+      "lessonId": "ec-w41",
+      "kind": "lesson"
+    },
+    "w41q0": {
+      "id": "interview:ec-w41:0",
+      "lessonId": "ec-w41",
+      "kind": "interview"
+    },
+    "w41q1": {
+      "id": "interview:ec-w41:1",
+      "lessonId": "ec-w41",
+      "kind": "interview"
+    },
+    "w41q2": {
+      "id": "interview:ec-w41:2",
+      "lessonId": "ec-w41",
+      "kind": "interview"
+    },
+    "w41p0": {
+      "id": "problem:ec-w41:0",
+      "lessonId": "ec-w41",
+      "kind": "problem"
+    },
+    "w41p1": {
+      "id": "problem:ec-w41:1",
+      "lessonId": "ec-w41",
+      "kind": "problem"
+    },
+    "w41p2": {
+      "id": "problem:ec-w41:2",
+      "lessonId": "ec-w41",
+      "kind": "problem"
+    },
+    "w42": {
+      "id": "lesson:ec-w42",
+      "lessonId": "ec-w42",
+      "kind": "lesson"
+    },
+    "w42q0": {
+      "id": "interview:ec-w42:0",
+      "lessonId": "ec-w42",
+      "kind": "interview"
+    },
+    "w42q1": {
+      "id": "interview:ec-w42:1",
+      "lessonId": "ec-w42",
+      "kind": "interview"
+    },
+    "w42q2": {
+      "id": "interview:ec-w42:2",
+      "lessonId": "ec-w42",
+      "kind": "interview"
+    },
+    "w42p0": {
+      "id": "problem:ec-w42:0",
+      "lessonId": "ec-w42",
+      "kind": "problem"
+    },
+    "w42p1": {
+      "id": "problem:ec-w42:1",
+      "lessonId": "ec-w42",
+      "kind": "problem"
+    },
+    "w42p2": {
+      "id": "problem:ec-w42:2",
+      "lessonId": "ec-w42",
+      "kind": "problem"
+    },
+    "w43": {
+      "id": "lesson:ec-w43",
+      "lessonId": "ec-w43",
+      "kind": "lesson"
+    },
+    "w43q0": {
+      "id": "interview:ec-w43:0",
+      "lessonId": "ec-w43",
+      "kind": "interview"
+    },
+    "w43q1": {
+      "id": "interview:ec-w43:1",
+      "lessonId": "ec-w43",
+      "kind": "interview"
+    },
+    "w43q2": {
+      "id": "interview:ec-w43:2",
+      "lessonId": "ec-w43",
+      "kind": "interview"
+    },
+    "w43p0": {
+      "id": "problem:ec-w43:0",
+      "lessonId": "ec-w43",
+      "kind": "problem"
+    },
+    "w43p1": {
+      "id": "problem:ec-w43:1",
+      "lessonId": "ec-w43",
+      "kind": "problem"
+    },
+    "w43p2": {
+      "id": "problem:ec-w43:2",
+      "lessonId": "ec-w43",
+      "kind": "problem"
+    },
+    "w44": {
+      "id": "lesson:ec-w44",
+      "lessonId": "ec-w44",
+      "kind": "lesson"
+    },
+    "w44q0": {
+      "id": "interview:ec-w44:0",
+      "lessonId": "ec-w44",
+      "kind": "interview"
+    },
+    "w44q1": {
+      "id": "interview:ec-w44:1",
+      "lessonId": "ec-w44",
+      "kind": "interview"
+    },
+    "w44q2": {
+      "id": "interview:ec-w44:2",
+      "lessonId": "ec-w44",
+      "kind": "interview"
+    },
+    "w44p0": {
+      "id": "problem:ec-w44:0",
+      "lessonId": "ec-w44",
+      "kind": "problem"
+    },
+    "w44p1": {
+      "id": "problem:ec-w44:1",
+      "lessonId": "ec-w44",
+      "kind": "problem"
+    },
+    "w44p2": {
+      "id": "problem:ec-w44:2",
+      "lessonId": "ec-w44",
+      "kind": "problem"
+    },
+    "w45": {
+      "id": "lesson:ec-w45",
+      "lessonId": "ec-w45",
+      "kind": "lesson"
+    },
+    "w45q0": {
+      "id": "interview:ec-w45:0",
+      "lessonId": "ec-w45",
+      "kind": "interview"
+    },
+    "w45q1": {
+      "id": "interview:ec-w45:1",
+      "lessonId": "ec-w45",
+      "kind": "interview"
+    },
+    "w45q2": {
+      "id": "interview:ec-w45:2",
+      "lessonId": "ec-w45",
+      "kind": "interview"
+    },
+    "w45p0": {
+      "id": "problem:ec-w45:0",
+      "lessonId": "ec-w45",
+      "kind": "problem"
+    },
+    "w45p1": {
+      "id": "problem:ec-w45:1",
+      "lessonId": "ec-w45",
+      "kind": "problem"
+    },
+    "w45p2": {
+      "id": "problem:ec-w45:2",
+      "lessonId": "ec-w45",
+      "kind": "problem"
+    },
+    "w46": {
+      "id": "lesson:ec-w46",
+      "lessonId": "ec-w46",
+      "kind": "lesson"
+    },
+    "w46q0": {
+      "id": "interview:ec-w46:0",
+      "lessonId": "ec-w46",
+      "kind": "interview"
+    },
+    "w46q1": {
+      "id": "interview:ec-w46:1",
+      "lessonId": "ec-w46",
+      "kind": "interview"
+    },
+    "w46q2": {
+      "id": "interview:ec-w46:2",
+      "lessonId": "ec-w46",
+      "kind": "interview"
+    },
+    "w46p0": {
+      "id": "problem:ec-w46:0",
+      "lessonId": "ec-w46",
+      "kind": "problem"
+    },
+    "w46p1": {
+      "id": "problem:ec-w46:1",
+      "lessonId": "ec-w46",
+      "kind": "problem"
+    },
+    "w46p2": {
+      "id": "problem:ec-w46:2",
+      "lessonId": "ec-w46",
+      "kind": "problem"
+    },
+    "w47": {
+      "id": "lesson:ec-w47",
+      "lessonId": "ec-w47",
+      "kind": "lesson"
+    },
+    "w47q0": {
+      "id": "interview:ec-w47:0",
+      "lessonId": "ec-w47",
+      "kind": "interview"
+    },
+    "w47q1": {
+      "id": "interview:ec-w47:1",
+      "lessonId": "ec-w47",
+      "kind": "interview"
+    },
+    "w47q2": {
+      "id": "interview:ec-w47:2",
+      "lessonId": "ec-w47",
+      "kind": "interview"
+    },
+    "w47p0": {
+      "id": "problem:ec-w47:0",
+      "lessonId": "ec-w47",
+      "kind": "problem"
+    },
+    "w47p1": {
+      "id": "problem:ec-w47:1",
+      "lessonId": "ec-w47",
+      "kind": "problem"
+    },
+    "w47p2": {
+      "id": "problem:ec-w47:2",
+      "lessonId": "ec-w47",
+      "kind": "problem"
+    },
+    "w48": {
+      "id": "lesson:ec-w48",
+      "lessonId": "ec-w48",
+      "kind": "lesson"
+    },
+    "w48q0": {
+      "id": "interview:ec-w48:0",
+      "lessonId": "ec-w48",
+      "kind": "interview"
+    },
+    "w48q1": {
+      "id": "interview:ec-w48:1",
+      "lessonId": "ec-w48",
+      "kind": "interview"
+    },
+    "w48q2": {
+      "id": "interview:ec-w48:2",
+      "lessonId": "ec-w48",
+      "kind": "interview"
+    },
+    "w48p0": {
+      "id": "problem:ec-w48:0",
+      "lessonId": "ec-w48",
+      "kind": "problem"
+    },
+    "w48p1": {
+      "id": "problem:ec-w48:1",
+      "lessonId": "ec-w48",
+      "kind": "problem"
+    },
+    "w48p2": {
+      "id": "problem:ec-w48:2",
+      "lessonId": "ec-w48",
+      "kind": "problem"
+    },
+    "w49": {
+      "id": "lesson:ec-w49",
+      "lessonId": "ec-w49",
+      "kind": "lesson"
+    },
+    "w49q0": {
+      "id": "interview:ec-w49:0",
+      "lessonId": "ec-w49",
+      "kind": "interview"
+    },
+    "w49q1": {
+      "id": "interview:ec-w49:1",
+      "lessonId": "ec-w49",
+      "kind": "interview"
+    },
+    "w49q2": {
+      "id": "interview:ec-w49:2",
+      "lessonId": "ec-w49",
+      "kind": "interview"
+    },
+    "w49p0": {
+      "id": "problem:ec-w49:0",
+      "lessonId": "ec-w49",
+      "kind": "problem"
+    },
+    "w49p1": {
+      "id": "problem:ec-w49:1",
+      "lessonId": "ec-w49",
+      "kind": "problem"
+    },
+    "w49p2": {
+      "id": "problem:ec-w49:2",
+      "lessonId": "ec-w49",
+      "kind": "problem"
+    },
+    "w50": {
+      "id": "lesson:ec-w50",
+      "lessonId": "ec-w50",
+      "kind": "lesson"
+    },
+    "w50q0": {
+      "id": "interview:ec-w50:0",
+      "lessonId": "ec-w50",
+      "kind": "interview"
+    },
+    "w50q1": {
+      "id": "interview:ec-w50:1",
+      "lessonId": "ec-w50",
+      "kind": "interview"
+    },
+    "w50q2": {
+      "id": "interview:ec-w50:2",
+      "lessonId": "ec-w50",
+      "kind": "interview"
+    },
+    "w50p0": {
+      "id": "problem:ec-w50:0",
+      "lessonId": "ec-w50",
+      "kind": "problem"
+    },
+    "w50p1": {
+      "id": "problem:ec-w50:1",
+      "lessonId": "ec-w50",
+      "kind": "problem"
+    },
+    "w50p2": {
+      "id": "problem:ec-w50:2",
+      "lessonId": "ec-w50",
+      "kind": "problem"
+    },
+    "w51": {
+      "id": "lesson:ec-w51",
+      "lessonId": "ec-w51",
+      "kind": "lesson"
+    },
+    "w51q0": {
+      "id": "interview:ec-w51:0",
+      "lessonId": "ec-w51",
+      "kind": "interview"
+    },
+    "w51q1": {
+      "id": "interview:ec-w51:1",
+      "lessonId": "ec-w51",
+      "kind": "interview"
+    },
+    "w51q2": {
+      "id": "interview:ec-w51:2",
+      "lessonId": "ec-w51",
+      "kind": "interview"
+    },
+    "w51p0": {
+      "id": "problem:ec-w51:0",
+      "lessonId": "ec-w51",
+      "kind": "problem"
+    },
+    "w51p1": {
+      "id": "problem:ec-w51:1",
+      "lessonId": "ec-w51",
+      "kind": "problem"
+    },
+    "w51p2": {
+      "id": "problem:ec-w51:2",
+      "lessonId": "ec-w51",
+      "kind": "problem"
+    },
+    "w52": {
+      "id": "lesson:ec-w52",
+      "lessonId": "ec-w52",
+      "kind": "lesson"
+    },
+    "w52q0": {
+      "id": "interview:ec-w52:0",
+      "lessonId": "ec-w52",
+      "kind": "interview"
+    },
+    "w52q1": {
+      "id": "interview:ec-w52:1",
+      "lessonId": "ec-w52",
+      "kind": "interview"
+    },
+    "w52q2": {
+      "id": "interview:ec-w52:2",
+      "lessonId": "ec-w52",
+      "kind": "interview"
+    },
+    "w52p0": {
+      "id": "problem:ec-w52:0",
+      "lessonId": "ec-w52",
+      "kind": "problem"
+    },
+    "w52p1": {
+      "id": "problem:ec-w52:1",
+      "lessonId": "ec-w52",
+      "kind": "problem"
+    },
+    "w52p2": {
+      "id": "problem:ec-w52:2",
+      "lessonId": "ec-w52",
+      "kind": "problem"
+    }
+  }
+}

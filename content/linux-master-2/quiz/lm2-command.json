@@ -1,0 +1,85 @@
+{
+  "chapterId": "lm2-command",
+  "items": [
+    {
+      "id": "lm2-cm-q01",
+      "type": "short",
+      "stem": "/data 디렉터리를 gzip 으로 압축해 backup.tar.gz 로 만드는 명령을 쓰시오.",
+      "answer": ["tar cvfz backup.tar.gz /data", "tar zcvf backup.tar.gz /data", "tar -czvf backup.tar.gz /data", "tar czf backup.tar.gz /data", "tar -czf backup.tar.gz /data"],
+      "explanation": "c=create, v=verbose, f=file, z=gzip 이다. bzip2 는 j, xz 는 J 이며 이 세 옵션을 혼동하면 감점된다. 해제는 x, 목록 확인은 t 를 쓴다.",
+      "difficulty": 1,
+      "lessonId": "lm2-command",
+      "tags": ["압축"]
+    },
+    {
+      "id": "lm2-cm-q02",
+      "type": "short",
+      "stem": "시스템 전체에서 setuid 비트가 설정된 일반 파일을 찾는 find 명령을 쓰시오.",
+      "answer": ["find / -perm -4000 -type f", "find / -type f -perm -4000", "find / -perm -u+s -type f", "find / -perm /4000 -type f"],
+      "explanation": "setuid 는 4000 이다. 권한 상승 공격의 통로가 될 수 있어 정기 보안 점검의 필수 항목이며, 실무에서는 뒤에 `2>/dev/null` 을 붙여 권한 오류 메시지를 숨긴다.",
+      "difficulty": 2,
+      "lessonId": "lm2-command",
+      "tags": ["find"]
+    },
+    {
+      "id": "lm2-cm-q03",
+      "type": "short",
+      "stem": "/backup 에서 수정된 지 7 일이 지난 *.tar.gz 파일을 찾아 삭제하는 명령을 쓰시오.",
+      "answer": ["find /backup -name \"*.tar.gz\" -mtime +7 -delete", "find /backup -name '*.tar.gz' -mtime +7 -delete", "find /backup -name \"*.tar.gz\" -mtime +7 -exec rm -f {} \\;"],
+      "explanation": "+7 은 7 일보다 오래된 것을 뜻한다(-7 이면 7 일 이내). 분 단위는 -mmin 을 쓴다. -delete 대신 -exec rm {} \\; 도 정답이며 백업 순환 스크립트의 단골 패턴이다.",
+      "difficulty": 3,
+      "lessonId": "lm2-command",
+      "tags": ["find"]
+    },
+    {
+      "id": "lm2-cm-q04",
+      "type": "short",
+      "stem": "현재 LISTEN 중인 TCP/UDP 포트와 해당 프로세스를 숫자 형태로 출력하는 명령을 쓰시오. (iproute2 계열)",
+      "answer": ["ss -tulpn", "ss -tulnp", "ss -tuln -p", "ss -lntup"],
+      "explanation": "t=TCP, u=UDP, l=LISTEN, p=프로세스, n=숫자 표시다. 구 명령은 netstat -tulpn 이며 옵션이 동일하다. 서비스가 실제로 떠 있는지 확인하는 1 순위 명령이다.",
+      "difficulty": 2,
+      "lessonId": "lm2-command",
+      "tags": ["네트워크"]
+    },
+    {
+      "id": "lm2-cm-q05",
+      "type": "short",
+      "stem": "논리 볼륨 /dev/vg0/lv0 을 50GB 늘리면서 파일시스템까지 한 번에 확장하는 명령을 쓰시오.",
+      "answer": ["lvextend -L +50G -r /dev/vg0/lv0", "lvextend -r -L +50G /dev/vg0/lv0", "lvextend --resizefs -L +50G /dev/vg0/lv0"],
+      "explanation": "-r(--resizefs)이 파일시스템 종류를 자동 판별해 resize2fs 또는 xfs_growfs 를 호출한다. -r 없이 하면 lvextend 후 별도로 resize2fs 를 실행해야 하며, 이 단계 누락이 흔한 감점 사유다.",
+      "difficulty": 3,
+      "lessonId": "lm2-command",
+      "tags": ["LVM"]
+    },
+    {
+      "id": "lm2-cm-q06",
+      "type": "short",
+      "stem": "sshd 서비스를 부팅 시 자동 시작하도록 설정하면서 지금 바로 시작도 하는 systemctl 명령을 쓰시오.",
+      "answer": ["systemctl enable --now sshd", "systemctl enable --now sshd.service"],
+      "explanation": "enable 은 부팅 시 자동 시작만, start 는 지금만 시작한다. --now 옵션이 둘을 한 번에 처리한다. 작업식에서 '재부팅 후에도 동작하도록' 조건이 붙으면 반드시 enable 이 필요하다.",
+      "difficulty": 2,
+      "lessonId": "lm2-command",
+      "tags": ["systemd"]
+    },
+    {
+      "id": "lm2-cm-q07",
+      "type": "short",
+      "stem": "파일시스템의 UUID 를 확인하는 명령을 하나 쓰시오.",
+      "answer": ["blkid", "lsblk -f", "lsblk -o NAME,UUID", "blkid /dev/sdb1"],
+      "explanation": "/etc/fstab 에는 장치명 대신 UUID 를 쓰는 것이 원칙이다. 디스크 추가·인식 순서 변경으로 /dev/sdb 같은 이름이 바뀌면 부팅이 실패하기 때문이다.",
+      "difficulty": 2,
+      "lessonId": "lm2-command",
+      "tags": ["디스크"]
+    },
+    {
+      "id": "lm2-cm-q08",
+      "type": "short",
+      "stem": "nginx 데몬에게 설정 파일을 다시 읽도록 시그널을 보내는 명령을 kill 을 사용해 쓰시오.",
+      "answer": ["kill -HUP $(pidof nginx)", "kill -1 $(pidof nginx)", "killall -HUP nginx", "kill -HUP `pidof nginx`", "pkill -HUP nginx"],
+      "explanation": "SIGHUP(1)은 관례적으로 데몬의 설정 재읽기에 사용된다. 프로세스를 종료하지 않고 무중단으로 반영되며, systemctl reload 도 내부적으로 같은 동작을 수행한다.",
+      "difficulty": 3,
+      "lessonId": "lm2-command",
+      "tags": ["시그널"]
+    }
+  ]
+}

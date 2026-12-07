@@ -1,0 +1,75 @@
+{
+  "chapterId": "mc-chain",
+  "items": [
+    {
+      "id": "mc-c-q01",
+      "type": "mcq",
+      "stem": "$\\mathbf{F}:\\mathbb{R}^n\\to\\mathbb{R}^m$ 의 야코비 행렬의 크기는?",
+      "choices": ["$n\\times n$", "$m\\times m$", "$m\\times n$", "$n\\times m$"],
+      "answer": [2],
+      "explanation": "각 행이 $F_i$ 의 기울기($n$개 성분)이고 그런 행이 $m$개다. 연쇄법칙에서 크기를 맞춰보면 $(m\\times p)(p\\times n)=(m\\times n)$ 으로 일관된다.",
+      "difficulty": 1,
+      "lessonId": "mc-chain-rule",
+      "tags": ["야코비안"]
+    },
+    {
+      "id": "mc-c-q02",
+      "type": "mcq",
+      "stem": "역전파(backpropagation)가 순방향 미분보다 효율적인 이유는?",
+      "choices": [
+        "연쇄법칙을 쓰지 않기 때문",
+        "출력이 스칼라라서 왼쪽부터 곱하면 중간 결과가 항상 벡터로 유지되기 때문",
+        "야코비 행렬을 명시적으로 만들기 때문",
+        "근사 계산을 하기 때문"
+      ],
+      "answer": [1],
+      "explanation": "$J=J_LJ_{L-1}\\cdots J_1$ 은 결합법칙상 어느 순서로 곱해도 같지만 비용이 다르다. 손실이 스칼라이므로 왼쪽 인자가 $1\\times n$ 행벡터라, 왼쪽부터 곱하면 계속 벡터×행렬로 유지되어 큰 행렬을 만들지 않는다.",
+      "difficulty": 3,
+      "lessonId": "mc-chain-rule",
+      "tags": ["역전파", "연쇄법칙"]
+    },
+    {
+      "id": "mc-c-q03",
+      "type": "mcq",
+      "stem": "$F(x,y)=0$ 에서 $\\frac{dy}{dx}$ 를 구하는 공식은?",
+      "choices": ["$F_x/F_y$", "$-F_x/F_y$", "$-F_y/F_x$", "$F_xF_y$"],
+      "answer": [1],
+      "explanation": "양변을 $x$ 로 미분하면 $F_x + F_y\\frac{dy}{dx}=0$ 이므로 $\\frac{dy}{dx}=-\\frac{F_x}{F_y}$ 다. $F_y=0$ 인 점(수직 접선)에서는 쓸 수 없다.",
+      "difficulty": 2,
+      "lessonId": "mc-chain-rule",
+      "tags": ["음함수미분"]
+    },
+    {
+      "id": "mc-c-q04",
+      "type": "mcq",
+      "stem": "역함수 정리에서 $\\det J \\ne 0$ 이 보장하는 것은?",
+      "choices": [
+        "전역적으로 일대일 대응이다",
+        "국소적으로 가역이다",
+        "함수가 선형이다",
+        "야코비안이 대칭이다"
+      ],
+      "answer": [1],
+      "explanation": "'국소적'이 핵심이다. $\\mathbf{F}(x,y)=(e^x\\cos y, e^x\\sin y)$ 는 모든 점에서 $\\det J\\ne0$ 이지만 $y$ 방향 $2\\pi$ 주기라 전역적으로는 일대일이 아니다.",
+      "difficulty": 3,
+      "lessonId": "mc-chain-rule",
+      "tags": ["역함수정리"]
+    },
+    {
+      "id": "mc-c-q05",
+      "type": "multi",
+      "stem": "야코비안 행렬식 $\\det J$ 의 용도를 **모두** 고르시오.",
+      "choices": [
+        "다중적분 변수변환의 부피 배율",
+        "확률밀도 변환 계수",
+        "로봇 팔의 특이점(singularity) 판정",
+        "함수의 최댓값 계산"
+      ],
+      "answer": [0, 1, 2],
+      "explanation": "$\\det J$ 는 '부피 배율'이라는 하나의 의미가 세 맥락에서 다르게 쓰이는 것이다. $\\det J=0$ 인 자세에서 로봇 팔은 특정 방향으로 움직일 수 없다. 최댓값 계산과는 무관하다.",
+      "difficulty": 2,
+      "lessonId": "mc-chain-rule",
+      "tags": ["야코비안"]
+    }
+  ]
+}

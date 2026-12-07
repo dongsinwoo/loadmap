@@ -1,0 +1,113 @@
+{
+  "chapterId": "es-daily",
+  "items": [
+    {
+      "id": "es-dl-q01",
+      "type": "cloze",
+      "stem": "식당 주문 대화입니다. 빈칸을 채우세요.\n\n> **Server**: Are you ready to order?\n> **Me**: Yes, I'll (1)_____ the grilled salmon, please.\n> **Server**: Does that come (2)_____ a side?\n> **Me**: Yes, a salad, please.\n\n각각 한 단어",
+      "answer": ["have", "with"],
+      "explanation": "`I'll have ___` 가 가장 자연스러운 주문 표현이다. `I want ___` 은 어린애 말투로 들린다. `come with` = ~가 딸려 나오다 — 사이드가 포함되는지 확인할 때 쓴다.",
+      "difficulty": 1,
+      "lessonId": "es-restaurant",
+      "tags": ["식당", "주문"],
+      "hint": "주문은 will + 동사 하나로 시작합니다."
+    },
+    {
+      "id": "es-dl-q02",
+      "type": "short",
+      "stem": "카페에서 다음을 영어로 말하세요.\n\n> 이거 포장해 주시겠어요? (Can I 로 시작하는 6단어, this 사용)",
+      "answer": [
+        "Can I get this to go?",
+        "Can I get this to go",
+        "Can I have this to go?",
+        "Can I have this to go"
+      ],
+      "explanation": "`to go` = 포장 (미국식). 영국식은 `takeaway` 다. 직원이 `For here or to go?` 라고 물으면 `To go.` 두 단어로 답하면 된다.",
+      "difficulty": 1,
+      "lessonId": "es-restaurant",
+      "tags": ["카페", "포장"]
+    },
+    {
+      "id": "es-dl-q03",
+      "type": "short",
+      "stem": "주문한 것과 다른 음식이 나왔습니다. **비난하지 않는 완곡한 표현**으로 말하세요.\n\n> 이거 제가 주문한 게 아닌 것 같은데요. (I don't think 로 시작)",
+      "answer": [
+        "I don't think this is what I ordered.",
+        "I don't think this is what I ordered",
+        "I do not think this is what I ordered.",
+        "I do not think this is what I ordered"
+      ],
+      "explanation": "`This is not what I ordered.` 보다 `I don't think ___` 를 앞에 붙이면 훨씬 부드럽다. 영어권 컴플레인의 기본은 **단정하지 않고 여지를 남기는 것**이다.",
+      "difficulty": 2,
+      "lessonId": "es-restaurant",
+      "tags": ["식당", "완곡어법"]
+    },
+    {
+      "id": "es-dl-q04",
+      "type": "cloze",
+      "stem": "계산 상황입니다. 빈칸을 채우세요.\n\n> **Me**: Can we get the (1)_____, please?  ← 계산서 (미국식)\n> **Server**: Sure. Together or separate?\n> **Me**: Can we (2)_____ the bill?  ← 나눠서 낼 수 있나요\n\n각각 한 단어",
+      "answer": ["check|bill", "split"],
+      "explanation": "미국은 `check`, 영국은 `bill` 을 주로 쓴다. `split the bill` = 나눠 내다 (더치페이). \"내가 살게\"는 `It's on me.` 다.",
+      "difficulty": 2,
+      "lessonId": "es-restaurant",
+      "tags": ["계산"]
+    },
+    {
+      "id": "es-dl-q05",
+      "type": "short",
+      "stem": "옷 가게에서 점원이 `Can I help you find anything?` 이라고 물었습니다. **구경만 하는 중**이라고 정중히 답하세요. (I'm just 로 시작, thanks 포함)",
+      "answer": [
+        "I'm just browsing, thanks.",
+        "I'm just browsing thanks",
+        "I'm just looking, thanks.",
+        "I'm just looking thanks",
+        "I'm just looking around, thanks.",
+        "I'm just looking around thanks",
+        "I am just browsing, thanks.",
+        "I am just looking, thanks."
+      ],
+      "explanation": "`I'm just browsing/looking.` 만 말하면 다소 무뚝뚝하다. **`thanks` 를 붙이는 것이 기본 매너**다. 영어권에서는 짧은 거절에 감사를 붙이는 것이 거의 자동이다.",
+      "difficulty": 1,
+      "lessonId": "es-shopping",
+      "tags": ["쇼핑"]
+    },
+    {
+      "id": "es-dl-q06",
+      "type": "short",
+      "stem": "옷을 가리키며 \"이거 입어봐도 되나요?\" 라고 묻습니다. **대명사 it 을 사용해** 영작하세요. (Can I 로 시작하는 5단어)",
+      "answer": ["Can I try it on?", "Can I try it on"],
+      "explanation": "`try on` 은 **분리형 구동사**라 대명사는 반드시 사이에 들어간다. `try it on` (○) / `try on it` (×). 명사일 때는 둘 다 가능하다: `try on this shirt` / `try this shirt on`.",
+      "difficulty": 3,
+      "lessonId": "es-shopping",
+      "tags": ["쇼핑", "구동사"],
+      "hint": "대명사는 동사와 부사 사이에 끼워 넣습니다."
+    },
+    {
+      "id": "es-dl-q07",
+      "type": "cloze",
+      "stem": "환불 대화입니다. 빈칸을 채우세요.\n\n> **Me**: Hi, I'd like to (1)_____ this. I have the receipt.\n> **Clerk**: Is there anything wrong with it?\n> **Me**: No, it just doesn't (2)_____.  ← 사이즈가 안 맞아요\n\n각각 동사 한 단어",
+      "answer": ["return", "fit"],
+      "explanation": "`return` = 반품하다, `exchange` = 교환하다. `It doesn't fit.` 은 사이즈가 안 맞는다는 만능 표현이다. 이유를 길게 설명할 필요 없이 이 한 문장이면 충분하다.",
+      "difficulty": 2,
+      "lessonId": "es-shopping",
+      "tags": ["환불"]
+    },
+    {
+      "id": "es-dl-q08",
+      "type": "short",
+      "stem": "길에서 낯선 사람에게 역까지 가는 길을 묻습니다. 영작하세요.\n\n> 실례합니다, 역에 어떻게 가나요? (Excuse me 로 시작, the station 사용)",
+      "answer": [
+        "Excuse me, how do I get to the station?",
+        "Excuse me how do I get to the station",
+        "Excuse me, how can I get to the station?",
+        "Excuse me how can I get to the station",
+        "Excuse me, how do I get to the station",
+        "Excuse me, how can I get to the station"
+      ],
+      "explanation": "`How do I get to ___?` 가 길을 묻는 표준 표현이다. `Where is ___?` 보다 **가는 방법**을 물으므로 실용적이다. 답변에서 `Go straight`, `Turn left`, `You can't miss it`(바로 보일 거예요) 정도만 알아들으면 된다.",
+      "difficulty": 2,
+      "lessonId": "es-shopping",
+      "tags": ["길찾기"]
+    }
+  ]
+}

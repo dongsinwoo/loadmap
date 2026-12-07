@@ -1,0 +1,17 @@
+{
+  "title": "최적화 이론",
+  "tagline": "볼록성 · 쌍대성 · 수렴속도 — 학습 알고리즘의 뼈대",
+  "about": "경사하강이 왜 되는지, 언제 안 되는지, 제약이 붙으면 어떻게 변하는지를 이해한다. 딥러닝 옵티마이저와 제어 문제를 같은 틀로 본다.",
+  "chapters": [
+    { "id": "op-intro", "title": "1. 최적화 문제의 구조", "desc": "목적함수, 제약, 국소/전역 최적, 최적성 조건" },
+    { "id": "op-convex", "title": "2. 볼록집합과 볼록함수", "desc": "볼록성 판정, 강볼록, 매끄러움(L-smooth)" },
+    { "id": "op-unconstrained", "title": "3. 무제약 최적화", "desc": "경사하강, 뉴턴법, 준뉴턴(BFGS), 라인서치" },
+    { "id": "op-rates", "title": "4. 수렴 해석", "desc": "수렴속도, 조건수의 영향, 모멘텀과 가속" },
+    { "id": "op-constrained", "title": "5. 제약 최적화와 KKT", "desc": "라그랑주 함수, KKT 조건, 실행가능 방향" },
+    { "id": "op-duality", "title": "6. 쌍대성", "desc": "라그랑주 쌍대, 약/강쌍대성, 쌍대간극" },
+    { "id": "op-classes", "title": "7. 대표 문제군", "desc": "LP, QP, SOCP, SDP와 모델링 기법" },
+    { "id": "op-stochastic", "title": "8. 확률적 최적화", "desc": "SGD, 미니배치, Adam 계열, 분산감소" },
+    { "id": "op-nonconvex", "title": "9. 비볼록 최적화", "desc": "안장점, 손실지형, 정규화와 일반화" },
+    { "id": "op-applied", "title": "10. 응용", "desc": "MPC, 궤적최적화, 자원배분 사례" }
+  ]
+}

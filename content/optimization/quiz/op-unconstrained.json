@@ -1,0 +1,85 @@
+{
+  "chapterId": "op-unconstrained",
+  "items": [
+    {
+      "id": "op-un-q01",
+      "type": "mcq",
+      "stem": "경사하강·뉴턴법·BFGS·Adam 을 하나의 틀 $\\mathbf{d}=-B^{-1}\\nabla f$ 로 볼 때, 각각의 $B$ 는?",
+      "choices": [
+        "모두 $I$ 다",
+        "$I$ / 헤시안 $H$ / $H$ 의 근사 / 대각 근사",
+        "모두 헤시안이다",
+        "$B$ 는 항상 대각행렬이다"
+      ],
+      "answer": [1],
+      "explanation": "모든 방법이 '헤시안을 얼마나 잘 근사하는가'의 스펙트럼 위에 있다. Adam 의 $\\text{diag}(\\sqrt{\\mathbf{v}})$ 는 값싼 대각 전처리이며, 조건수 문제에 대한 경제적 대응이다.",
+      "difficulty": 3,
+      "lessonId": "op-descent-methods",
+      "tags": ["최적화알고리즘"]
+    },
+    {
+      "id": "op-un-q02",
+      "type": "mcq",
+      "stem": "순수 뉴턴법이 실무에서 그대로 쓰이지 않는 세 가지 이유로 옳지 **않은** 것은?",
+      "choices": [
+        "$H$ 계산·저장 비용이 $O(n^2)\\sim O(n^3)$",
+        "$H$ 가 부정부호면 상승 방향이 나올 수 있음",
+        "초기값이 나쁘면 발산할 수 있음",
+        "수렴이 선형이라 느림"
+      ],
+      "answer": [3],
+      "explanation": "뉴턴법은 **이차 수렴**으로 매우 빠르다(자릿수가 매번 2배). 문제는 속도가 아니라 비용·안정성·전역 수렴이며, 신뢰영역·$(H+\\mu I)$·라인서치로 보완한다.",
+      "difficulty": 2,
+      "lessonId": "op-descent-methods",
+      "tags": ["뉴턴법"]
+    },
+    {
+      "id": "op-un-q03",
+      "type": "mcq",
+      "stem": "L-BFGS 가 $O(n)$ 메모리로 동작하는 원리는?",
+      "choices": [
+        "헤시안을 대각행렬로 가정한다",
+        "최근 $m$개의 $(\\mathbf{s}_i,\\mathbf{y}_i)$ 쌍만 저장하고 two-loop recursion 으로 곱을 계산한다",
+        "기울기를 저장하지 않는다",
+        "무작위 근사를 쓴다"
+      ],
+      "answer": [1],
+      "explanation": "$m=5\\sim20$ 이므로 사실상 $O(n)$ 이다. BFGS 갱신이 랭크-2 이고 재귀적으로 적용 가능하다는 구조를 이용한다. 전통적 머신러닝의 표준 옵티마이저다.",
+      "difficulty": 3,
+      "lessonId": "op-descent-methods",
+      "tags": ["L-BFGS"]
+    },
+    {
+      "id": "op-un-q04",
+      "type": "mcq",
+      "stem": "Armijo(충분 감소) 조건이 필요한 이유는?",
+      "choices": [
+        "스텝이 너무 큰 것을 막기 위해 — 예상 감소량의 일정 비율만큼은 실제로 줄어야 한다",
+        "스텝이 너무 작은 것을 막기 위해",
+        "방향을 정하기 위해",
+        "헤시안을 계산하기 위해"
+      ],
+      "answer": [0],
+      "explanation": "Armijo 는 상한(너무 큰 스텝 방지), 곡률 조건은 하한(너무 작은 스텝 방지)을 담당하며 둘을 합쳐 Wolfe 조건이라 한다. 실전 구현은 백트래킹($\\alpha=1$ 에서 시작해 $\\rho$ 배씩 줄임)이다.",
+      "difficulty": 3,
+      "lessonId": "op-descent-methods",
+      "tags": ["라인서치"]
+    },
+    {
+      "id": "op-un-q05",
+      "type": "mcq",
+      "stem": "Nesterov 가속이 일반 모멘텀과 다른 점은?",
+      "choices": [
+        "학습률을 쓰지 않는다",
+        "기울기를 현재 위치가 아니라 '관성으로 도착할 지점'에서 계산한다",
+        "헤시안을 사용한다",
+        "무작위성을 도입한다"
+      ],
+      "answer": [1],
+      "explanation": "미리 보고 브레이크를 밟는 셈이라 오버슈트가 줄어든다. 수렴률이 $\\kappa\\to\\sqrt\\kappa$ 로 개선되며, 이것이 1차 방법의 **이론적 하한**을 달성한다.",
+      "difficulty": 3,
+      "lessonId": "op-descent-methods",
+      "tags": ["가속"]
+    }
+  ]
+}

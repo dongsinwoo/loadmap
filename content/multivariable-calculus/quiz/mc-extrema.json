@@ -1,0 +1,112 @@
+{
+  "chapterId": "mc-extrema",
+  "items": [
+    {
+      "id": "mc-e-q01",
+      "type": "mcq",
+      "stem": "2변수 함수의 임계점에서 $D=f_{xx}f_{yy}-f_{xy}^2 = -5$ 였다. 이 점은?",
+      "choices": ["극소점", "극대점", "안장점", "판정 불가"],
+      "answer": [2],
+      "explanation": "$D=\\lambda_1\\lambda_2 < 0$ 이면 두 고유값의 부호가 다르다는 뜻이므로 한 방향으로는 올라가고 다른 방향으로는 내려가는 안장점이다. $f_{xx}$ 를 볼 필요도 없다.",
+      "difficulty": 1,
+      "lessonId": "mc-extrema",
+      "tags": ["헤시안", "안장점"]
+    },
+    {
+      "id": "mc-e-q02",
+      "type": "mcq",
+      "stem": "고차원($n$이 큼) 최적화에서 임계점 대부분이 안장점인 이유는?",
+      "choices": [
+        "함수가 항상 비볼록이라서",
+        "$n$개 고유값의 부호가 모두 같아야 극값인데 그 확률이 $2^{-n}$ 수준이라서",
+        "기울기가 절대 0이 되지 않아서",
+        "헤시안이 항상 특이해서"
+      ],
+      "answer": [1],
+      "explanation": "$n=1000$ 이면 사실상 0이다. 다행히 안장점은 음의 곡률 방향으로 탈출 가능하며, SGD 의 잡음이 이를 돕는다. 다만 기울기가 작아 수렴이 느려지는 것이 문제다.",
+      "difficulty": 3,
+      "lessonId": "mc-extrema",
+      "tags": ["안장점"]
+    },
+    {
+      "id": "mc-e-q03",
+      "type": "mcq",
+      "stem": "제약 최적화에서 최적점의 조건이 $\\nabla f = \\lambda\\nabla g$ 인 기하적 이유는?",
+      "choices": [
+        "$f$ 와 $g$ 가 같은 함수라서",
+        "최적점에서 $f$ 의 등고선과 제약 곡선이 접해야 하고, 접한다는 것은 두 법선이 평행하다는 뜻이라서",
+        "$\\nabla f$ 가 0이어야 해서",
+        "$\\lambda$ 가 항상 1이라서"
+      ],
+      "answer": [1],
+      "explanation": "등고선을 가로지르고 있다면 제약을 따라 더 걸어서 $f$ 를 개선할 수 있다. 더 이상 개선되지 않는 지점이 접점이고, 그때 두 기울기(법선)가 평행하다.",
+      "difficulty": 2,
+      "lessonId": "mc-lagrange",
+      "tags": ["라그랑주승수"]
+    },
+    {
+      "id": "mc-e-q04",
+      "type": "mcq",
+      "stem": "라그랑주 승수 $\\lambda$ 의 실질적 의미는?",
+      "choices": [
+        "제약의 개수",
+        "제약을 한 단위 완화했을 때 최적값의 변화율 (그림자 가격)",
+        "최적해의 크기",
+        "수렴 속도"
+      ],
+      "answer": [1],
+      "explanation": "$\\frac{df^*}{dc}=\\lambda$ 다. 경제학의 그림자 가격, 물리의 구속력 크기가 모두 이 값이다. $\\lambda=0$ 이면 그 제약은 실질적으로 작동하지 않는다는 뜻이다.",
+      "difficulty": 3,
+      "lessonId": "mc-lagrange",
+      "tags": ["라그랑주승수"]
+    },
+    {
+      "id": "mc-e-q05",
+      "type": "mcq",
+      "stem": "KKT 조건 중 '상보 여유(complementary slackness)' $\\mu_ig_i=0$ 이 뜻하는 것은?",
+      "choices": [
+        "모든 제약이 활성이다",
+        "제약이 활성이 아니면(여유가 있으면) 그 승수는 0이다",
+        "모든 승수가 같다",
+        "목적함수가 0이다"
+      ],
+      "answer": [1],
+      "explanation": "'예산이 남았다면 예산의 그림자 가격은 0'이라는 상식과 같다. SVM 에서 마진 위에 있지 않은 데이터의 $\\mu_i$ 가 0이 되어 해에 기여하지 않는 것이 바로 이 조건의 결과이며, 그래서 '서포트 벡터'만 남는다.",
+      "difficulty": 3,
+      "lessonId": "mc-lagrange",
+      "tags": ["KKT"]
+    },
+    {
+      "id": "mc-e-q06",
+      "type": "mcq",
+      "stem": "$\\|\\mathbf{x}\\|=1$ 제약 아래 $\\mathbf{x}^TA\\mathbf{x}$ ($A$ 대칭)를 최대화하는 라그랑주 조건을 세우면 무엇이 나오는가?",
+      "choices": [
+        "$A\\mathbf{x}=\\mathbf{0}$",
+        "$A\\mathbf{x}=\\lambda\\mathbf{x}$ — 고유값 방정식",
+        "$\\mathbf{x}=\\mathbf{0}$",
+        "$\\det A=0$"
+      ],
+      "answer": [1],
+      "explanation": "$\\nabla f=2A\\mathbf{x}$, $\\nabla g=2\\mathbf{x}$ 이므로 $A\\mathbf{x}=\\lambda\\mathbf{x}$ 다. 최댓값은 $\\lambda_{\\max}$ 이고 달성점은 대응 고유벡터다. **PCA 가 고유값 문제인 근본 이유**가 여기에 있다.",
+      "difficulty": 3,
+      "lessonId": "mc-lagrange",
+      "tags": ["라그랑주승수", "고유값"]
+    },
+    {
+      "id": "mc-e-q07",
+      "type": "multi",
+      "stem": "컴팩트 영역에서 전역 최댓값을 찾을 때 확인해야 할 후보를 **모두** 고르시오.",
+      "choices": [
+        "$\\nabla f=\\mathbf{0}$ 인 내부 임계점",
+        "$f$ 가 미분 불가능한 점",
+        "영역의 경계 위의 점",
+        "영역 밖의 점"
+      ],
+      "answer": [0, 1, 2],
+      "explanation": "경계 처리를 빠뜨리는 것이 가장 흔한 실수다. 경계는 매개화하거나 라그랑주 승수로 다룬다. 영역 밖은 실행가능하지 않으므로 후보가 아니다.",
+      "difficulty": 2,
+      "lessonId": "mc-extrema",
+      "tags": ["전역최적"]
+    }
+  ]
+}

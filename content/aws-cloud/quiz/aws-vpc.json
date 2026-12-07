@@ -1,0 +1,165 @@
+{
+  "chapterId": "aws-vpc",
+  "items": [
+    {
+      "id": "aws-vpc-q01",
+      "type": "mcq",
+      "stem": "SageMaker 훈련 잡과 GPU EC2 를 둘 서브넷은?",
+      "choices": [
+        "퍼블릭 서브넷, 공인 IP 부여",
+        "프라이빗 서브넷. 인바운드는 없고 S3 는 엔드포인트로",
+        "온프레미스 DMZ",
+        "모든 AZ 의 기본 서브넷에 그냥"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "워커는 프라이빗, NAT/ALB 만 퍼블릭. 원본 경로를 인터넷에 올리지 않는다.",
+      "difficulty": 1,
+      "lessonId": "aws-vpc",
+      "tags": [
+        "서브넷"
+      ]
+    },
+    {
+      "id": "aws-vpc-q02",
+      "type": "mcq",
+      "stem": "학습 노드가 curated 테라바이트를 NAT 경유로 읽으면?",
+      "choices": [
+        "무료다",
+        "동작하지만 데이터 처리 요금이 나오고 느리다. 게이트웨이 엔드포인트가 기본이다",
+        "S3 가 거부한다",
+        "더 안전하다"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "S3 게이트웨이 엔드포인트는 리전 내 백본으로만 가고 엔드포인트 요금이 없다.",
+      "difficulty": 2,
+      "lessonId": "aws-vpc",
+      "tags": [
+        "엔드포인트"
+      ]
+    },
+    {
+      "id": "aws-vpc-q03",
+      "type": "mcq",
+      "stem": "Ground Station 이 S3 에 직접 기록할 때 VPC 는?",
+      "choices": [
+        "반드시 같은 VPC 가 있어야 한다",
+        "필요 없다. 벽은 gs-delivery 역할과 버킷 정책이다. EC2 데이터플로일 때만 VPC·ENI 가 필요하다",
+        "항상 퍼블릭 서브넷이 필요하다",
+        "VPC 피어링이 필수다"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "저장·학습 경로는 S3 기록이 기본이다. 실시간 복조를 우리가 할 때만 EC2 엔드포인트.",
+      "difficulty": 2,
+      "lessonId": "aws-vpc",
+      "tags": [
+        "지상국"
+      ]
+    },
+    {
+      "id": "aws-vpc-q04",
+      "type": "multi",
+      "stem": "학습이 S3 를 못 읽을 때 **코드보다 먼저** 볼 것을 모두 고르세요.",
+      "choices": [
+        "라우트에 S3 prefix list 또는 NAT 가 있는가",
+        "SG 아웃바운드가 443 을 막았는가",
+        "버킷 정책의 SourceVpce 와 엔드포인트가 짝인가",
+        "잡과 버킷 리전이 같은가"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "네 줄이 학습 실패의 상당수 다. 모델 코드를 의심하기 전 단계.",
+      "difficulty": 2,
+      "lessonId": "aws-vpc",
+      "tags": [
+        "진단"
+      ]
+    },
+    {
+      "id": "aws-vpc-q05",
+      "type": "mcq",
+      "stem": "모든 AWS API 에 인터페이스 엔드포인트를 하나씩 다는 것이 낭비인 이유는?",
+      "choices": [
+        "인터페이스 엔드포인트에는 시간당·처리량 요금이 있다",
+        "한 VPC 에 하나만 만들 수 있다",
+        "S3 가 깨진다",
+        "퍼블릭 서브넷이 사라진다"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "매일 쓰는 관리형 API 와 S3 게이트웨이만 넣는다.",
+      "difficulty": 2,
+      "lessonId": "aws-vpc",
+      "tags": [
+        "비용"
+      ]
+    },
+    {
+      "id": "aws-vpc-q06",
+      "type": "mcq",
+      "stem": "트윈 API 를 사내 도구에 붙일 때 워커의 보안 그룹은?",
+      "choices": [
+        "0.0.0.0/0 으로 22, 443 을 연다",
+        "ALB 에서 오는 포트만. 워커는 raw 가 아니라 artifacts 스냅샷만 읽는다",
+        "NACL 을 전부 DENY",
+        "보안 그룹을 쓰지 않는다"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "ALB 퍼블릭, 워커 프라이빗, 인증은 IAM/Cognito/IdP.",
+      "difficulty": 2,
+      "lessonId": "aws-vpc",
+      "tags": [
+        "트윈"
+      ]
+    },
+    {
+      "id": "aws-vpc-q07",
+      "type": "short",
+      "stem": "요금 없이 VPC 라우트에 붙어 S3 트래픽을 AWS 백본으로 보내는 엔드포인트 종류는? (gateway 또는 interface)",
+      "answer": [
+        "gateway",
+        "게이트웨이",
+        "S3 gateway",
+        "gateway endpoint"
+      ],
+      "explanation": "Gateway endpoint 는 S3/DynamoDB 전용, 리전 내, 과금 없음.",
+      "difficulty": 1,
+      "lessonId": "aws-vpc",
+      "tags": [
+        "엔드포인트"
+      ]
+    },
+    {
+      "id": "aws-vpc-q08",
+      "type": "mcq",
+      "stem": "보안 그룹과 NACL 의 실무적 차이에 가까운 것은?",
+      "choices": [
+        "SG 는 상태 있는(stateful) 인스턴스 단위 방화벽, NACL 은 상태 없는 서브넷 단위 추가 층이다",
+        "NACL 만 쓰면 된다",
+        "SG 는 상태 없고 NACL 은 상태 있다",
+        "둘 다 리전을 넘지 못한다"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "SG 는 응답 트래픽을 자동 허용하고 허용 규칙만 있다. NACL 은 stateless 라 응답 포트도 따로 열어야 하고 Deny 규칙을 쓸 수 있다. 일상 사고는 대부분 SG 오개방이나 S3 아웃바운드 차단 쪽이다.",
+      "difficulty": 3,
+      "lessonId": "aws-vpc",
+      "tags": [
+        "SG"
+      ]
+    }
+  ]
+}

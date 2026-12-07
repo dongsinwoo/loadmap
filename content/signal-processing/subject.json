@@ -1,0 +1,16 @@
+{
+  "title": "신호처리",
+  "tagline": "시간과 주파수를 오가며 시스템을 설계한다",
+  "about": "연속/이산 신호, 변환, 필터 설계, 샘플링, 랜덤 신호까지. 임베디드 실무(ADC·DSP·필터 튜닝)와 직결된다.",
+  "chapters": [
+    { "id": "sp-signals", "title": "1. 신호와 시스템", "desc": "기본 신호, LTI, 인과성·안정성" },
+    { "id": "sp-convolution", "title": "2. 컨볼루션과 임펄스응답", "desc": "합성곱의 의미, 계단/임펄스 응답" },
+    { "id": "sp-fourier", "title": "3. 푸리에 해석", "desc": "푸리에 급수/변환, 성질, 주파수 응답" },
+    { "id": "sp-laplace-z", "title": "4. 라플라스와 z 변환", "desc": "극-영점, ROC, 전달함수, 안정성 판정" },
+    { "id": "sp-sampling", "title": "5. 샘플링과 재구성", "desc": "나이퀴스트, 에일리어싱, 안티에일리어싱 필터" },
+    { "id": "sp-dft", "title": "6. DFT와 FFT", "desc": "DFT 성질, 누설·윈도우, FFT 알고리즘" },
+    { "id": "sp-filter", "title": "7. 디지털 필터 설계", "desc": "FIR/IIR, 창함수법, 쌍일차 변환, 고정소수점 구현" },
+    { "id": "sp-random", "title": "8. 랜덤 신호와 추정", "desc": "PSD, 위너 필터, 적응 필터(LMS)" },
+    { "id": "sp-embedded", "title": "9. 임베디드 DSP 실무", "desc": "ADC 체인, 오버샘플링, 실시간 처리 예산" }
+  ]
+}

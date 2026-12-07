@@ -1,0 +1,127 @@
+{
+  "chapterId": "pt-data",
+  "items": [
+    {
+      "id": "pt-dt-q01",
+      "type": "mcq",
+      "stem": "커스텀 `Dataset` 의 `__getitem__` 이 반환해야 하는 것은?",
+      "choices": [
+        "배치 하나 (예: (32, 3, 224, 224))",
+        "샘플 하나 (예: (3, 224, 224) 이미지와 라벨)",
+        "전체 데이터셋",
+        "인덱스 리스트"
+      ],
+      "answer": [1],
+      "explanation": "`__getitem__` 은 **샘플 하나**만 반환한다. 배치로 묶는 것은 DataLoader 의 `collate_fn` 이 하는 일이다. 또한 `__init__` 에서 전체 데이터를 메모리에 올리지 말고 **경로만 저장했다가 `__getitem__` 에서 읽어야** 워커가 병렬로 로딩할 수 있고 RAM 보다 큰 데이터도 다룰 수 있다.",
+      "difficulty": 1,
+      "lessonId": "pt-dataloader",
+      "tags": ["Dataset"]
+    },
+    {
+      "id": "pt-dt-q02",
+      "type": "multi",
+      "stem": "GPU 로의 데이터 전송을 빠르게 하려 한다. **함께 써야 효과가 나는** 설정을 모두 고르세요.",
+      "choices": [
+        "DataLoader 의 `pin_memory=True`",
+        "`.to(device, non_blocking=True)`",
+        "`num_workers=0`",
+        "`drop_last=True`"
+      ],
+      "answer": [0, 1],
+      "explanation": "`pin_memory=True` 는 CPU 메모리를 페이지 고정해 DMA 전송을 가능하게 하고, `non_blocking=True` 는 그 전송을 **비동기로** 만든다. **둘은 짝으로 써야 의미가 있다** — 하나만 쓰면 효과가 거의 없다. `num_workers=0` 은 오히려 메인 프로세스가 로딩을 떠맡아 GPU 를 굶긴다.",
+      "difficulty": 2,
+      "lessonId": "pt-dataloader",
+      "tags": ["성능"]
+    },
+    {
+      "id": "pt-dt-q03",
+      "type": "mcq",
+      "stem": "학습 DataLoader 에는 `drop_last=True`, 검증에는 `drop_last=False` 를 쓰는 이유로 올바른 것은?",
+      "choices": [
+        "학습은 순서가 중요하지 않아서",
+        "학습에서는 작은 마지막 배치가 BatchNorm 통계를 불안정하게 만들고, 검증에서는 모든 샘플을 평가해야 하므로",
+        "검증이 더 빠르기 때문에",
+        "메모리 절약을 위해"
+      ],
+      "answer": [1],
+      "explanation": "데이터 100개·배치 32면 마지막 배치는 4개다. **BatchNorm 은 배치가 1이면 에러**를 내고 작으면 통계가 불안정하다. 반면 검증에서 샘플을 버리면 평가 결과가 왜곡되므로 `False` 로 둔다.",
+      "difficulty": 2,
+      "lessonId": "pt-dataloader",
+      "tags": ["DataLoader"]
+    },
+    {
+      "id": "pt-dt-q04",
+      "type": "mcq",
+      "stem": "검증 데이터에 학습과 동일한 `RandomResizedCrop` + `RandomHorizontalFlip` 증강을 적용하면 어떤 문제가 생기는가?",
+      "choices": [
+        "속도가 느려질 뿐 문제 없다",
+        "평가할 때마다 점수가 달라져 모델 간 비교가 불가능해진다",
+        "에러가 발생한다",
+        "과적합이 심해진다"
+      ],
+      "answer": [1],
+      "explanation": "무작위 증강은 실행할 때마다 다른 이미지를 만들므로 **검증 점수에 노이즈가 섞여 재현되지 않는다.** 어제 87%, 오늘 85% 가 나오면 개선인지 노이즈인지 알 수 없다. 검증은 `Resize` + `CenterCrop` 처럼 결정적인 변환만 쓰고, **정규화 값은 학습과 반드시 동일**해야 한다.",
+      "difficulty": 2,
+      "lessonId": "pt-dataloader",
+      "tags": ["증강"]
+    },
+    {
+      "id": "pt-dt-q05",
+      "type": "cloze",
+      "stem": "가변 길이 시퀀스를 배치로 묶는 `collate_fn` 이다. 빈칸을 채우세요.\n\n```python\nfrom torch.nn.utils.rnn import pad_sequence\n\ndef collate_fn(batch):\n    seqs, labels = zip(*batch)\n    (1)_______ = torch.tensor([len(s) for s in seqs])   # 패딩 위치 제외에 필요\n    padded = pad_sequence(seqs, batch_first=(2)_____, padding_value=0)\n    return padded, (1)_______, torch.tensor(labels)\n```\n\n(1) 변수명(영어) · (2) True 또는 False — `(B, L)` 형태를 원함",
+      "answer": ["lengths", "True"],
+      "explanation": "**`lengths` 를 반드시 함께 반환**해야 한다. 패딩된 위치를 손실 계산과 어텐션에서 제외하려면 실제 길이를 알아야 하기 때문이다. `batch_first=True` 면 `(B, L)`, `False` 면 `(L, B)` 가 된다. 마스크는 `torch.arange(L)[None,:] < lengths[:,None]` 으로 만든다.",
+      "difficulty": 3,
+      "lessonId": "pt-dataloader",
+      "tags": ["collate"]
+    },
+    {
+      "id": "pt-dt-q06",
+      "type": "mcq",
+      "stem": "환자 1명당 CT 이미지가 여러 장인 데이터셋을 `random_split` 으로 8:2 분할했더니 검증 정확도가 99% 가 나왔다. 실제 배포하니 70% 였다. 가장 유력한 원인은?",
+      "choices": [
+        "검증 데이터가 너무 적다",
+        "같은 환자의 이미지가 train 과 val 에 나뉘어 들어가 데이터 누수가 발생했다",
+        "정규화 값이 다르다",
+        "model.eval() 을 부르지 않았다"
+      ],
+      "answer": [1],
+      "explanation": "**데이터 누수(leakage)** 다. 같은 환자의 다른 각도 사진은 거의 같은 이미지라, 모델이 그 환자를 외운 채 검증에서 맞힌다. 상관된 샘플(같은 환자·같은 문서·같은 세션)은 반드시 **그룹 단위로 분할**해야 한다. `random_split` 은 이를 고려하지 않는다.",
+      "difficulty": 3,
+      "lessonId": "pt-dataloader",
+      "tags": ["데이터누수"]
+    },
+    {
+      "id": "pt-dt-q07",
+      "type": "mcq",
+      "stem": "`num_workers=4` 로 numpy 기반 증강을 쓰는데, 여러 워커가 **똑같은 무작위 변환**을 적용하는 것 같다. 원인은?",
+      "choices": [
+        "num_workers 를 0 으로 해야 한다",
+        "워커 프로세스가 같은 numpy 시드로 시작하므로 `worker_init_fn` 으로 워커별 시드를 설정해야 한다",
+        "transform 을 Compose 로 감싸야 한다",
+        "pin_memory 를 꺼야 한다"
+      ],
+      "answer": [1],
+      "explanation": "워커 프로세스는 부모를 fork 하면서 **numpy·random 의 시드 상태까지 복사**한다. PyTorch 자체 난수는 워커별로 다르게 초기화되지만 numpy 는 그렇지 않다. `worker_init_fn` 에서 `np.random.seed(torch.initial_seed() % 2**32)` 로 워커마다 다른 시드를 준다. torchvision transform 만 쓴다면 영향이 없다.",
+      "difficulty": 3,
+      "lessonId": "pt-dataloader",
+      "tags": ["재현성", "워커"]
+    },
+    {
+      "id": "pt-dt-q08",
+      "type": "mcq",
+      "stem": "`torch.backends.cudnn.benchmark = True` 에 대한 설명으로 옳은 것은?",
+      "choices": [
+        "항상 켜두면 좋다",
+        "입력 크기가 고정일 때 최적 알고리즘을 찾아 캐시해 빨라지지만 결정성을 잃고, 입력 크기가 매번 달라지면 오히려 느려진다",
+        "메모리 사용량을 줄여준다",
+        "결정적 실행을 보장한다"
+      ],
+      "answer": [1],
+      "explanation": "cuDNN 이 여러 알고리즘을 벤치마크해 가장 빠른 것을 캐시한다. **입력 shape 이 고정이면 큰 이득**이지만, 매 배치 크기가 달라지면 매번 다시 탐색해 느려진다. 결정성도 잃으므로 재현 실험에서는 `benchmark=False, deterministic=True` 로 반대로 설정한다.",
+      "difficulty": 3,
+      "lessonId": "pt-dataloader",
+      "tags": ["성능", "재현성"]
+    }
+  ]
+}

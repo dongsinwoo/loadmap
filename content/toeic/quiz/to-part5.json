@@ -1,0 +1,407 @@
+{
+  "chapterId": "to-part5",
+  "items": [
+    {
+      "id": "to-p5-q01",
+      "type": "mcq",
+      "stem": "Part 5 문제를 풀 때 가장 먼저 해야 할 동작은?",
+      "choices": [
+        "문장을 처음부터 끝까지 해석한다",
+        "선택지 4개를 훑어 유형(품사·동사·연결어·어휘)을 먼저 판별한다",
+        "빈칸 뒤 단어의 뜻을 확인한다",
+        "지문의 주제를 파악한다"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "선택지 모양만 봐도 유형이 결정된다. 어근이 같고 어미만 다르면 품사, 같은 동사의 여러 형태면 동사, 뜻이 전부 다르면 어휘 문제다. 어휘 문제를 문법으로 고민하는 것이 최대 시간 낭비다.",
+      "difficulty": 2,
+      "lessonId": "to-part5-strategy",
+      "tags": [
+        "풀이전략"
+      ]
+    },
+    {
+      "id": "to-p5-q02",
+      "type": "mcq",
+      "stem": "The technicians handled the equipment ______ during the inspection.",
+      "choices": [
+        "care",
+        "careful",
+        "carefully",
+        "caring"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "주어(The technicians)·동사(handled)·목적어(the equipment)가 모두 갖춰져 문장이 완전하다. **빈칸을 빼도 완전하면 부사 자리**이므로 carefully 다. 해석 없이 자리만 보고 10 초 안에 처리할 수 있는 전형적 품사 문제다.",
+      "difficulty": 1,
+      "lessonId": "to-part5-strategy",
+      "tags": [
+        "품사"
+      ]
+    },
+    {
+      "id": "to-p5-q03",
+      "type": "mcq",
+      "stem": "The proposal submitted by the interns ______ reviewed by the board next week.",
+      "choices": [
+        "will be",
+        "will",
+        "have been",
+        "were"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "동사 문제는 **수일치 → 태 → 시제** 순으로 소거한다. 주어는 The proposal(단수, submitted~interns 는 수식어구), 빈칸 뒤에 목적어가 없고 by 가 있으니 수동, next week 이므로 미래다. 세 조건을 모두 만족하는 것은 will be 뿐이다.",
+      "difficulty": 3,
+      "lessonId": "to-part5-strategy",
+      "tags": [
+        "동사"
+      ]
+    },
+    {
+      "id": "to-p5-q04",
+      "type": "mcq",
+      "stem": "______ the heavy rain, the outdoor event proceeded as scheduled.",
+      "choices": [
+        "Although",
+        "Despite",
+        "Because",
+        "However"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "연결어 문제는 **빈칸 뒤가 명사구인지 절인지**를 먼저 본다. the heavy rain 은 명사구이므로 전치사 자리다. Although·Because 는 접속사(주어+동사 필요), However 는 접속부사라 쓸 수 없다.",
+      "difficulty": 2,
+      "lessonId": "to-part5-strategy",
+      "tags": [
+        "연결어"
+      ]
+    },
+    {
+      "id": "to-p5-q05",
+      "type": "mcq",
+      "stem": "All employees must submit ______ timesheets by Friday afternoon.",
+      "choices": [
+        "they",
+        "them",
+        "their",
+        "theirs"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "빈칸 뒤에 명사(timesheets)가 있으므로 **소유격** 자리다. 대명사 문제는 해석이 아니라 자리로 결정된다: 명사 앞=소유격, 동사·전치사 뒤=목적격, 동사 앞=주격, 뒤에 명사 없이 단독=소유대명사(theirs).",
+      "difficulty": 1,
+      "lessonId": "to-part5-strategy",
+      "tags": [
+        "대명사"
+      ]
+    },
+    {
+      "id": "to-p5-q06",
+      "type": "mcq",
+      "stem": "선택지가 `implement / postpone / distribute / require` 처럼 뜻이 모두 다른 동사일 때의 올바른 대응은?",
+      "choices": [
+        "문법 구조를 정밀하게 분석한다",
+        "어휘 문제이므로 목적어와의 짝(콜로케이션)으로 판단하고, 모르면 즉시 찍고 넘어간다",
+        "네 단어를 모두 대입해 해석해 본다",
+        "시제 단서를 찾는다"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "문법적으로는 넷 다 들어갈 수 있으므로 구조 분석은 소용없다. 아는 문제면 5 초, 모르는 문제면 아무리 봐도 안 풀린다. Part 5 어휘 문제는 '알거나 모르거나'이며 시간을 쓰면 손해다.",
+      "difficulty": 3,
+      "lessonId": "to-part5-strategy",
+      "tags": [
+        "어휘"
+      ]
+    },
+    {
+      "id": "to-p5-q07",
+      "type": "mcq",
+      "stem": "Part 5 에서 주어를 찾을 때 'The report (including all financial data) was submitted' 처럼 괄호로 묶어 지우는 연습을 하는 이유는?",
+      "choices": [
+        "해석 속도를 높이기 위해",
+        "주어와 동사 사이의 수식어구가 수일치 판단을 방해하기 때문에 이를 제거하면 진짜 주어(The report, 단수)가 드러나기 때문",
+        "수식어구가 오답 선택지이기 때문",
+        "문장 구조가 복잡해 보이게 만들려는 함정이기 때문"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "출제자는 일부러 주어와 동사 사이에 전치사구·분사구를 넣어 가까운 명사(data, 복수)에 수를 맞추게 유도한다. 괄호로 지우는 습관 하나가 수일치 문제 정답률을 크게 올린다.",
+      "difficulty": 3,
+      "lessonId": "to-part5-strategy",
+      "tags": [
+        "수일치"
+      ]
+    },
+    {
+      "id": "to-p5-q08",
+      "type": "multi",
+      "stem": "Part 5 를 10~12 분 안에 끝내기 위한 습관으로 적절한 것을 **모두** 고르시오.",
+      "choices": [
+        "선택지를 먼저 보고 유형을 분류한다",
+        "품사 문제는 빈칸 앞뒤 2단어만 보고 문장 전체를 읽지 않는다",
+        "20초 안에 답이 안 보이면 표시하고 넘어간다",
+        "모든 문장을 정확히 해석한 뒤 답을 고른다"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "30 문항을 12 분에 풀려면 문항당 20~25 초다. 전부 해석하면 물리적으로 불가능하며, Part 5 전체의 약 40% 를 차지하는 품사 문제는 해석 없이 자리만으로 풀리도록 설계되어 있다.",
+      "difficulty": 2,
+      "lessonId": "to-part5-strategy",
+      "tags": [
+        "풀이전략"
+      ]
+    },
+    {
+      "id": "to-p5x-01",
+      "type": "mcq",
+      "stem": "The new inventory system allows warehouse staff to track shipments more ______.",
+      "choices": [
+        "efficient",
+        "efficiency",
+        "efficiently",
+        "efficiencies"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "문장이 이미 완전하므로 부사 자리다. 품사 문제는 빈칸 앞뒤 2단어만 보고 10초 안에 처리한다.",
+      "difficulty": 1,
+      "lessonId": "to-part5-drill",
+      "tags": [
+        "품사"
+      ]
+    },
+    {
+      "id": "to-p5x-02",
+      "type": "mcq",
+      "stem": "All candidates must provide ______ of their academic credentials.",
+      "choices": [
+        "verify",
+        "verified",
+        "verification",
+        "verifiable"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "타동사 provide 의 목적어 자리이므로 명사가 온다. 뒤의 of 전치사구가 명사를 수식한다.",
+      "difficulty": 2,
+      "lessonId": "to-part5-drill",
+      "tags": [
+        "품사"
+      ]
+    },
+    {
+      "id": "to-p5x-03",
+      "type": "mcq",
+      "stem": "The auditor conducted a ______ review of the quarterly statements.",
+      "choices": [
+        "thorough",
+        "thoroughly",
+        "thoroughness",
+        "more thoroughly"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "관사 a 와 명사 review 사이는 100% 형용사 자리다.",
+      "difficulty": 1,
+      "lessonId": "to-part5-drill",
+      "tags": [
+        "품사"
+      ]
+    },
+    {
+      "id": "to-p5x-04",
+      "type": "mcq",
+      "stem": "Since the merger ______ in 2021, the firm has opened five new branches.",
+      "choices": [
+        "completes",
+        "completed",
+        "was completed",
+        "will complete"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "merger 는 스스로 완료할 수 없고 뒤에 목적어가 없으므로 수동, 시점이 2021 이므로 과거다.",
+      "difficulty": 3,
+      "lessonId": "to-part5-drill",
+      "tags": [
+        "동사"
+      ]
+    },
+    {
+      "id": "to-p5x-05",
+      "type": "mcq",
+      "stem": "The board ______ the revised budget at next week's meeting.",
+      "choices": [
+        "discussed",
+        "will discuss",
+        "has discussed",
+        "discussing"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "next week 이라는 미래 시간 표현이 시제를 결정한다. 해석보다 시간 표현을 먼저 찾는다.",
+      "difficulty": 1,
+      "lessonId": "to-part5-drill",
+      "tags": [
+        "시제"
+      ]
+    },
+    {
+      "id": "to-p5x-06",
+      "type": "mcq",
+      "stem": "Please note that discuss ______ the issue with the client is scheduled for Monday. 이 문장에서 어색한 부분을 고르면?",
+      "choices": [
+        "discuss 뒤에 about 이 없는 것",
+        "discuss 는 타동사라 전치사가 필요 없다는 점(문장은 정상)",
+        "client 앞의 the",
+        "Monday 앞의 for"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "discuss·attend·contact·approach·reach·mention 은 타동사여서 전치사를 붙이지 않는다. 시험에서는 about 을 붙인 선지가 함정으로 나온다.",
+      "difficulty": 3,
+      "lessonId": "to-part5-drill",
+      "tags": [
+        "동사"
+      ]
+    },
+    {
+      "id": "to-p5x-07",
+      "type": "mcq",
+      "stem": "Employees who work overtime are ______ to additional compensation.",
+      "choices": [
+        "entitled",
+        "entitle",
+        "entitling",
+        "entitlement"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "be entitled to(~할 자격이 있다)가 고정 표현이다. 짝 표현은 해석 없이 즉답한다.",
+      "difficulty": 3,
+      "lessonId": "to-part5-drill",
+      "tags": [
+        "어휘"
+      ]
+    },
+    {
+      "id": "to-p5x-08",
+      "type": "mcq",
+      "stem": "______ the survey results, most customers prefer online booking.",
+      "choices": [
+        "According to",
+        "Because",
+        "Although",
+        "Therefore"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "뒤가 명사구이므로 전치사구 According to 가 답이다. Because·Although 는 절, Therefore 는 문장 연결에 쓴다.",
+      "difficulty": 2,
+      "lessonId": "to-part5-drill",
+      "tags": [
+        "연결어"
+      ]
+    },
+    {
+      "id": "to-p5x-09",
+      "type": "mcq",
+      "stem": "Part 5 에서 한 문항에 25초 이상 걸릴 때 올바른 행동은?",
+      "choices": [
+        "끝까지 푼다",
+        "일단 찍고 표시한 뒤 넘어간다",
+        "앞 문제를 다시 본다",
+        "해석을 처음부터 다시 한다"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Part 5 한 문항을 1분 붙잡으면 Part 7 지문 하나(3~4문항)를 잃는다. 배점은 같다.",
+      "difficulty": 1,
+      "lessonId": "to-part5-drill",
+      "tags": [
+        "시간관리"
+      ]
+    },
+    {
+      "id": "to-p5x-10",
+      "type": "mcq",
+      "stem": "The department has been operating ______ since the branch manager resigned.",
+      "choices": [
+        "short-staffed",
+        "short-staff",
+        "shortly staffed",
+        "staff shortage"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "be/operate + 형용사 보어 자리다. short-staffed(인력이 부족한)는 understaffed 로 패러프레이징된다.",
+      "difficulty": 4,
+      "lessonId": "to-part5-drill",
+      "tags": [
+        "어휘"
+      ]
+    },
+    {
+      "id": "to-p5x-11",
+      "type": "mcq",
+      "stem": "Neither the supervisor nor the technicians ______ available this afternoon.",
+      "choices": [
+        "is",
+        "are",
+        "was",
+        "has been"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "neither A nor B 는 가까운 주어(technicians, 복수)에 동사를 일치시킨다. either A or B, not only A but also B 도 같다.",
+      "difficulty": 4,
+      "lessonId": "to-part5-drill",
+      "tags": [
+        "수일치"
+      ]
+    },
+    {
+      "id": "to-p5x-12",
+      "type": "mcq",
+      "stem": "The training materials will be distributed ______ the session begins.",
+      "choices": [
+        "before",
+        "prior",
+        "in advance",
+        "ahead"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "뒤에 주어+동사가 오므로 접속사 before 가 답이다. prior to·in advance of 는 뒤에 명사가 와야 한다.",
+      "difficulty": 3,
+      "lessonId": "to-part5-drill",
+      "tags": [
+        "연결어"
+      ]
+    }
+  ]
+}

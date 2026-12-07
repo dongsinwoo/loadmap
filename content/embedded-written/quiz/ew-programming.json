@@ -1,0 +1,122 @@
+{
+  "chapterId": "ew-programming",
+  "items": [
+    {
+      "id": "ew-pr-q01",
+      "type": "mcq",
+      "stem": "`const int *p;` 와 `int * const p;` 의 차이는?",
+      "choices": [
+        "둘 다 같은 의미다",
+        "앞은 가리키는 값을 바꿀 수 없고, 뒤는 포인터 자체(가리키는 대상)를 바꿀 수 없다",
+        "앞은 포인터를 바꿀 수 없고, 뒤는 값을 바꿀 수 없다",
+        "뒤는 문법 오류다"
+      ],
+      "answer": [1],
+      "explanation": "const 가 * 보다 왼쪽이면 값이 고정, 오른쪽이면 포인터가 고정된다고 기억하면 쉽다. 하드웨어 레지스터 포인터처럼 주소는 고정이고 값은 바뀌는 경우 `volatile int * const` 형태를 쓴다.",
+      "difficulty": 3,
+      "lessonId": "ew-programming",
+      "tags": ["포인터"]
+    },
+    {
+      "id": "ew-pr-q02",
+      "type": "mcq",
+      "stem": "함수 안에서 선언한 `static int cnt = 0;` 의 동작으로 옳은 것은?",
+      "choices": [
+        "함수를 호출할 때마다 0 으로 초기화된다",
+        "처음 한 번만 초기화되고 함수가 끝나도 값이 유지된다",
+        "다른 함수에서도 접근할 수 있다",
+        "스택에 저장된다"
+      ],
+      "answer": [1],
+      "explanation": "지역 변수처럼 그 함수 안에서만 보이지만 저장 위치는 스택이 아니라 .data/.bss 영역이라 값이 유지된다. 전역 변수나 함수 앞의 static 은 '이 파일 안에서만 보이게' 하는 전혀 다른 의미다.",
+      "difficulty": 2,
+      "lessonId": "ew-programming",
+      "tags": ["static"]
+    },
+    {
+      "id": "ew-pr-q03",
+      "type": "mcq",
+      "stem": "`void f(int arr[])` 안에서 `sizeof(arr)` 가 배열 전체 크기가 아닌 이유는?",
+      "choices": [
+        "컴파일러 버그다",
+        "함수 매개변수의 배열은 포인터로 변환되므로 포인터 크기(4 또는 8 바이트)가 나오기 때문",
+        "arr 이 초기화되지 않아서",
+        "int 배열만 그렇다"
+      ],
+      "answer": [1],
+      "explanation": "그래서 배열을 함수에 넘길 때는 길이를 별도 인자로 함께 전달해야 한다. 이를 모르면 버퍼 크기 계산이 조용히 틀어져 오버플로가 발생한다.",
+      "difficulty": 3,
+      "lessonId": "ew-programming",
+      "tags": ["배열"]
+    },
+    {
+      "id": "ew-pr-q04",
+      "type": "mcq",
+      "stem": "초기화하지 않은 **지역 변수**의 값은?",
+      "choices": [
+        "항상 0 이다",
+        "쓰레기 값(직전에 그 스택 자리에 있던 값)이라 실행할 때마다 다를 수 있다",
+        "NULL 이다",
+        "컴파일 오류가 난다"
+      ],
+      "answer": [1],
+      "explanation": "0 으로 초기화되는 것은 .bss 에 들어가는 전역·static 변수뿐이다. 지역 변수는 스택에 잡히므로 이전 값이 그대로 남아 있으며, 이는 간헐적 오작동의 대표적 원인이다.",
+      "difficulty": 2,
+      "lessonId": "ew-programming",
+      "tags": ["메모리"]
+    },
+    {
+      "id": "ew-pr-q05",
+      "type": "short",
+      "stem": "레지스터 REG 의 3 번 비트를 1 로 설정(세트)하는 C 표현식을 쓰시오.",
+      "answer": ["REG |= (1 << 3)", "REG |= (1U << 3)", "REG = REG | (1 << 3)", "REG |= 0x08", "REG |= (1<<3)"],
+      "explanation": "OR 는 1 을 넣고, AND ~ 는 0 을 남기며, XOR 는 뒤집는다고 기억한다. 클리어는 `REG &= ~(1<<3)`, 토글은 `REG ^= (1<<3)`, 검사는 `REG & (1<<3)` 이다.",
+      "difficulty": 1,
+      "lessonId": "ew-programming",
+      "tags": ["비트연산"]
+    },
+    {
+      "id": "ew-pr-q06",
+      "type": "mcq",
+      "stem": "ISR 에서 값을 바꾸는 전역 플래그에 volatile 을 붙이지 않으면 생기는 문제는?",
+      "choices": [
+        "컴파일 오류가 발생한다",
+        "컴파일러가 루프 안에서 값이 변하지 않는다고 판단해 레지스터에 캐싱하므로, ISR 이 메모리를 바꿔도 반영되지 않아 무한루프에 빠질 수 있다",
+        "값이 0 으로 초기화된다",
+        "인터럽트가 발생하지 않는다"
+      ],
+      "answer": [1],
+      "explanation": "디버그 빌드에서는 되고 최적화를 켜면 실패하는 전형적 증상이다. volatile 은 '매번 메모리에서 다시 읽어라'는 지시이며, 원자성까지 보장하지는 않는다는 점도 함께 기억해야 한다.",
+      "difficulty": 3,
+      "lessonId": "ew-programming",
+      "tags": ["volatile"]
+    },
+    {
+      "id": "ew-pr-q07",
+      "type": "numeric",
+      "stem": "4 바이트 정렬 환경에서 `struct { char c; int i; char c2; };` 의 sizeof 값은? (바이트)",
+      "answer": { "value": 12, "tol": 0.5 },
+      "explanation": "c(1)+패딩(3)+i(4)+c2(1)+꼬리 패딩(3)=12 다. `struct { int i; char c; char c2; }` 처럼 큰 멤버를 앞에 두면 8 바이트로 줄어든다. 메모리가 부족한 임베디드에서 의미 있는 최적화다.",
+      "difficulty": 4,
+      "lessonId": "ew-programming",
+      "tags": ["구조체"],
+      "hint": "각 멤버는 자기 크기의 배수 주소에 정렬됩니다."
+    },
+    {
+      "id": "ew-pr-q08",
+      "type": "mcq",
+      "stem": "`uint8_t a = 200, b = 100;` 일 때 `if (a + b > 255)` 의 결과는?",
+      "choices": [
+        "거짓 — 8 비트라 오버플로되어 44 가 되므로",
+        "참 — 연산 시 int 로 정수 승격되어 300 으로 계산되므로",
+        "컴파일 오류",
+        "구현에 따라 다르다"
+      ],
+      "answer": [1],
+      "explanation": "C 는 int 보다 작은 타입을 연산 전에 int 로 승격시킨다. 결과를 uint8_t 변수에 담으면 그때 잘려서 44 가 되지만, 비교식 안에서는 300 그대로다. 매우 자주 나오는 함정이다.",
+      "difficulty": 4,
+      "lessonId": "ew-programming",
+      "tags": ["정수승격"]
+    }
+  ]
+}

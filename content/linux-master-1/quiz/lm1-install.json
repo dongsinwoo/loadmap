@@ -1,0 +1,368 @@
+{
+  "chapterId": "lm1-install",
+  "items": [
+    {
+      "id": "lm1-in-q01",
+      "type": "order",
+      "stem": "리눅스 시스템의 부팅 과정을 순서대로 나열하시오.",
+      "choices": [
+        "BIOS/UEFI 의 POST 및 부팅 장치 선택",
+        "부트로더(GRUB2)가 커널과 initramfs 를 메모리에 적재",
+        "커널 초기화 후 루트 파일시스템 마운트",
+        "systemd(PID 1) 실행 및 기본 타깃의 유닛 시작"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "initramfs 는 루트가 LVM·RAID·암호화 위에 있을 때 필요한 모듈을 담은 임시 루트다. 이것 없이는 커널이 진짜 루트를 마운트하지 못한다.",
+      "difficulty": 2,
+      "lessonId": "lm1-install",
+      "tags": [
+        "부팅"
+      ]
+    },
+    {
+      "id": "lm1-in-q02",
+      "type": "mcq",
+      "stem": "MBR 파티션 방식의 제약으로 옳은 것은?",
+      "choices": [
+        "디스크 크기 2TB 까지, 주 파티션 최대 4 개",
+        "디스크 크기 무제한, 파티션 128 개",
+        "UEFI 에서만 사용 가능",
+        "논리 파티션을 만들 수 없다"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "MBR 은 32 비트 LBA 를 써서 2TB 가 한계다. 주 4 개 또는 주 3 개 + 확장 1 개로 구성하며, 확장 안에 논리 파티션(5 번부터)을 만든다. 대용량·UEFI 환경은 GPT 를 쓴다.",
+      "difficulty": 2,
+      "lessonId": "lm1-install",
+      "tags": [
+        "파티션"
+      ]
+    },
+    {
+      "id": "lm1-in-q03",
+      "type": "mcq",
+      "stem": "GRUB2 설정을 변경하는 올바른 절차는?",
+      "choices": [
+        "/boot/grub2/grub.cfg 를 직접 편집한다",
+        "/etc/default/grub 를 편집한 뒤 grub2-mkconfig(또는 update-grub)로 grub.cfg 를 재생성한다",
+        "/etc/grub.conf 를 편집하고 재부팅한다",
+        "systemctl reload grub 을 실행한다"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "grub.cfg 는 자동 생성 파일이라 커널 업데이트 시 덮어써진다. 사용자 설정은 /etc/default/grub 와 /etc/grub.d/ 스크립트에 두고 재생성하는 것이 정석이다.",
+      "difficulty": 2,
+      "lessonId": "lm1-install",
+      "tags": [
+        "GRUB"
+      ]
+    },
+    {
+      "id": "lm1-in-q04",
+      "type": "mcq",
+      "stem": "SysV 런레벨 3 에 대응하는 systemd 타깃은?",
+      "choices": [
+        "graphical.target",
+        "multi-user.target",
+        "rescue.target",
+        "basic.target"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "3 = multi-user.target(텍스트 다중 사용자), 5 = graphical.target(GUI), 1 = rescue.target(단일 사용자)이다. `systemctl get-default` 로 현재 기본 타깃을 확인한다.",
+      "difficulty": 1,
+      "lessonId": "lm1-install",
+      "tags": [
+        "systemd"
+      ]
+    },
+    {
+      "id": "lm1-in-q05",
+      "type": "mcq",
+      "stem": "systemd 유닛 파일을 직접 수정하거나 새로 만들 때 배치해야 할 디렉터리와 이후 필요한 조치는?",
+      "choices": [
+        "/usr/lib/systemd/system 에 두고 재부팅",
+        "/etc/systemd/system 에 두고 systemctl daemon-reload 실행",
+        "/run/systemd/system 에 두고 systemctl restart",
+        "/etc/init.d 에 두고 chkconfig 실행"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "/usr/lib/systemd/system 은 패키지가 관리하는 영역이라 업데이트 시 덮어써진다. 관리자 정의는 /etc/systemd/system 이 최우선이며, 변경 후 daemon-reload 로 systemd 가 유닛을 다시 읽게 해야 한다.",
+      "difficulty": 3,
+      "lessonId": "lm1-install",
+      "tags": [
+        "systemd"
+      ]
+    },
+    {
+      "id": "lm1-in-q06",
+      "type": "mcq",
+      "stem": "`systemctl mask sshd` 와 `systemctl disable sshd` 의 차이는?",
+      "choices": [
+        "차이가 없다",
+        "disable 은 자동 시작만 막고 수동 start 는 가능하지만, mask 는 /dev/null 로 심볼릭 링크해 수동 시작이나 다른 유닛에 의한 시작까지 완전히 차단한다",
+        "mask 는 서비스를 삭제한다",
+        "disable 이 더 강한 차단이다"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "의존성으로 자동 기동되는 서비스를 확실히 막아야 할 때 mask 를 쓴다. 해제는 unmask 다. 실무·실기에서 자주 요구되는 구분이다.",
+      "difficulty": 3,
+      "lessonId": "lm1-install",
+      "tags": [
+        "systemd"
+      ]
+    },
+    {
+      "id": "lm1-in-q07",
+      "type": "mcq",
+      "stem": "root 암호를 분실했을 때의 복구 절차로 올바른 것은?",
+      "choices": [
+        "단일 사용자 모드로 부팅해 passwd 를 실행하고, SELinux 사용 시 /.autorelabel 을 생성한다",
+        "다른 계정으로 로그인해 /etc/shadow 를 삭제한다",
+        "GRUB 암호를 재설정한다",
+        "복구가 불가능하므로 재설치한다"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "GRUB 메뉴에서 e 를 눌러 커널 파라미터에 rd.break 나 init=/bin/bash 를 추가한다. chroot 후 passwd 로 변경하며, SELinux 환경에서 /.autorelabel 을 만들지 않으면 재부팅 후 로그인이 안 되는 함정이 있다.",
+      "difficulty": 3,
+      "lessonId": "lm1-install",
+      "tags": [
+        "복구"
+      ]
+    },
+    {
+      "id": "lm1-in-q08",
+      "type": "mcq",
+      "stem": "journalctl 로그가 재부팅 후 사라지는 이유와 해결 방법은?",
+      "choices": [
+        "로그 파일이 손상되어서 — fsck 실행",
+        "기본 저장 위치가 휘발성인 /run/log/journal 이기 때문 — /var/log/journal 디렉터리를 생성하거나 Storage=persistent 로 설정",
+        "logrotate 가 삭제해서 — logrotate 비활성화",
+        "SELinux 정책 때문 — 정책 수정"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "systemd-journald 는 /var/log/journal 이 존재하면 자동으로 영구 저장으로 전환한다. `journalctl --disk-usage` 로 사용량을, `--vacuum-size` 로 정리를 수행한다.",
+      "difficulty": 3,
+      "lessonId": "lm1-install",
+      "tags": [
+        "로그"
+      ]
+    },
+    {
+      "id": "lm1x-is-01",
+      "type": "mcq",
+      "stem": "BIOS 방식 부팅에서 부트로더 1단계가 저장되는 위치는?",
+      "choices": [
+        "/boot 파티션",
+        "MBR(첫 섹터 512바이트)",
+        "스왑 영역",
+        "GPT 헤더"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "MBR 의 첫 446바이트에 부트 코드, 이어 64바이트 파티션 테이블, 마지막 2바이트가 시그니처(0x55AA)다. UEFI 는 대신 EFI 시스템 파티션(ESP)의 .efi 파일을 사용한다.",
+      "difficulty": 2,
+      "lessonId": "lm1-install",
+      "tags": [
+        "부팅"
+      ]
+    },
+    {
+      "id": "lm1x-is-02",
+      "type": "mcq",
+      "stem": "MBR 파티션 방식의 제약으로 옳은 것은?",
+      "choices": [
+        "최대 4개의 주 파티션, 2TB 한계",
+        "파티션 개수 무제한",
+        "4TB 까지 지원",
+        "GPT 보다 백업 헤더가 많다"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "MBR 은 주 파티션 4개(확장 파티션으로 논리 파티션 확장 가능)와 2TB 제한이 있다. GPT 는 128개 파티션과 2TB 초과를 지원한다.",
+      "difficulty": 2,
+      "lessonId": "lm1-install",
+      "tags": [
+        "파티션"
+      ]
+    },
+    {
+      "id": "lm1x-is-03",
+      "type": "mcq",
+      "stem": "GRUB2 설정을 수정한 뒤 반드시 실행해야 하는 명령은?",
+      "choices": [
+        "grub2-install",
+        "grub2-mkconfig -o /boot/grub2/grub.cfg",
+        "update-grub2 --reset",
+        "systemctl restart grub"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "/etc/default/grub 이나 /etc/grub.d/ 를 고친 뒤 grub2-mkconfig(데비안 계열은 update-grub)로 grub.cfg 를 재생성해야 반영된다.",
+      "difficulty": 2,
+      "lessonId": "lm1-install",
+      "tags": [
+        "GRUB"
+      ]
+    },
+    {
+      "id": "lm1x-is-04",
+      "type": "mcq",
+      "stem": "root 비밀번호를 분실했을 때 가장 적절한 복구 방법은?",
+      "choices": [
+        "GRUB 편집 화면에서 커널 인자에 rd.break 또는 init=/bin/bash 를 주어 부팅 후 변경",
+        "BIOS 를 초기화한다",
+        "/etc/passwd 를 원격에서 수정한다",
+        "재설치 외에 방법이 없다"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "GRUB 부팅 항목을 편집해 단일 사용자·응급 셸로 진입한 뒤 passwd 로 변경한다. 그래서 GRUB 자체에 비밀번호를 걸어야 물리 보안이 확보된다.",
+      "difficulty": 3,
+      "lessonId": "lm1-install",
+      "tags": [
+        "복구"
+      ]
+    },
+    {
+      "id": "lm1x-is-05",
+      "type": "mcq",
+      "stem": "리눅스 설치 시 스왑 크기 결정에 대한 일반적 권고로 옳은 것은?",
+      "choices": [
+        "항상 물리 메모리의 10배",
+        "메모리가 클수록 비례해서 무조건 커야 한다",
+        "메모리 크기와 하이버네이션 사용 여부를 고려해 결정한다",
+        "스왑은 필요 없다"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "과거 '메모리의 2배' 관행이 있었으나 현재는 메모리 크기와 절전(하이버네이션) 사용 여부에 따라 정한다. 하이버네이션을 쓰면 메모리 이상이 필요하다.",
+      "difficulty": 2,
+      "lessonId": "lm1-install",
+      "tags": [
+        "설치"
+      ]
+    },
+    {
+      "id": "lm1x-is-06",
+      "type": "mcq",
+      "stem": "systemd 유닛 확장자와 역할이 잘못 짝지어진 것은?",
+      "choices": [
+        ".service — 데몬",
+        ".target — 유닛 묶음",
+        ".mount — 마운트 지점",
+        ".timer — 커널 모듈"
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": ".timer 는 cron 을 대체하는 스케줄 유닛이다. 커널 모듈은 유닛이 아니다.",
+      "difficulty": 2,
+      "lessonId": "lm1-systemd",
+      "tags": [
+        "systemd"
+      ]
+    },
+    {
+      "id": "lm1x-is-07",
+      "type": "mcq",
+      "stem": "'systemctl mask sshd' 의 효과로 옳은 것은?",
+      "choices": [
+        "부팅 시 자동 시작만 해제된다",
+        "수동 start 도 불가능해진다",
+        "즉시 서비스가 재시작된다",
+        "설정 파일이 삭제된다"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "mask 는 유닛을 /dev/null 로 심볼릭 링크해 어떤 방법으로도 시작할 수 없게 만든다. disable 은 자동 시작만 해제한다.",
+      "difficulty": 3,
+      "lessonId": "lm1-systemd",
+      "tags": [
+        "systemd"
+      ]
+    },
+    {
+      "id": "lm1x-is-08",
+      "type": "mcq",
+      "stem": "런레벨 3에 해당하는 systemd 타깃은?",
+      "choices": [
+        "graphical.target",
+        "multi-user.target",
+        "rescue.target",
+        "emergency.target"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "런레벨 2·3·4 는 multi-user.target, 5 는 graphical.target, 1 은 rescue.target 이다.",
+      "difficulty": 1,
+      "lessonId": "lm1-systemd",
+      "tags": [
+        "런레벨"
+      ]
+    },
+    {
+      "id": "lm1x-is-09",
+      "type": "mcq",
+      "stem": "유닛 파일을 수정한 뒤 변경 사항을 systemd 에 반영하는 명령은?",
+      "choices": [
+        "systemctl restart <unit>",
+        "systemctl daemon-reload",
+        "systemctl reset-failed",
+        "systemd-analyze"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "daemon-reload 로 유닛 정의를 다시 읽은 뒤에 restart 해야 한다.",
+      "difficulty": 2,
+      "lessonId": "lm1-systemd",
+      "tags": [
+        "systemd"
+      ]
+    },
+    {
+      "id": "lm1x-is-10",
+      "type": "mcq",
+      "stem": "journald 로그를 재부팅 후에도 보존하려면?",
+      "choices": [
+        "journalctl --flush 를 매번 실행",
+        "/etc/systemd/journald.conf 에서 Storage=persistent 로 설정",
+        "rsyslog 를 비활성화",
+        "저장이 불가능하다"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "기본 Storage=auto 는 /var/log/journal 이 있을 때만 영구 저장한다. persistent 로 지정하고 디렉터리를 만들면 재부팅 후에도 남는다.",
+      "difficulty": 3,
+      "lessonId": "lm1-systemd",
+      "tags": [
+        "journalctl"
+      ]
+    }
+  ]
+}

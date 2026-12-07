@@ -1,0 +1,141 @@
+{
+  "chapterId": "ae-perf",
+  "items": [
+    {
+      "id": "ae-pf-q01",
+      "type": "mcq",
+      "stem": "10만 건 필터링이 몇 시간째 안 끝난다.\n\n```python\nvalid_ids = [1, 5, 9, ...]          # 리스트, 10만 개\nfiltered = [r for r in rows if r[\"id\"] in valid_ids]\n```\n\n가장 효과적인 수정은?",
+      "choices": [
+        "멀티프로세싱으로 병렬화",
+        "`valid_ids = set(valid_ids)` — 리스트 `in` 은 O(N), set 은 O(1)",
+        "리스트 컴프리헨션을 for 문으로 변경",
+        "numpy 배열로 변환"
+      ],
+      "answer": [1],
+      "explanation": "리스트에 `in` 을 쓰면 $O(N \\times M)$ = 100억 번 비교다. `set` 으로 바꾸면 $O(N)$ 으로 끝난다. **실무에서 \"왜 이렇게 느리지?\"의 1순위 원인이 이것이다** — 코드는 똑같이 생겼는데 자료구조 하나 차이로 몇 시간과 몇 초가 갈린다. 병렬화는 이걸 고친 뒤에 고민할 일이다.",
+      "difficulty": 1,
+      "lessonId": "ae-python-perf",
+      "tags": ["자료구조"]
+    },
+    {
+      "id": "ae-pf-q02",
+      "type": "order",
+      "stem": "느린 데이터 처리 코드를 개선하는 순서를 비용 대비 효과 순으로 배열하세요.",
+      "choices": [
+        "프로파일링으로 병목 특정",
+        "자료구조 교체 (list→set, 딕셔너리 인덱싱)",
+        "벡터화 (apply 제거)",
+        "캐싱",
+        "멀티프로세싱"
+      ],
+      "answer": [0, 1, 2, 3, 4],
+      "explanation": "**직감은 거의 항상 틀린다** — \"이 반복문이 느릴 것 같다\"고 생각한 곳이 전체의 2%이고 무심코 쓴 `df.apply` 한 줄이 90%인 경우가 흔하다. 병렬화부터 시작하는 사람이 많은데, 코드를 복잡하게 만들고 디버깅을 어렵게 하면서 2번으로 100배를 얻을 수 있는 상황이 흔하다.",
+      "difficulty": 2,
+      "lessonId": "ae-python-perf",
+      "tags": ["최적화순서"]
+    },
+    {
+      "id": "ae-pf-q03",
+      "type": "mcq",
+      "stem": "판다스에서 다음 세 가지의 속도 순서(느린 것부터)로 옳은 것은?",
+      "choices": [
+        "벡터화 < apply < iterrows",
+        "iterrows < apply < 벡터화 (iterrows 가 가장 느림)",
+        "apply < iterrows < 벡터화",
+        "셋 다 비슷하다"
+      ],
+      "answer": [1],
+      "explanation": "$\\texttt{iterrows} \\lll \\texttt{apply} \\ll \\texttt{벡터화}$. `iterrows` 는 행마다 Series 객체를 새로 만들어 최악이다. **`apply(axis=1)` 은 판다스를 쓰면서 판다스를 안 쓰는 것**이다. 조건 분기는 `np.where`/`np.select`, 문자열은 `.str` 접근자, 매핑은 `.map(dict)` 로 벡터화한다.",
+      "difficulty": 2,
+      "lessonId": "ae-python-perf",
+      "tags": ["판다스"]
+    },
+    {
+      "id": "ae-pf-q04",
+      "type": "multi",
+      "stem": "큰 CSV 를 다룰 때 메모리와 I/O 를 줄이는 방법을 모두 고르세요.",
+      "choices": [
+        "`usecols` 로 필요한 컬럼만 읽기",
+        "카디널리티 낮은 문자열 컬럼을 `category` dtype 으로",
+        "`chunksize` 로 나눠 읽기",
+        "중간 산출물을 Parquet 으로 저장",
+        "`float64` 를 그대로 유지"
+      ],
+      "answer": [0, 1, 2, 3],
+      "explanation": "**`usecols` 가 가장 싼 최적화다** — 30개 컬럼 중 4개만 쓰는데 전부 읽는 코드가 흔하다. `category` dtype 은 반복되는 문자열에서 메모리를 10분의 1로 줄이는 경우가 있고, 메모리가 줄면 캐시 효율이 올라 **속도도 함께** 빨라진다. 수치형은 `downcast` 로 int64→int8/16 이 가능하다.",
+      "difficulty": 2,
+      "lessonId": "ae-python-perf",
+      "tags": ["메모리"]
+    },
+    {
+      "id": "ae-pf-q05",
+      "type": "mcq",
+      "stem": "다음 두 줄의 차이는?\n\n```python\nif any(expensive(x) for x in items): ...      # A\nif any([expensive(x) for x in items]): ...    # B\n```",
+      "choices": [
+        "동일하다",
+        "A 는 첫 True 에서 멈추지만 B 는 리스트를 먼저 전부 만들어 모든 원소를 계산한다",
+        "B 가 더 빠르다",
+        "A 는 문법 오류다"
+      ],
+      "answer": [1],
+      "explanation": "**대괄호 하나 차이로 조기 종료가 사라진다.** 제너레이터 표현식은 `any` 가 첫 `True` 를 만나면 즉시 멈추지만, 리스트 컴프리헨션은 `any` 에 넘기기 **전에** 전부 계산한다. `expensive` 가 무거우면 수백 배 차이가 난다. `all`, `next`, `sum` 에도 같은 원리가 적용된다.",
+      "difficulty": 3,
+      "lessonId": "ae-python-perf",
+      "tags": ["조기종료"]
+    },
+    {
+      "id": "ae-pf-q06",
+      "type": "mcq",
+      "stem": "판다스 데이터프레임 연산을 `ProcessPoolExecutor` 로 병렬화했더니 오히려 느려졌다. 이유는?",
+      "choices": [
+        "워커 수가 부족해서",
+        "판다스는 이미 C 레벨에서 최적화되어 있고, 프로세스 간 데이터가 피클로 복사되는 비용이 더 크다",
+        "GIL 때문에",
+        "메모리가 부족해서"
+      ],
+      "answer": [1],
+      "explanation": "프로세스 풀은 **인자와 반환값을 피클로 직렬화·복사**한다. 큰 데이터프레임을 넘기면 직렬화가 계산보다 비싸다. 병렬화가 효과를 보는 것은 **순수 파이썬 CPU 작업**(프로세스)이나 **I/O 대기**(스레드)다. numpy·판다스 연산에 멀티프로세싱을 씌우는 것은 대개 손해다.",
+      "difficulty": 3,
+      "lessonId": "ae-python-perf",
+      "tags": ["병렬"]
+    },
+    {
+      "id": "ae-pf-q07",
+      "type": "mcq",
+      "stem": "`@lru_cache` 를 쓸 때 반드시 지켜야 할 것은?",
+      "choices": [
+        "항상 `maxsize=None` 으로 둔다",
+        "`maxsize` 를 지정하고, 로직을 바꾸면 무효화되도록 캐시 키에 버전을 포함한다",
+        "전역 변수에만 쓴다",
+        "반환값을 리스트로 만든다"
+      ],
+      "answer": [1],
+      "explanation": "`maxsize=None` 은 **무한히 자라 메모리 누수**가 된다. 디스크 캐시라면 **키에 로직 버전을 넣는 것**이 중요하다 — 전처리를 바꿨는데 옛 캐시를 읽어 며칠을 헤매는 사고가 흔하다(`key = f\"v3:{data_hash}:{params}\"`). 가변 객체를 반환하면 호출자가 수정해 캐시가 오염되는 것도 주의한다.",
+      "difficulty": 2,
+      "lessonId": "ae-python-perf",
+      "tags": ["캐싱"]
+    },
+    {
+      "id": "ae-pf-q08",
+      "type": "code",
+      "lang": "python",
+      "entry": "dedupe",
+      "stem": "### 순서를 유지하는 중복 제거\n\n리스트에서 중복을 제거하되 **첫 등장 순서를 유지**하는 함수를 구현하시오.\n\n```python\ndedupe([3, 1, 3, 2, 1])   # → [3, 1, 2]\n```\n\n제약:\n- **$O(N)$** 이어야 한다 (`if x not in result` 는 $O(N^2)$ 이므로 금지)\n- `list(set(seq))` 는 순서를 잃으므로 안 된다\n- 원소는 해시 가능하다고 가정한다",
+      "starter": "def dedupe(seq):\n    seen = set()\n    out = []\n    for x in seq:\n        # TODO: 처음 보는 것만 out 에 추가\n        pass\n    return out\n",
+      "tests": [
+        { "name": "기본", "args": [[3, 1, 3, 2, 1]], "expect": [3, 1, 2] },
+        { "name": "빈 리스트", "args": [[]], "expect": [] },
+        { "name": "전부 같은 값", "args": [["a", "a", "a"]], "expect": ["a"] },
+        { "name": "중복 없음 — 순서 그대로", "args": [[1, 2, 3]], "expect": [1, 2, 3] },
+        { "name": "문자열 혼합", "args": [["b", "a", "b", "c", "a"]], "expect": ["b", "a", "c"] },
+        { "name": "원소 하나", "args": [[7]], "expect": [7] },
+        { "name": "역순 중복", "args": [[1, 2, 3, 3, 2, 1]], "expect": [1, 2, 3] }
+      ],
+      "model": "def dedupe(seq):\n    seen = set()\n    out = []\n    for x in seq:\n        if x not in seen:      # set 조회는 O(1)\n            seen.add(x)\n            out.append(x)\n    return out\n\n# 한 줄 대안 (파이썬 3.7+ 는 dict 가 삽입 순서를 유지한다)\n# def dedupe(seq):\n#     return list(dict.fromkeys(seq))\n",
+      "explanation": "`if x not in out` 으로 리스트를 매번 훑으면 $O(N^2)$ 이 된다. **조회용 `set` 과 순서용 `list` 를 따로 두는 것**이 핵심 패턴이고, 로그 중복 제거·후보 문서 병합 등에서 계속 쓰인다. 파이썬 3.7+ 에서는 `list(dict.fromkeys(seq))` 한 줄로도 되는데, dict 가 삽입 순서를 보장하기 때문이다.",
+      "difficulty": 1,
+      "lessonId": "ae-python-perf",
+      "tags": ["구현", "자료구조"]
+    }
+  ]
+}

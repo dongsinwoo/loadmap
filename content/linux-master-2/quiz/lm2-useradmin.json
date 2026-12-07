@@ -1,0 +1,103 @@
+{
+  "chapterId": "lm2-useradmin",
+  "items": [
+    {
+      "id": "lm2-ua-q01",
+      "type": "short",
+      "stem": "/project 를 devs 그룹 공유 디렉터리로 만들되, 생성 파일의 그룹이 자동 상속되고 자기 파일만 삭제할 수 있게 하는 chmod 명령을 쓰시오.",
+      "answer": ["chmod 3770 /project", "chmod 3770 /project/", "chmod g+s,o+t,770 /project"],
+      "explanation": "setgid(2)로 그룹 상속, 스티키(1)로 삭제 제한, 합쳐서 3 이다. 2770 만 하면 팀원이 남의 파일을 지울 수 있어 '자기 것만 삭제' 조건을 만족하지 못한다.",
+      "difficulty": 3,
+      "lessonId": "lm2-useradmin",
+      "tags": ["공유디렉터리"]
+    },
+    {
+      "id": "lm2-ua-q02",
+      "type": "short",
+      "stem": "사용자 kim 의 암호 최대 사용일을 90 일, 만료 7 일 전 경고로 설정하는 명령을 쓰시오.",
+      "answer": ["chage -M 90 -W 7 kim", "chage -W 7 -M 90 kim"],
+      "explanation": "-M 은 최대 사용일, -m 은 최소 사용일, -W 는 경고일, -E 는 계정 만료일이다. 전역 기본값은 /etc/login.defs 의 PASS_MAX_DAYS 등으로 설정하며, 확인은 chage -l 이다.",
+      "difficulty": 2,
+      "lessonId": "lm2-useradmin",
+      "tags": ["암호정책"]
+    },
+    {
+      "id": "lm2-ua-q03",
+      "type": "mcq",
+      "stem": "`usermod -L kim` 으로 계정을 잠갔는데도 kim 이 SSH 로 접속에 성공했다. 이유와 대응은?",
+      "choices": [
+        "명령이 실패한 것이므로 다시 실행한다",
+        "-L 은 암호 인증만 차단하므로 등록된 공개키를 이용한 키 인증은 그대로 통과한다 — 셸을 /sbin/nologin 으로 바꾸거나 계정을 만료시켜야 한다",
+        "SELinux 때문이다",
+        "root 계정이어서다"
+      ],
+      "answer": [1],
+      "explanation": "-L 은 /etc/shadow 의 암호 해시 앞에 ! 를 붙일 뿐이다. 완전 차단은 `usermod -s /sbin/nologin` 이나 `chage -E 0`, 또는 authorized_keys 제거가 필요하다. 실기 서술형 단골이다.",
+      "difficulty": 4,
+      "lessonId": "lm2-useradmin",
+      "tags": ["계정잠금"]
+    },
+    {
+      "id": "lm2-ua-q04",
+      "type": "short",
+      "stem": "사용자 park 에게 /project 디렉터리의 읽기·실행 권한을 ACL 로 부여하고, 이후 생성되는 하위 항목에도 동일하게 상속되도록 하는 두 명령을 쓰시오.",
+      "answer": ["setfacl -m u:park:rx /project; setfacl -m d:u:park:rx /project", "setfacl -m u:park:r-x /project; setfacl -m d:u:park:r-x /project", "setfacl -m u:park:rx,d:u:park:rx /project"],
+      "explanation": "d: 접두사가 기본(default) ACL 로 하위 생성물에 상속된다. 이 부분을 빠뜨리면 기존 디렉터리에만 적용되어 이후 만들어지는 파일에는 권한이 없다.",
+      "difficulty": 4,
+      "lessonId": "lm2-useradmin",
+      "tags": ["ACL"]
+    },
+    {
+      "id": "lm2-ua-q05",
+      "type": "mcq",
+      "stem": "/etc/sudoers 를 vi 로 직접 편집하면 안 되는 이유는?",
+      "choices": [
+        "파일이 암호화되어 있어서",
+        "문법 오류가 있으면 sudo 전체가 동작하지 않아 권한 상승 수단을 잃게 되는데, visudo 는 저장 전 문법을 검사해 이를 막아 주기 때문",
+        "권한이 없어서",
+        "SELinux 가 차단하기 때문"
+      ],
+      "answer": [1],
+      "explanation": "root 로 로그인할 수 없는 환경이라면 복구가 매우 어려워진다. 개별 규칙은 /etc/sudoers.d/ 에 파일로 두는 것이 관리상 권장되며, 이때도 `visudo -f` 로 편집한다.",
+      "difficulty": 3,
+      "lessonId": "lm2-useradmin",
+      "tags": ["sudo"]
+    },
+    {
+      "id": "lm2-ua-q06",
+      "type": "short",
+      "stem": "ops 그룹이 암호 입력 없이 httpd 서비스만 재시작할 수 있도록 하는 sudoers 규칙 한 줄을 쓰시오.",
+      "answer": ["%ops ALL=(root) NOPASSWD: /usr/bin/systemctl restart httpd", "%ops ALL=(ALL) NOPASSWD: /usr/bin/systemctl restart httpd", "%ops ALL=NOPASSWD: /usr/bin/systemctl restart httpd"],
+      "explanation": "% 는 그룹을 뜻하고 명령은 반드시 절대 경로로 지정한다. 경로를 생략하거나 systemctl 전체를 허용하면 다른 서비스까지 제어할 수 있어 최소 권한 원칙에 어긋난다.",
+      "difficulty": 4,
+      "lessonId": "lm2-useradmin",
+      "tags": ["sudo"]
+    },
+    {
+      "id": "lm2-ua-q07",
+      "type": "short",
+      "stem": "로그인 실패 이력을 확인하는 명령과 그 기록이 저장되는 파일 경로를 쓰시오.",
+      "answer": ["lastb, /var/log/btmp", "lastb /var/log/btmp", "lastb - /var/log/btmp"],
+      "explanation": "성공 이력은 last(/var/log/wtmp), 현재 접속은 who/w(/var/run/utmp)다. 세 파일 모두 바이너리라 cat 으로 볼 수 없고 전용 명령을 써야 한다.",
+      "difficulty": 3,
+      "lessonId": "lm2-useradmin",
+      "tags": ["감사"]
+    },
+    {
+      "id": "lm2-ua-q08",
+      "type": "mcq",
+      "stem": "계정 일괄 생성 스크립트에서 `useradd` 에 -m 옵션을 빠뜨리면 생기는 문제는?",
+      "choices": [
+        "계정이 생성되지 않는다",
+        "홈 디렉터리가 만들어지지 않아 로그인 시 홈을 찾지 못하고 /etc/skel 의 기본 설정 파일도 복사되지 않는다",
+        "암호를 설정할 수 없다",
+        "UID 가 중복된다"
+      ],
+      "answer": [1],
+      "explanation": "배포판에 따라 기본 동작이 다르므로 명시하는 것이 안전하다. 홈이 없으면 로그인 후 / 디렉터리에 머물게 되고 .bashrc 등이 없어 환경 설정이 적용되지 않는다.",
+      "difficulty": 2,
+      "lessonId": "lm2-useradmin",
+      "tags": ["계정생성"]
+    }
+  ]
+}

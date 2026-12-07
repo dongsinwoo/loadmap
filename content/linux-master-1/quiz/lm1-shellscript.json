@@ -1,0 +1,367 @@
+{
+  "chapterId": "lm1-shellscript",
+  "items": [
+    {
+      "id": "lm1-ss-q01",
+      "type": "mcq",
+      "stem": "환경 변수를 설정하는 스크립트를 `./setenv.sh` 로 실행했더니 변수가 적용되지 않았다. 원인과 해결은?",
+      "choices": [
+        "실행 권한이 없어서 — chmod +x",
+        "새 서브셸에서 실행되어 부모 셸에 영향이 없기 때문 — `source setenv.sh` 또는 `. setenv.sh` 로 실행",
+        "export 를 쓰지 않아서",
+        "셔뱅이 잘못되어서"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "./ 실행은 자식 프로세스를 만들고, 자식의 환경 변수는 부모로 전파되지 않는다. source 는 현재 셸에서 직접 읽어 실행하므로 변수가 그대로 남는다.",
+      "difficulty": 3,
+      "lessonId": "lm1-shellscript",
+      "tags": [
+        "실행방식"
+      ]
+    },
+    {
+      "id": "lm1-ss-q02",
+      "type": "mcq",
+      "stem": "두 숫자 변수의 크기를 비교하는 올바른 표현은?",
+      "choices": [
+        "if [ $a > $b ]",
+        "if [ $a -gt $b ]",
+        "if ( $a > $b )",
+        "if [ $a gt $b ]"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "`[ ]` 안의 `>` 는 리다이렉션으로 해석되어 파일이 생성되고 조건은 항상 참이 된다. 오류 없이 조용히 잘못 동작하므로 특히 위험하다. `[[ $a > $b ]]` 는 문자열 사전순 비교다.",
+      "difficulty": 3,
+      "lessonId": "lm1-shellscript",
+      "tags": [
+        "조건문"
+      ]
+    },
+    {
+      "id": "lm1-ss-q03",
+      "type": "mcq",
+      "stem": "`$?` 가 담고 있는 값은?",
+      "choices": [
+        "현재 프로세스의 PID",
+        "직전에 실행한 명령의 종료 상태(0 이면 성공, 0 이 아니면 실패)",
+        "전달된 인자의 개수",
+        "마지막 백그라운드 작업의 PID"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "$$ 는 PID, $# 는 인자 개수, $! 는 마지막 백그라운드 PID 다. $? 는 조건 분기와 오류 처리의 기본이며 `cmd && echo OK || echo FAIL` 도 이 값을 이용한다.",
+      "difficulty": 2,
+      "lessonId": "lm1-shellscript",
+      "tags": [
+        "특수변수"
+      ]
+    },
+    {
+      "id": "lm1-ss-q04",
+      "type": "mcq",
+      "stem": "파일을 한 줄씩 읽어 처리할 때 `for line in $(cat file)` 대신 `while read line; do ... done < file` 을 써야 하는 이유는?",
+      "choices": [
+        "속도가 빨라서",
+        "for + 명령 치환은 공백·탭 기준으로 단어를 분리하므로 공백이 포함된 행이 잘리기 때문",
+        "while 만 리다이렉션을 지원해서",
+        "for 는 파일을 읽을 수 없어서"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "단어 분할(word splitting) 때문에 '홍 길동' 같은 행이 두 개로 쪼개진다. 더 엄밀하게는 `while IFS= read -r line` 을 써야 앞뒤 공백과 백슬래시까지 보존된다.",
+      "difficulty": 4,
+      "lessonId": "lm1-shellscript",
+      "tags": [
+        "반복문"
+      ]
+    },
+    {
+      "id": "lm1-ss-q05",
+      "type": "mcq",
+      "stem": "셸 함수에서 계산된 문자열 결과를 호출한 쪽으로 전달하는 올바른 방법은?",
+      "choices": [
+        "return \"결과문자열\"",
+        "echo 로 출력하고 호출 측에서 `result=$(func)` 로 받는다",
+        "전역 배열에 저장",
+        "exit 로 반환"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "return 은 0~255 정수 종료 상태만 반환할 수 있다. 문자열이나 큰 수는 표준출력으로 내보내고 명령 치환으로 받는 것이 셸의 관례다.",
+      "difficulty": 3,
+      "lessonId": "lm1-shellscript",
+      "tags": [
+        "함수"
+      ]
+    },
+    {
+      "id": "lm1-ss-q06",
+      "type": "mcq",
+      "stem": "스크립트 첫 부분의 `set -euo pipefail` 이 하는 일은?",
+      "choices": [
+        "디버깅 출력을 켠다",
+        "명령 실패 시 즉시 종료(-e), 미정의 변수 사용 시 오류(-u), 파이프 중간 명령의 실패도 감지(pipefail)",
+        "로그를 파일에 기록한다",
+        "권한을 상승시킨다"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "오류를 조용히 넘기지 않게 하는 안전 장치로 실전 스크립트의 표준 관용구다. 디버깅 출력은 `set -x` 또는 `bash -x script.sh` 다.",
+      "difficulty": 3,
+      "lessonId": "lm1-shellscript",
+      "tags": [
+        "안전옵션"
+      ]
+    },
+    {
+      "id": "lm1-ss-q07",
+      "type": "mcq",
+      "stem": "`trap 'rm -f \"$TMP\"' EXIT INT TERM` 의 목적은?",
+      "choices": [
+        "임시 파일 생성",
+        "스크립트가 정상 종료되든 Ctrl+C 나 종료 시그널로 중단되든 임시 파일을 반드시 정리하기 위해",
+        "시그널을 무시하기 위해",
+        "백그라운드 실행을 위해"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "중간에 종료되면 정리 코드가 실행되지 않아 임시 파일이 쌓인다. trap 은 지정한 시그널 수신 시 실행할 명령을 등록하며, mktemp 와 함께 쓰는 것이 표준 패턴이다.",
+      "difficulty": 3,
+      "lessonId": "lm1-shellscript",
+      "tags": [
+        "trap"
+      ]
+    },
+    {
+      "id": "lm1-ss-q08",
+      "type": "multi",
+      "stem": "`[ $var = \"value\" ]` 에서 변수를 따옴표로 감싸야 하는 이유로 옳은 것을 **모두** 고르시오.",
+      "choices": [
+        "변수가 비어 있으면 `[ = \"value\" ]` 가 되어 문법 오류가 발생한다",
+        "변수 값에 공백이 있으면 여러 단어로 분리되어 인자 개수가 달라진다",
+        "따옴표가 없으면 변수 확장이 아예 일어나지 않는다",
+        "안정적으로 쓰려면 `[ \"$var\" = \"value\" ]` 로 작성해야 한다"
+      ],
+      "answer": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "큰따옴표 안에서도 변수 확장은 정상적으로 일어난다(확장이 막히는 것은 작은따옴표다). bash 확장 문법인 `[[ ]]` 는 단어 분할을 하지 않아 이 문제에서 상대적으로 안전하다.",
+      "difficulty": 3,
+      "lessonId": "lm1-shellscript",
+      "tags": [
+        "조건문"
+      ]
+    },
+    {
+      "id": "lm1x-ss-01",
+      "type": "mcq",
+      "stem": "셸 스크립트 첫 줄 '#!/bin/bash' 를 무엇이라 하는가?",
+      "choices": [
+        "주석",
+        "셔뱅(shebang) — 실행할 인터프리터 지정",
+        "환경 변수 선언",
+        "함수 정의"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "셔뱅이 없으면 현재 셸로 실행되어 bash 전용 문법에서 오류가 날 수 있다.",
+      "difficulty": 1,
+      "lessonId": "lm1-shellscript",
+      "tags": [
+        "스크립트"
+      ]
+    },
+    {
+      "id": "lm1x-ss-02",
+      "type": "mcq",
+      "stem": "스크립트에서 직전 명령의 종료 상태를 담고 있는 변수는?",
+      "choices": [
+        "$!",
+        "$?",
+        "$#",
+        "$$"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "$? 는 종료 상태(0=성공), $$ 는 현재 PID, $! 는 마지막 백그라운드 PID, $# 는 인자 개수다.",
+      "difficulty": 2,
+      "lessonId": "lm1-shellscript",
+      "tags": [
+        "특수변수"
+      ]
+    },
+    {
+      "id": "lm1x-ss-03",
+      "type": "mcq",
+      "stem": "[ -f \"$FILE\" ] 조건식의 의미는?",
+      "choices": [
+        "파일이 디렉터리인가",
+        "파일이 존재하고 일반 파일인가",
+        "파일이 비어 있지 않은가",
+        "파일이 실행 가능한가"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "-f 일반 파일, -d 디렉터리, -e 존재, -r/-w/-x 권한, -s 크기 0 초과, -z 문자열 길이 0 이다.",
+      "difficulty": 2,
+      "lessonId": "lm1-shellscript",
+      "tags": [
+        "조건문"
+      ]
+    },
+    {
+      "id": "lm1x-ss-04",
+      "type": "mcq",
+      "stem": "다음 중 산술 연산을 수행하는 표기는?",
+      "choices": [
+        "$(cmd)",
+        "$((3+5))",
+        "${VAR}",
+        "$[VAR]"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "$((...)) 가 산술 확장이다. $(...) 는 명령 치환, ${...} 은 변수 확장이다.",
+      "difficulty": 2,
+      "lessonId": "lm1-shellscript",
+      "tags": [
+        "연산"
+      ]
+    },
+    {
+      "id": "lm1x-ss-05",
+      "type": "mcq",
+      "stem": "case 문에서 각 분기의 끝을 나타내는 기호는?",
+      "choices": [
+        ";;",
+        "::",
+        "fi",
+        "end"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "case ... in 패턴) 명령 ;; ... esac 구조다. if 는 fi, for/while 은 done 으로 닫는다.",
+      "difficulty": 2,
+      "lessonId": "lm1-shellscript",
+      "tags": [
+        "제어문"
+      ]
+    },
+    {
+      "id": "lm1x-ss-06",
+      "type": "mcq",
+      "stem": "스크립트 실행 시 전달된 전체 인자 개수를 담은 변수는?",
+      "choices": [
+        "$@",
+        "$*",
+        "$#",
+        "$0"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "$# 은 인자 개수, $@·$* 는 전체 인자, $0 은 스크립트 이름이다.",
+      "difficulty": 1,
+      "lessonId": "lm1-shellscript",
+      "tags": [
+        "특수변수"
+      ]
+    },
+    {
+      "id": "lm1x-ss-07",
+      "type": "mcq",
+      "stem": "'source script.sh' 와 './script.sh' 의 차이로 옳은 것은?",
+      "choices": [
+        "차이가 없다",
+        "source 는 현재 셸에서 실행되어 변수 설정이 유지된다",
+        "source 는 별도 셸에서 실행된다",
+        "./ 는 실행 권한이 필요 없다"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "source(.)는 현재 셸에서 실행하므로 export 없이도 변수가 남는다. ./는 자식 셸에서 실행되어 설정이 사라진다.",
+      "difficulty": 3,
+      "lessonId": "lm1-shellscript",
+      "tags": [
+        "실행"
+      ]
+    },
+    {
+      "id": "lm1x-ss-08",
+      "type": "mcq",
+      "stem": "for 문에서 1부터 10까지 반복하는 표기로 옳은 것은?",
+      "choices": [
+        "for i in {1..10}",
+        "for i in [1-10]",
+        "for i = 1 to 10",
+        "for i in 1~10"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "중괄호 확장 {1..10} 또는 seq 1 10, C 스타일 for ((i=1;i<=10;i++)) 을 쓴다.",
+      "difficulty": 2,
+      "lessonId": "lm1-shellscript",
+      "tags": [
+        "반복문"
+      ]
+    },
+    {
+      "id": "lm1x-ss-09",
+      "type": "mcq",
+      "stem": "스크립트를 cron 에 등록했는데 수동 실행은 되고 cron 에서는 실패한다. 가장 흔한 원인은?",
+      "choices": [
+        "파일 소유자 문제",
+        "cron 환경의 PATH 가 달라 명령을 찾지 못함",
+        "cron 이 bash 를 지원하지 않음",
+        "스크립트 크기 제한"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "cron 은 최소한의 환경 변수만 갖는다. 명령을 절대 경로로 쓰거나 스크립트 상단에서 PATH 를 정의한다.",
+      "difficulty": 3,
+      "lessonId": "lm1-shellscript",
+      "tags": [
+        "cron"
+      ]
+    },
+    {
+      "id": "lm1x-ss-10",
+      "type": "mcq",
+      "stem": "변수 값을 사용할 때 큰따옴표로 감싸는 이유로 가장 적절한 것은?",
+      "choices": [
+        "속도 향상",
+        "공백이나 특수문자가 포함된 값이 여러 인자로 분리되는 것을 막기 위해",
+        "변수를 상수로 만들기 위해",
+        "숫자로 변환하기 위해"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "\"$VAR\" 로 감싸지 않으면 단어 분리와 글로빙이 일어나 예상치 못한 동작을 한다.",
+      "difficulty": 3,
+      "lessonId": "lm1-shellscript",
+      "tags": [
+        "문법"
+      ]
+    }
+  ]
+}

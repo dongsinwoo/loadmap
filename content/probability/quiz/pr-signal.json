@@ -1,0 +1,112 @@
+{
+  "chapterId": "pr-signal",
+  "items": [
+    {
+      "id": "pr-sg-q01",
+      "type": "mcq",
+      "stem": "약정상(WSS) 확률과정의 조건은?",
+      "choices": [
+        "모든 결합분포가 시간 이동에 불변",
+        "평균이 상수이고 자기상관이 시간 차에만 의존",
+        "분산이 0",
+        "정규분포를 따름"
+      ],
+      "answer": [1],
+      "explanation": "1·2차 모멘트만 보는 조건이라 데이터로 확인 가능하다. ①은 강정상성으로 실무에서 검증이 불가능하다. 가우스 과정에서는 두 개념이 일치한다.",
+      "difficulty": 2,
+      "lessonId": "pr-random-signal",
+      "tags": ["정상성"]
+    },
+    {
+      "id": "pr-sg-q02",
+      "type": "mcq",
+      "stem": "위너-킨친 정리가 말하는 것은?",
+      "choices": [
+        "자기상관함수와 전력스펙트럼밀도가 푸리에 변환 쌍이다",
+        "모든 신호는 정상이다",
+        "백색잡음은 존재하지 않는다",
+        "필터는 항상 선형이다"
+      ],
+      "answer": [0],
+      "explanation": "랜덤 신호 자체는 에너지가 무한해 푸리에 변환이 존재하지 않을 수 있지만, 자기상관은 변환할 수 있다. 이 정리가 랜덤 신호를 주파수 영역에서 다루는 다리 역할을 한다.",
+      "difficulty": 2,
+      "lessonId": "pr-random-signal",
+      "tags": ["위너-킨친", "PSD"]
+    },
+    {
+      "id": "pr-sg-q03",
+      "type": "mcq",
+      "stem": "LTI 시스템에 WSS 신호를 입력했을 때 출력의 PSD 는?",
+      "choices": [
+        "$S_Y(f)=H(f)S_X(f)$",
+        "$S_Y(f)=|H(f)|^2S_X(f)$",
+        "$S_Y(f)=S_X(f)$",
+        "$S_Y(f)=H(f)^2 + S_X(f)$"
+      ],
+      "answer": [1],
+      "explanation": "크기 제곱만 관여하고 **위상은 PSD 에 영향을 주지 않는다**. 이 식이 필터로 잡음 전력을 줄이는 설계의 근거이며, SNR 개선량을 계산하는 출발점이다.",
+      "difficulty": 3,
+      "lessonId": "pr-random-signal",
+      "tags": ["LTI", "PSD"]
+    },
+    {
+      "id": "pr-sg-q04",
+      "type": "mcq",
+      "stem": "이상적 백색잡음이 물리적으로 존재할 수 없는 이유는?",
+      "choices": [
+        "자기상관이 0이라서",
+        "PSD 가 모든 주파수에서 평탄하므로 총 전력 $\\int S_X(f)df$ 가 무한대가 되기 때문",
+        "가우스분포가 아니라서",
+        "정상과정이 아니라서"
+      ],
+      "answer": [1],
+      "explanation": "실제로는 관심 대역에서만 평탄하면 백색으로 취급한다. AWGN 모델이 통신 해석의 표준인 이유이며, 열잡음이 이에 해당한다.",
+      "difficulty": 2,
+      "lessonId": "pr-random-signal",
+      "tags": ["백색잡음"]
+    },
+    {
+      "id": "pr-sg-q05",
+      "type": "mcq",
+      "stem": "위너 필터 $H(f)=\\frac{S_s(f)}{S_s(f)+S_n(f)}$ 의 동작 방식을 가장 잘 설명한 것은?",
+      "choices": [
+        "모든 주파수를 균등하게 통과시킨다",
+        "SNR 이 높은 주파수는 통과시키고 잡음이 지배하는 주파수는 차단한다",
+        "고주파만 통과시킨다",
+        "위상만 조정한다"
+      ],
+      "answer": [1],
+      "explanation": "$S_s\\gg S_n$ 이면 $H\\approx1$, $S_n\\gg S_s$ 이면 $H\\approx0$ 이다. **주파수별 SNR 에 따라 통과량을 정하는 것이 MSE 최적**이라는 결론이며, 이미지 복원과 잡음 제거의 고전적 기반이다.",
+      "difficulty": 3,
+      "lessonId": "pr-random-signal",
+      "tags": ["위너필터"]
+    },
+    {
+      "id": "pr-sg-q06",
+      "type": "mcq",
+      "stem": "LMS 적응 필터의 갱신식 $\\mathbf{w}_{n+1}=\\mathbf{w}_n+\\mu e_n\\mathbf{x}_n$ 은 어떤 알고리즘과 같은가?",
+      "choices": ["뉴턴법", "확률적 경사하강(SGD)", "유전 알고리즘", "동적계획법"],
+      "answer": [1],
+      "explanation": "MSE 를 목적함수로 한 SGD 이고 $\\mu$ 가 학습률이다. 신호처리의 적응 필터와 머신러닝의 SGD 가 같은 알고리즘이라는 사실이 두 분야의 깊은 연결을 보여준다. 에코 제거·노이즈 캔슬링이 이것으로 동작한다.",
+      "difficulty": 3,
+      "lessonId": "pr-random-signal",
+      "tags": ["LMS", "적응필터"]
+    },
+    {
+      "id": "pr-sg-q07",
+      "type": "mcq",
+      "stem": "에르고딕성이 실무에서 중요한 이유는?",
+      "choices": [
+        "계산이 빨라져서",
+        "보통 하나의 실현(realization)만 관측하는데, 에르고딕이어야 그 하나의 긴 기록으로 앙상블 통계량을 추정할 수 있어서",
+        "정규분포를 보장해서",
+        "잡음이 사라져서"
+      ],
+      "answer": [1],
+      "explanation": "에르고딕이 아니면 여러 번 반복 실험해 앙상블 평균을 내야 한다. MCMC 에서 '체인 하나를 길게 vs 여러 체인을 짧게'가 같은 문제다.",
+      "difficulty": 3,
+      "lessonId": "pr-random-signal",
+      "tags": ["에르고딕성"]
+    }
+  ]
+}

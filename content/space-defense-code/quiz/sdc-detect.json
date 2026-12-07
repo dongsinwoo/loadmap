@@ -1,0 +1,1228 @@
+{
+ "items": [
+  {
+   "id": "sdc-dt-q01",
+   "type": "fillin",
+   "lang": "python",
+   "stem": "### [DT-01] IoU — 탐지 후처리의 기본 단위\n\n> **상황** 탐지 결과를 합치고(NMS), 정답과 맞추고(평가), 추적기에 넘길 때 모두 **IoU(Intersection over Union)** 를 쓴다. 팀 공용 유틸 함수를 새로 만든다.\n\n**요구사항**\n- **REQ-1** 박스 형식은 `[x1, y1, x2, y2]` (좌상단·우하단, 픽셀).\n- **REQ-2** 겹치지 않으면 교집합 넓이는 **0** 이다. 음수가 되면 안 된다.\n- **REQ-3** 합집합 넓이가 0 이하면(넓이 0 박스 둘) `0.0`.\n- **REQ-4** 소수 넷째 자리까지 `round`.\n\n```python\niou([0, 0, 10, 10], [5, 5, 15, 15])  # → 0.1429  (25 / 175)\n```",
+   "template": "def iou(a, b):\n    x1 = {{1}}\n    y1 = max(a[1], b[1])\n    x2 = {{2}}\n    y2 = min(a[3], b[3])\n    inter = {{3}}\n    area_a = (a[2] - a[0]) * (a[3] - a[1])\n    area_b = (b[2] - b[0]) * (b[3] - b[1])\n    union = {{4}}\n    return 0.0 if union <= 0 else round(inter / union, 4)\n",
+   "answer": [
+    [
+     "max(a[0], b[0])",
+     "max(b[0], a[0])"
+    ],
+    [
+     "min(a[2], b[2])",
+     "min(b[2], a[2])"
+    ],
+    [
+     "max(0, x2 - x1) * max(0, y2 - y1)",
+     "max(x2 - x1, 0) * max(y2 - y1, 0)"
+    ],
+    [
+     "area_a + area_b - inter",
+     "area_b + area_a - inter"
+    ]
+   ],
+   "entry": "iou",
+   "tests": [
+    {
+     "name": "문제 예시",
+     "args": [
+      [
+       0,
+       0,
+       10,
+       10
+      ],
+      [
+       5,
+       5,
+       15,
+       15
+      ]
+     ],
+     "expect": 0.1429
+    },
+    {
+     "name": "완전히 같음",
+     "args": [
+      [
+       3,
+       3,
+       8,
+       9
+      ],
+      [
+       3,
+       3,
+       8,
+       9
+      ]
+     ],
+     "expect": 1.0
+    },
+    {
+     "name": "떨어져 있음",
+     "args": [
+      [
+       0,
+       0,
+       10,
+       10
+      ],
+      [
+       20,
+       20,
+       30,
+       30
+      ]
+     ],
+     "expect": 0.0
+    },
+    {
+     "name": "x 만 겹치고 y 는 떨어짐 (음수×음수 함정)",
+     "args": [
+      [
+       0,
+       0,
+       10,
+       10
+      ],
+      [
+       5,
+       20,
+       15,
+       30
+      ]
+     ],
+     "expect": 0.0
+    },
+    {
+     "name": "포함 관계",
+     "args": [
+      [
+       0,
+       0,
+       10,
+       10
+      ],
+      [
+       2,
+       2,
+       4,
+       4
+      ]
+     ],
+     "expect": 0.04
+    },
+    {
+     "name": "넓이 0 박스 둘",
+     "args": [
+      [
+       1,
+       1,
+       1,
+       1
+      ],
+      [
+       1,
+       1,
+       1,
+       1
+      ]
+     ],
+     "expect": 0.0
+    }
+   ],
+   "explanation": "- 교집합 좌상단은 두 박스 좌상단 중 **큰 값**(`max`), 우하단은 **작은 값**(`min`)이다.\n- `(x2 - x1) * (y2 - y1)` 만 쓰면, 두 박스가 x·y 양쪽으로 다 떨어졌을 때 **음수 × 음수 = 양수** 가 되어 IoU 가 0보다 커진다. 각 변을 `max(0, …)` 로 먼저 잘라야 한다. 테스트 4번이 이 함정이다.\n- 합집합은 `A + B − 교집합`. 교집합을 빼지 않으면 IoU 가 체계적으로 작게 나와 NMS 가 중복 박스를 덜 지운다.",
+   "difficulty": 1,
+   "lessonId": "sdc-detect-brief"
+  },
+  {
+   "id": "sdc-dt-q02",
+   "type": "assemble",
+   "lang": "python",
+   "stem": "### [DT-02] 클래스별 NMS\n\n> **상황** 위성영상 탐지 모델이 같은 선박에 박스를 여러 개 낸다. **NMS(Non-Maximum Suppression)** 로 중복을 지운다. 단, 부두에 **붙어 있는 선박과 크레인** 처럼 **클래스가 다르면** 겹쳐도 지우면 안 된다.\n\n**요구사항**\n- **REQ-1** 점수 내림차순으로 본다. 점수가 같으면 원래 인덱스가 작은 것부터(안정 정렬).\n- **REQ-2** 이미 남긴 박스 중 **같은 클래스** 이고 IoU 가 `thr` 를 **초과** 하는 것이 있으면 버린다. IoU 가 정확히 `thr` 면 남긴다.\n- **REQ-3** 남긴 박스의 **원래 인덱스** 를 남긴 순서대로 반환한다.\n- `iou(a, b)` 는 이미 구현되어 있다(반올림 없음).",
+   "template": "def iou(a, b):\n    x1, y1 = max(a[0], b[0]), max(a[1], b[1])\n    x2, y2 = min(a[2], b[2]), min(a[3], b[3])\n    inter = max(0, x2 - x1) * max(0, y2 - y1)\n    union = (a[2] - a[0]) * (a[3] - a[1]) + (b[2] - b[0]) * (b[3] - b[1]) - inter\n    return inter / union if union > 0 else 0.0\n\n\ndef nms(boxes, scores, labels, thr):\n    order = {{1}}\n    keep = []\n    for i in order:\n        suppressed = False\n        for k in keep:\n            if {{2}} and {{3}}:\n                suppressed = True\n                break\n        if {{4}}:\n            keep.append(i)\n    return keep\n",
+   "tiles": [
+    "sorted(range(len(boxes)), key=lambda i: -scores[i])",
+    "labels[i] == labels[k]",
+    "iou(boxes[i], boxes[k]) > thr",
+    "not suppressed",
+    "sorted(range(len(boxes)), key=lambda i: scores[i])",
+    "labels[i] != labels[k]",
+    "iou(boxes[i], boxes[k]) >= thr",
+    "suppressed",
+    "iou(boxes[i], boxes[k]) < thr"
+   ],
+   "answer": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "entry": "nms",
+   "tests": [
+    {
+     "name": "같은 선박 중복 박스",
+     "args": [
+      [
+       [
+        0,
+        0,
+        10,
+        10
+       ],
+       [
+        1,
+        1,
+        11,
+        11
+       ],
+       [
+        50,
+        50,
+        60,
+        60
+       ]
+      ],
+      [
+       0.9,
+       0.8,
+       0.7
+      ],
+      [
+       "ship",
+       "ship",
+       "ship"
+      ],
+      0.5
+     ],
+     "expect": [
+      0,
+      2
+     ]
+    },
+    {
+     "name": "클래스가 다르면 유지",
+     "args": [
+      [
+       [
+        0,
+        0,
+        10,
+        10
+       ],
+       [
+        1,
+        1,
+        11,
+        11
+       ]
+      ],
+      [
+       0.9,
+       0.8
+      ],
+      [
+       "ship",
+       "crane"
+      ],
+      0.5
+     ],
+     "expect": [
+      0,
+      1
+     ]
+    },
+    {
+     "name": "IoU 가 정확히 임계값이면 유지",
+     "args": [
+      [
+       [
+        0,
+        0,
+        3,
+        1
+       ],
+       [
+        1,
+        0,
+        4,
+        1
+       ]
+      ],
+      [
+       0.9,
+       0.8
+      ],
+      [
+       "ship",
+       "ship"
+      ],
+      0.5
+     ],
+     "expect": [
+      0,
+      1
+     ]
+    },
+    {
+     "name": "점수 순서가 뒤섞임",
+     "args": [
+      [
+       [
+        1,
+        1,
+        11,
+        11
+       ],
+       [
+        50,
+        50,
+        60,
+        60
+       ],
+       [
+        0,
+        0,
+        10,
+        10
+       ]
+      ],
+      [
+       0.6,
+       0.95,
+       0.9
+      ],
+      [
+       "ship",
+       "ship",
+       "ship"
+      ],
+      0.5
+     ],
+     "expect": [
+      1,
+      2
+     ]
+    },
+    {
+     "name": "동점은 인덱스 순",
+     "args": [
+      [
+       [
+        0,
+        0,
+        10,
+        10
+       ],
+       [
+        0,
+        0,
+        10,
+        10
+       ]
+      ],
+      [
+       0.8,
+       0.8
+      ],
+      [
+       "ship",
+       "ship"
+      ],
+      0.5
+     ],
+     "expect": [
+      0
+     ]
+    },
+    {
+     "name": "빈 입력",
+     "args": [
+      [],
+      [],
+      [],
+      0.5
+     ],
+     "expect": []
+    }
+   ],
+   "explanation": "- 점수 **높은** 순서로 봐야 \"가장 확신하는 박스를 남기고 나머지를 지우는\" NMS 가 된다. `key=lambda i: -scores[i]` 는 내림차순이면서 동점에서 원래 순서를 지킨다(파이썬 정렬은 안정 정렬).\n- 클래스를 무시한 NMS(class-agnostic)는 밀집 항구·비행장에서 **서로 다른 표적을 하나로 뭉개는** 사고를 낸다. 반대로 같은 물체가 두 클래스로 동시에 나오는 모델이면 agnostic NMS 가 맞을 수도 있다. 어느 쪽인지는 **요구사항으로 명시** 해야 한다.\n- `>` 와 `>=` 차이는 테스트 3번(IoU = 0.5 정확히)에서 드러난다. 경계 규칙을 문서와 테스트에 같이 박아 두면 다른 팀(C++ 탑재 SW)이 같은 결과를 재현할 수 있다.",
+   "difficulty": 2,
+   "lessonId": "sdc-detect-brief"
+  },
+  {
+   "id": "sdc-dt-q03",
+   "type": "assemble",
+   "lang": "python",
+   "stem": "### [DT-03] 탐지 결과 후처리 파이프라인\n\n> **상황** 운용 화면에 보낼 탐지 결과를 거른다. 클래스마다 오경보 비용이 달라서 **클래스별 임계값** 을 쓴다. 영상 해상도(GSD) 때문에 너무 작은 박스는 노이즈로 본다.\n\n**요구사항**\n- **REQ-1** `thresholds` 에 있는 클래스는 그 값, 없는 클래스는 `default_thr` 를 쓴다. 점수가 임계값 **이상** 이면 남긴다.\n- **REQ-2** 박스 넓이 `(x2−x1)·(y2−y1)` 가 `min_area` 픽셀² **이상** 인 것만 남긴다.\n- **REQ-3** 점수 내림차순(동점은 입력 순서)으로 정렬한다. 상위 `top_k` 개의 `id` 리스트를 반환한다.",
+   "template": "def postprocess(dets, thresholds, default_thr, min_area, top_k):\n    out = [d for d in dets if {{1}}]\n    out = [d for d in out if {{2}}]\n    out.sort(key={{3}})\n    return {{4}}\n",
+   "tiles": [
+    "d[\"score\"] >= thresholds.get(d[\"label\"], default_thr)",
+    "(d[\"box\"][2] - d[\"box\"][0]) * (d[\"box\"][3] - d[\"box\"][1]) >= min_area",
+    "lambda d: -d[\"score\"]",
+    "[d[\"id\"] for d in out[:top_k]]",
+    "d[\"score\"] >= thresholds[d[\"label\"]]",
+    "d[\"score\"] > default_thr",
+    "lambda d: d[\"score\"]",
+    "[d[\"id\"] for d in out][-top_k:]",
+    "out[:top_k]",
+    "(d[\"box\"][2] - d[\"box\"][0]) >= min_area"
+   ],
+   "answer": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "entry": "postprocess",
+   "tests": [
+    {
+     "name": "클래스별 임계값",
+     "args": [
+      [
+       {
+        "id": "d1",
+        "label": "ship",
+        "score": 0.55,
+        "box": [
+         0,
+         0,
+         20,
+         20
+        ]
+       },
+       {
+        "id": "d2",
+        "label": "aircraft",
+        "score": 0.55,
+        "box": [
+         0,
+         0,
+         20,
+         20
+        ]
+       },
+       {
+        "id": "d3",
+        "label": "tank",
+        "score": 0.45,
+        "box": [
+         0,
+         0,
+         20,
+         20
+        ]
+       }
+      ],
+      {
+       "aircraft": 0.7
+      },
+      0.5,
+      16,
+      10
+     ],
+     "expect": [
+      "d1"
+     ]
+    },
+    {
+     "name": "작은 박스 제거 (넓이 기준)",
+     "args": [
+      [
+       {
+        "id": "a",
+        "label": "ship",
+        "score": 0.9,
+        "box": [
+         0,
+         0,
+         30,
+         2
+        ]
+       },
+       {
+        "id": "b",
+        "label": "ship",
+        "score": 0.8,
+        "box": [
+         0,
+         0,
+         8,
+         8
+        ]
+       },
+       {
+        "id": "c",
+        "label": "ship",
+        "score": 0.7,
+        "box": [
+         0,
+         0,
+         3,
+         3
+        ]
+       }
+      ],
+      {},
+      0.5,
+      64,
+      10
+     ],
+     "expect": [
+      "b"
+     ]
+    },
+    {
+     "name": "상위 k 개",
+     "args": [
+      [
+       {
+        "id": "x0",
+        "label": "ship",
+        "score": 0.6,
+        "box": [
+         0,
+         0,
+         10,
+         10
+        ]
+       },
+       {
+        "id": "x1",
+        "label": "ship",
+        "score": 0.9,
+        "box": [
+         0,
+         0,
+         10,
+         10
+        ]
+       },
+       {
+        "id": "x2",
+        "label": "ship",
+        "score": 0.75,
+        "box": [
+         0,
+         0,
+         10,
+         10
+        ]
+       },
+       {
+        "id": "x3",
+        "label": "ship",
+        "score": 0.95,
+        "box": [
+         0,
+         0,
+         10,
+         10
+        ]
+       },
+       {
+        "id": "x4",
+        "label": "ship",
+        "score": 0.8,
+        "box": [
+         0,
+         0,
+         10,
+         10
+        ]
+       }
+      ],
+      {},
+      0.5,
+      1,
+      3
+     ],
+     "expect": [
+      "x3",
+      "x1",
+      "x4"
+     ]
+    },
+    {
+     "name": "임계값과 같은 점수는 통과",
+     "args": [
+      [
+       {
+        "id": "e",
+        "label": "ship",
+        "score": 0.5,
+        "box": [
+         0,
+         0,
+         10,
+         10
+        ]
+       }
+      ],
+      {},
+      0.5,
+      1,
+      5
+     ],
+     "expect": [
+      "e"
+     ]
+    },
+    {
+     "name": "결과 없음",
+     "args": [
+      [
+       {
+        "id": "z",
+        "label": "ship",
+        "score": 0.1,
+        "box": [
+         0,
+         0,
+         10,
+         10
+        ]
+       }
+      ],
+      {},
+      0.5,
+      1,
+      5
+     ],
+     "expect": []
+    }
+   ],
+   "explanation": "- `thresholds[d[\"label\"]]` 는 사전에 없는 클래스에서 `KeyError` 로 **파이프라인 전체를 멈춘다.** 새 클래스가 추가된 모델을 배포하는 날 터지는 버그다. `dict.get(key, 기본값)` 을 쓴다.\n- 작은 물체 필터는 **넓이** 로 건다. 폭만 보면 가늘고 긴 박스(그림자·파도 줄무늬)가 통과한다.\n- 정렬 후 앞에서 `top_k` 개를 자른다. 정렬 방향을 뒤집고 뒤에서 자르면 결과는 같아 보이지만 **순서가 반대** 다. 운용 화면은 가장 확실한 것을 맨 위에 둬야 한다.",
+   "difficulty": 2,
+   "lessonId": "sdc-detect-brief"
+  },
+  {
+   "id": "sdc-dt-q04",
+   "type": "fillin",
+   "lang": "python",
+   "stem": "### [DT-04] 픽셀 → 미터 — 선박 크기 분류\n\n> **상황** 위성영상 1 픽셀이 지상에서 몇 m 인지를 **GSD(Ground Sample Distance)** 라고 한다. 탐지 박스의 긴 변에 GSD 를 곱하면 선박 길이(m)를 추정할 수 있다. 이 값으로 선박을 분류해 보고서에 넣는다.\n\n**요구사항**\n- **REQ-1** `box = [x1, y1, x2, y2]`(픽셀), `gsd_m` = 픽셀당 미터.\n- **REQ-2** 길이 = **긴 변** 픽셀 수 × `gsd_m` (선박이 기울어져도 긴 변을 쓴다).\n- **REQ-3** 분류: 50 m 미만 `\"SMALL\"`, 50 m 이상 150 m 미만 `\"MEDIUM\"`, 그 이상 `\"LARGE\"`.\n- **REQ-4** `{\"length_m\": round(길이, 1), \"class\": 분류}`.",
+   "template": "def ship_size(box, gsd_m):\n    w = {{1}}\n    h = box[3] - box[1]\n    length = {{2}}\n    if length < 50:\n        cls = \"SMALL\"\n    elif {{3}}:\n        cls = \"MEDIUM\"\n    else:\n        cls = \"LARGE\"\n    return {\"length_m\": round(length, 1), \"class\": cls}\n",
+   "answer": [
+    "box[2] - box[0]",
+    [
+     "max(w, h) * gsd_m",
+     "gsd_m * max(w, h)",
+     "max(h, w) * gsd_m"
+    ],
+    [
+     "length < 150",
+     "150 > length"
+    ]
+   ],
+   "entry": "ship_size",
+   "tests": [
+    {
+     "name": "소형 (0.5 m GSD)",
+     "args": [
+      [
+       100,
+       100,
+       160,
+       120
+      ],
+      0.5
+     ],
+     "expect": {
+      "length_m": 30.0,
+      "class": "SMALL"
+     }
+    },
+    {
+     "name": "세로로 긴 중형",
+     "args": [
+      [
+       0,
+       0,
+       40,
+       200
+      ],
+      0.55
+     ],
+     "expect": {
+      "length_m": 110.0,
+      "class": "MEDIUM"
+     }
+    },
+    {
+     "name": "대형",
+     "args": [
+      [
+       10,
+       10,
+       410,
+       90
+      ],
+      0.5
+     ],
+     "expect": {
+      "length_m": 200.0,
+      "class": "LARGE"
+     }
+    },
+    {
+     "name": "경계 50 m 는 MEDIUM",
+     "args": [
+      [
+       0,
+       0,
+       100,
+       10
+      ],
+      0.5
+     ],
+     "expect": {
+      "length_m": 50.0,
+      "class": "MEDIUM"
+     }
+    },
+    {
+     "name": "경계 150 m 는 LARGE",
+     "args": [
+      [
+       0,
+       0,
+       10,
+       300
+      ],
+      0.5
+     ],
+     "expect": {
+      "length_m": 150.0,
+      "class": "LARGE"
+     }
+    }
+   ],
+   "explanation": "- 박스는 **축 정렬** 사각형이라 45° 로 기운 선박은 실제 길이보다 짧게(약 0.71배) 잡힌다. 그래서 정밀 측정이 필요한 체계는 **회전 박스(OBB)** 를 쓰는 탐지 모델로 간다. 위성영상 선박 탐지에서 OBB 가 널리 쓰이는 이유다.\n- GSD 는 영상마다(촬영 각도·고도) 다르다. **영상 메타데이터에서 읽어야** 한다. 상수로 박아 두면 다른 위성 영상에서 모든 크기가 틀린다.",
+   "difficulty": 1,
+   "lessonId": "sdc-detect-brief"
+  },
+  {
+   "id": "sdc-dt-q05",
+   "type": "code",
+   "lang": "python",
+   "entry": "evaluate",
+   "stem": "### [DT-05] 한 장면의 탐지 성능 — 정밀도·재현율\n\n> **상황** 모델 개선 PR 마다 검증 장면의 정밀도·재현율을 계산한다. 탐지와 정답 박스를 **IoU ≥ 0.5, 같은 클래스** 로 맞춘다.\n\n**요구사항**\n- **REQ-1** `preds` = `{\"box\", \"label\", \"score\"}` 리스트, `gts` = `{\"box\", \"label\"}` 리스트.\n- **REQ-2** 예측을 **점수 내림차순**(동점은 입력 순서)으로 하나씩 본다. 아직 매칭되지 않은 같은 클래스 정답 중 **IoU 가 가장 큰 것** 을 고른다. 그 IoU 가 `iou_thr` 이상이면 TP 로 하고 그 정답을 \"사용됨\" 으로 표시한다. IoU 가 같은 정답이 여럿이면 인덱스가 작은 것. 못 찾으면 FP 다.\n- **REQ-3** 매칭되지 않고 남은 정답 수가 FN 이다.\n- **REQ-4** `precision = TP/(TP+FP)`, `recall = TP/(TP+FN)`. 분모가 0 이면 0.0. 둘 다 소수 넷째 자리 `round`.\n- **REQ-5** 반환: `{\"tp\", \"fp\", \"fn\", \"precision\", \"recall\"}`.",
+   "starter": "def iou(a, b):\n    x1, y1 = max(a[0], b[0]), max(a[1], b[1])\n    x2, y2 = min(a[2], b[2]), min(a[3], b[3])\n    inter = max(0, x2 - x1) * max(0, y2 - y1)\n    union = (a[2] - a[0]) * (a[3] - a[1]) + (b[2] - b[0]) * (b[3] - b[1]) - inter\n    return inter / union if union > 0 else 0.0\n\n\ndef evaluate(preds, gts, iou_thr=0.5):\n    # TODO\n    return {\"tp\": 0, \"fp\": 0, \"fn\": 0, \"precision\": 0.0, \"recall\": 0.0}\n",
+   "model": "def iou(a, b):\n    x1, y1 = max(a[0], b[0]), max(a[1], b[1])\n    x2, y2 = min(a[2], b[2]), min(a[3], b[3])\n    inter = max(0, x2 - x1) * max(0, y2 - y1)\n    union = (a[2] - a[0]) * (a[3] - a[1]) + (b[2] - b[0]) * (b[3] - b[1]) - inter\n    return inter / union if union > 0 else 0.0\n\n\ndef evaluate(preds, gts, iou_thr=0.5):\n    used = [False] * len(gts)\n    tp = fp = 0\n    for p in sorted(preds, key=lambda p: -p[\"score\"]):\n        best, best_j = 0.0, -1\n        for j, g in enumerate(gts):\n            if used[j] or g[\"label\"] != p[\"label\"]:\n                continue\n            v = iou(p[\"box\"], g[\"box\"])\n            if v > best:\n                best, best_j = v, j\n        if best_j >= 0 and best >= iou_thr:\n            used[best_j] = True\n            tp += 1\n        else:\n            fp += 1\n    fn = used.count(False)\n    precision = tp / (tp + fp) if tp + fp else 0.0\n    recall = tp / (tp + fn) if tp + fn else 0.0\n    return {\"tp\": tp, \"fp\": fp, \"fn\": fn, \"precision\": round(precision, 4), \"recall\": round(recall, 4)}\n",
+   "tests": [
+    {
+     "name": "기본",
+     "args": [
+      [
+       {
+        "box": [
+         0,
+         0,
+         10,
+         10
+        ],
+        "label": "ship",
+        "score": 0.9
+       },
+       {
+        "box": [
+         50,
+         50,
+         60,
+         60
+        ],
+        "label": "ship",
+        "score": 0.8
+       },
+       {
+        "box": [
+         100,
+         100,
+         110,
+         110
+        ],
+        "label": "ship",
+        "score": 0.3
+       }
+      ],
+      [
+       {
+        "box": [
+         1,
+         1,
+         11,
+         11
+        ],
+        "label": "ship"
+       },
+       {
+        "box": [
+         200,
+         200,
+         210,
+         210
+        ],
+        "label": "ship"
+       }
+      ]
+     ],
+     "expect": {
+      "tp": 1,
+      "fp": 2,
+      "fn": 1,
+      "precision": 0.3333,
+      "recall": 0.5
+     }
+    },
+    {
+     "name": "같은 정답에 중복 탐지 → 하나는 FP",
+     "args": [
+      [
+       {
+        "box": [
+         0,
+         0,
+         10,
+         10
+        ],
+        "label": "ship",
+        "score": 0.9
+       },
+       {
+        "box": [
+         0,
+         0,
+         10,
+         11
+        ],
+        "label": "ship",
+        "score": 0.85
+       }
+      ],
+      [
+       {
+        "box": [
+         0,
+         0,
+         10,
+         10
+        ],
+        "label": "ship"
+       }
+      ]
+     ],
+     "expect": {
+      "tp": 1,
+      "fp": 1,
+      "fn": 0,
+      "precision": 0.5,
+      "recall": 1.0
+     }
+    },
+    {
+     "name": "클래스가 다르면 매칭 안 됨",
+     "args": [
+      [
+       {
+        "box": [
+         0,
+         0,
+         10,
+         10
+        ],
+        "label": "tank",
+        "score": 0.9
+       }
+      ],
+      [
+       {
+        "box": [
+         0,
+         0,
+         10,
+         10
+        ],
+        "label": "truck"
+       }
+      ]
+     ],
+     "expect": {
+      "tp": 0,
+      "fp": 1,
+      "fn": 1,
+      "precision": 0.0,
+      "recall": 0.0
+     }
+    },
+    {
+     "name": "점수 높은 예측이 먼저 차지",
+     "args": [
+      [
+       {
+        "box": [
+         0,
+         0,
+         10,
+         10
+        ],
+        "label": "ship",
+        "score": 0.6
+       },
+       {
+        "box": [
+         2,
+         0,
+         12,
+         10
+        ],
+        "label": "ship",
+        "score": 0.95
+       }
+      ],
+      [
+       {
+        "box": [
+         0,
+         0,
+         10,
+         10
+        ],
+        "label": "ship"
+       }
+      ]
+     ],
+     "expect": {
+      "tp": 1,
+      "fp": 1,
+      "fn": 0,
+      "precision": 0.5,
+      "recall": 1.0
+     }
+    },
+    {
+     "name": "가장 많이 겹치는 정답을 고름",
+     "args": [
+      [
+       {
+        "box": [
+         0,
+         0,
+         10,
+         10
+        ],
+        "label": "ship",
+        "score": 0.9
+       },
+       {
+        "box": [
+         9,
+         0,
+         19,
+         10
+        ],
+        "label": "ship",
+        "score": 0.8
+       }
+      ],
+      [
+       {
+        "box": [
+         4,
+         0,
+         14,
+         10
+        ],
+        "label": "ship"
+       },
+       {
+        "box": [
+         0,
+         0,
+         10,
+         10
+        ],
+        "label": "ship"
+       }
+      ]
+     ],
+     "expect": {
+      "tp": 1,
+      "fp": 1,
+      "fn": 1,
+      "precision": 0.5,
+      "recall": 0.5
+     }
+    },
+    {
+     "name": "예측 없음",
+     "args": [
+      [],
+      [
+       {
+        "box": [
+         0,
+         0,
+         5,
+         5
+        ],
+        "label": "ship"
+       }
+      ]
+     ],
+     "expect": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "precision": 0.0,
+      "recall": 0.0
+     }
+    },
+    {
+     "name": "정답 없음",
+     "args": [
+      [
+       {
+        "box": [
+         0,
+         0,
+         5,
+         5
+        ],
+        "label": "ship",
+        "score": 0.7
+       }
+      ],
+      []
+     ],
+     "expect": {
+      "tp": 0,
+      "fp": 1,
+      "fn": 0,
+      "precision": 0.0,
+      "recall": 0.0
+     }
+    }
+   ],
+   "explanation": "- 정답 하나에는 예측 하나만 매칭한다(\"사용됨\" 표시). 이 규칙이 없으면 중복 박스가 전부 TP 로 세져 **NMS 를 끈 모델이 더 좋아 보이는** 역전이 생긴다.\n- 점수 순서로 매칭하는 이유는 mAP 계산과 같은 규칙을 쓰기 위해서다. 점수 높은 예측이 먼저 정답을 차지한다.\n- 이 함수가 장면 하나의 기본 단위다. 데이터셋 전체 지표는 모든 장면의 TP/FP/FN 을 **합친 뒤** 나눈다. 장면별 정밀도를 평균내면 탐지 수가 적은 장면이 지나치게 큰 비중을 갖는다.",
+   "difficulty": 3,
+   "hint": "정답마다 used 플래그. 예측을 점수순으로 돌며 가장 IoU 큰 미사용 정답을 찾는다.",
+   "lessonId": "sdc-detect-brief"
+  },
+  {
+   "id": "sdc-dt-q06",
+   "type": "code",
+   "lang": "python",
+   "entry": "merge_tiles",
+   "stem": "### [DT-06] 타일 탐지 결과를 원본 좌표로 합치기\n\n> **상황** [EO-03] 처럼 대형 영상을 겹치는 타일로 잘라 추론했다. 이제 타일별 탐지 결과를 **원본 영상 좌표로 옮기고**, 겹침 영역에서 두 번 잡힌 표적을 지워 하나의 결과로 만든다.\n\n**요구사항**\n- **REQ-1** 입력 `tiles` 는 `{\"x\", \"y\", \"dets\": [{\"box\", \"label\", \"score\"}]}` 리스트다. 타일 내부 좌표 박스에 타일 원점 `(x, y)` 를 더하면 원본 좌표가 된다.\n- **REQ-2** 원본 좌표 박스를 영상 범위 `[0, width] × [0, height]` 로 자른다(clip). 자른 뒤 넓이가 0 인 박스는 버린다.\n- **REQ-3** 모든 타일 결과를 모아 **클래스별 NMS**(IoU `> nms_thr` 면 제거, 점수 내림차순·동점은 수집 순서)를 한다. 수집 순서 = 타일 순서, 타일 안에서는 dets 순서.\n- **REQ-4** 남은 탐지를 점수 내림차순으로 `{\"box\", \"label\", \"score\"}` 리스트로 반환한다.",
+   "starter": "def iou(a, b):\n    x1, y1 = max(a[0], b[0]), max(a[1], b[1])\n    x2, y2 = min(a[2], b[2]), min(a[3], b[3])\n    inter = max(0, x2 - x1) * max(0, y2 - y1)\n    union = (a[2] - a[0]) * (a[3] - a[1]) + (b[2] - b[0]) * (b[3] - b[1]) - inter\n    return inter / union if union > 0 else 0.0\n\n\ndef merge_tiles(tiles, width, height, nms_thr=0.5):\n    # TODO\n    return []\n",
+   "model": "def iou(a, b):\n    x1, y1 = max(a[0], b[0]), max(a[1], b[1])\n    x2, y2 = min(a[2], b[2]), min(a[3], b[3])\n    inter = max(0, x2 - x1) * max(0, y2 - y1)\n    union = (a[2] - a[0]) * (a[3] - a[1]) + (b[2] - b[0]) * (b[3] - b[1]) - inter\n    return inter / union if union > 0 else 0.0\n\n\ndef merge_tiles(tiles, width, height, nms_thr=0.5):\n    dets = []\n    for t in tiles:\n        for d in t[\"dets\"]:\n            x1, y1, x2, y2 = d[\"box\"]\n            box = [\n                min(max(x1 + t[\"x\"], 0), width),\n                min(max(y1 + t[\"y\"], 0), height),\n                min(max(x2 + t[\"x\"], 0), width),\n                min(max(y2 + t[\"y\"], 0), height),\n            ]\n            if box[2] > box[0] and box[3] > box[1]:\n                dets.append({\"box\": box, \"label\": d[\"label\"], \"score\": d[\"score\"]})\n    dets.sort(key=lambda d: -d[\"score\"])\n    keep = []\n    for d in dets:\n        if all(k[\"label\"] != d[\"label\"] or iou(k[\"box\"], d[\"box\"]) <= nms_thr for k in keep):\n            keep.append(d)\n    return keep\n",
+   "tests": [
+    {
+     "name": "겹침 영역 중복 제거",
+     "args": [
+      [
+       {
+        "x": 0,
+        "y": 0,
+        "dets": [
+         {
+          "box": [
+           440,
+           100,
+           500,
+           140
+          ],
+          "label": "ship",
+          "score": 0.8
+         }
+        ]
+       },
+       {
+        "x": 448,
+        "y": 0,
+        "dets": [
+         {
+          "box": [
+           -6,
+           101,
+           52,
+           141
+          ],
+          "label": "ship",
+          "score": 0.9
+         },
+         {
+          "box": [
+           200,
+           200,
+           240,
+           260
+          ],
+          "label": "ship",
+          "score": 0.7
+         }
+        ]
+       }
+      ],
+      1000,
+      512
+     ],
+     "expect": [
+      {
+       "box": [
+        442,
+        101,
+        500,
+        141
+       ],
+       "label": "ship",
+       "score": 0.9
+      },
+      {
+       "box": [
+        648,
+        200,
+        688,
+        260
+       ],
+       "label": "ship",
+       "score": 0.7
+      }
+     ]
+    },
+    {
+     "name": "다른 클래스는 둘 다 유지",
+     "args": [
+      [
+       {
+        "x": 0,
+        "y": 0,
+        "dets": [
+         {
+          "box": [
+           10,
+           10,
+           50,
+           50
+          ],
+          "label": "ship",
+          "score": 0.6
+         }
+        ]
+       },
+       {
+        "x": 0,
+        "y": 0,
+        "dets": [
+         {
+          "box": [
+           12,
+           12,
+           52,
+           52
+          ],
+          "label": "crane",
+          "score": 0.65
+         }
+        ]
+       }
+      ],
+      512,
+      512
+     ],
+     "expect": [
+      {
+       "box": [
+        12,
+        12,
+        52,
+        52
+       ],
+       "label": "crane",
+       "score": 0.65
+      },
+      {
+       "box": [
+        10,
+        10,
+        50,
+        50
+       ],
+       "label": "ship",
+       "score": 0.6
+      }
+     ]
+    },
+    {
+     "name": "영상 밖으로 나간 부분 자르기",
+     "args": [
+      [
+       {
+        "x": 488,
+        "y": 0,
+        "dets": [
+         {
+          "box": [
+           480,
+           10,
+           540,
+           40
+          ],
+          "label": "ship",
+          "score": 0.5
+         },
+         {
+          "box": [
+           520,
+           10,
+           560,
+           40
+          ],
+          "label": "ship",
+          "score": 0.4
+         }
+        ]
+       }
+      ],
+      1000,
+      512
+     ],
+     "expect": [
+      {
+       "box": [
+        968,
+        10,
+        1000,
+        40
+       ],
+       "label": "ship",
+       "score": 0.5
+      }
+     ]
+    },
+    {
+     "name": "탐지 없음",
+     "args": [
+      [
+       {
+        "x": 0,
+        "y": 0,
+        "dets": []
+       }
+      ],
+      512,
+      512
+     ],
+     "expect": []
+    }
+   ],
+   "explanation": "- 타일 좌표 → 원본 좌표는 **타일 원점을 더하기만** 하면 된다. 축소·패딩한 타일이면 배율도 되돌려야 한다. 전처리에서 한 변환을 **정확히 역순으로** 되돌리는 것이 원칙이다.\n- 겹침 영역의 표적은 두 타일에서 모두 잡힌다. 타일 경계에서 잘린 쪽은 점수가 낮고 박스가 작다. 그래서 **원본 좌표에서 NMS** 를 하면 온전히 보인 쪽이 남는다.\n- 영상 밖 부분을 자르지 않으면 운용 화면 좌표 변환(픽셀 → 위경도)에서 범위 밖 좌표가 나와 지도 위에 엉뚱한 점이 찍힌다.",
+   "difficulty": 4,
+   "lessonId": "sdc-detect-brief"
+  }
+ ]
+}

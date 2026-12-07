@@ -1,0 +1,326 @@
+{
+  "chapterId": "to-part7",
+  "items": [
+    {
+      "id": "to-p7-q01",
+      "type": "mcq",
+      "stem": "Part 7 을 시간 안에 끝내기 위한 기본 읽기 전략은?",
+      "choices": [
+        "지문을 정독한 뒤 문제를 푼다",
+        "질문을 먼저 읽고 필요한 정보만 스캔한다",
+        "선지를 모두 외운 뒤 지문을 읽는다",
+        "마지막 문단부터 읽는다"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "54문항 53분에 정독은 불가능하다. **질문만 파악하고(선지는 나중) 지문을 스캔**한 뒤 해당 부분만 정독한다. 주제·목적 문제는 첫 단락만 읽으면 끝난다.",
+      "difficulty": 1,
+      "lessonId": "to-part7-strategy",
+      "tags": [
+        "Part7",
+        "전략"
+      ]
+    },
+    {
+      "id": "to-p7-q02",
+      "type": "mcq",
+      "stem": "복수 지문(이중·삼중)에서 반드시 나오는 문제 유형은?",
+      "choices": [
+        "동의어 문제",
+        "두 지문의 정보를 연결해야 풀리는 연계 문제",
+        "문장 삽입",
+        "NOT 문제"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "5문항 중 1~2문항이 연계 문제다. 예를 들어 광고의 '회원 10% 할인'과 이메일의 '저는 회원입니다'를 이어야 답이 나온다. **연계 문제는 마지막에** 푸는 것이 유리하다.",
+      "difficulty": 2,
+      "lessonId": "to-part7-strategy",
+      "tags": [
+        "복수지문"
+      ]
+    },
+    {
+      "id": "to-p7-q03",
+      "type": "mcq",
+      "stem": "Part 7 에서 오답일 가능성이 높은 선지의 특징은?",
+      "choices": [
+        "지문보다 짧다",
+        "all, always, never, only 같은 극단적 표현이 들어 있다",
+        "숫자가 있다",
+        "고유명사가 있다"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "**지나친 일반화**는 대표적 오답 패턴이다. 그 밖에 지문의 단어를 재사용하지만 의미가 다른 것, 절반만 맞는 것, 상식적으로 그럴듯하지만 지문에 근거가 없는 것도 오답이다. **정답은 반드시 지문에 근거가 있다.**",
+      "difficulty": 2,
+      "lessonId": "to-part7-strategy",
+      "tags": [
+        "오답패턴"
+      ]
+    },
+    {
+      "id": "to-p7-q04",
+      "type": "mcq",
+      "stem": "NOT / EXCEPT 문제를 후순위로 미루는 것이 좋은 이유는?",
+      "choices": [
+        "배점이 낮아서",
+        "선지 4개를 각각 지문에서 확인해야 해 시간이 오래 걸리는데, 다른 문제를 먼저 풀면 지문이 이미 파악되어 훨씬 빨라지기 때문",
+        "정답률이 낮아서",
+        "출제 빈도가 낮아서"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "배점은 모든 문항이 동일하다. **같은 배점이면 빨리 풀리는 것부터** 처리하는 것이 시간 전략의 기본이며, 추론 문제도 같은 이유로 후순위다.",
+      "difficulty": 2,
+      "lessonId": "to-part7-strategy",
+      "tags": [
+        "시간관리"
+      ]
+    },
+    {
+      "id": "to-p7-q05",
+      "type": "mcq",
+      "stem": "동의어 문제('The word X is closest in meaning to')를 풀 때 원칙은?",
+      "choices": [
+        "사전의 첫 번째 뜻을 고른다",
+        "해당 문장의 문맥에서 실제로 어떤 의미로 쓰였는지 확인한다",
+        "가장 어려운 단어를 고른다",
+        "발음이 비슷한 것을 고른다"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "사전적 1번 뜻이 아닌 경우가 대부분이다. 예를 들어 'address'는 토익에서 '주소'가 아니라 **'다루다·해결하다'** 로 자주 쓰인다. 반드시 그 문장을 읽고 판단한다.",
+      "difficulty": 2,
+      "lessonId": "to-part7-strategy",
+      "tags": [
+        "동의어"
+      ]
+    },
+    {
+      "id": "to-p7-q06",
+      "type": "mcq",
+      "stem": "시험 종료가 임박했는데 Part 7 문제가 남았을 때 가장 우선해야 할 일은?",
+      "choices": [
+        "남은 문제를 천천히 정확히 푼다",
+        "빈칸 없이 전부 마킹한다 (감점이 없으므로)",
+        "빈칸으로 남긴다",
+        "앞 문제를 재검토한다"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "토익은 **오답 감점이 없다**. 빈칸은 0점이지만 찍으면 25% 확률이 있다. **종료 3분 전에는 무조건 전부 마킹**하는 것을 습관으로 만든다.",
+      "difficulty": 1,
+      "lessonId": "to-part7-strategy",
+      "tags": [
+        "마킹"
+      ]
+    },
+    {
+      "id": "to-p7x-01",
+      "type": "mcq",
+      "stem": "'What is the purpose of the e-mail?' 문항의 근거가 있는 위치는?",
+      "choices": [
+        "첫 단락",
+        "중간 단락",
+        "마지막 단락",
+        "제목만"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "목적은 대개 첫 단락 1~2문장에 'I am writing to ~', 'This is to inform you ~' 형태로 나온다.",
+      "difficulty": 1,
+      "lessonId": "to-part7-types",
+      "tags": [
+        "Part7"
+      ]
+    },
+    {
+      "id": "to-p7x-02",
+      "type": "mcq",
+      "stem": "'What is Ms. Park asked to do?' 문항의 근거 위치로 가장 알맞은 것은?",
+      "choices": [
+        "첫 단락",
+        "마지막 단락의 요청 문장",
+        "제목",
+        "서명"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Please ~, Could you ~, We would appreciate it if ~ 같은 요청 표현이 마지막 단락에 온다.",
+      "difficulty": 2,
+      "lessonId": "to-part7-types",
+      "tags": [
+        "Part7"
+      ]
+    },
+    {
+      "id": "to-p7x-03",
+      "type": "mcq",
+      "stem": "광고 지문에서 할인 조건에 대한 문항의 근거가 있는 곳은?",
+      "choices": [
+        "헤드라인",
+        "제품 설명",
+        "별표(*)나 괄호의 작은 글씨",
+        "연락처"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "Offer valid until ~, Members only, with the purchase of ~ 같은 조건이 정답의 근거가 된다.",
+      "difficulty": 3,
+      "lessonId": "to-part7-types",
+      "tags": [
+        "광고"
+      ]
+    },
+    {
+      "id": "to-p7x-04",
+      "type": "mcq",
+      "stem": "NOT / EXCEPT 문항의 올바른 풀이법은?",
+      "choices": [
+        "첫 단락만 읽는다",
+        "선지 4개를 지문과 하나씩 대조해 소거한다",
+        "가장 긴 선지를 고른다",
+        "추론으로 판단한다"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "시간이 오래 걸리므로 세트의 마지막에 푼다. 지문에 있는 선지를 지우면 남는 하나가 정답이다.",
+      "difficulty": 2,
+      "lessonId": "to-part7-types",
+      "tags": [
+        "문제유형"
+      ]
+    },
+    {
+      "id": "to-p7x-05",
+      "type": "mcq",
+      "stem": "동의어(closest in meaning) 문항을 풀 때 기준으로 삼아야 하는 것은?",
+      "choices": [
+        "사전의 첫 번째 뜻",
+        "그 문장 안에서의 의미",
+        "선지의 난이도",
+        "단어의 어원"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "address 가 '다루다'인지 '주소'인지는 문맥이 결정한다. 선지를 그 자리에 넣어 읽어 보는 것이 확실하다.",
+      "difficulty": 3,
+      "lessonId": "to-part7-types",
+      "tags": [
+        "문제유형"
+      ]
+    },
+    {
+      "id": "to-p7x-06",
+      "type": "mcq",
+      "stem": "이중·삼중 지문에서 연계 문항을 찾는 열쇠로 가장 적절한 것은?",
+      "choices": [
+        "지문의 길이",
+        "두 지문에 함께 등장하는 이름·날짜·금액·플랜명",
+        "선지의 순서",
+        "단락 수"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "한 지문의 조건과 다른 지문의 표·수치를 결합해야 답이 나온다. 공통 고유명사에 표시해 두면 빠르다.",
+      "difficulty": 3,
+      "lessonId": "to-part7-practice",
+      "tags": [
+        "이중지문"
+      ]
+    },
+    {
+      "id": "to-p7x-07",
+      "type": "mcq",
+      "stem": "문자 메시지 지문에서 'I'm on it.' 의 의미로 가장 알맞은 것은?",
+      "choices": [
+        "무슨 뜻인지 모르겠다",
+        "지금 처리하겠다",
+        "그 위에 있다",
+        "동의하지 않는다"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "대화체 관용 표현이다. Will do.(그렇게 할게요), Same here.(저도요), Any luck?(잘 됐어요?)도 함께 외운다.",
+      "difficulty": 3,
+      "lessonId": "to-part7-practice",
+      "tags": [
+        "문자메시지"
+      ]
+    },
+    {
+      "id": "to-p7x-08",
+      "type": "mcq",
+      "stem": "다음 중 오답 선지의 전형적 특징으로 보기 어려운 것은?",
+      "choices": [
+        "always, only 같은 단정적 표현",
+        "지문에 없는 그럴듯한 내용",
+        "지문 내용을 뒤집은 서술",
+        "지문 표현을 다른 말로 바꾼 서술"
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "패러프레이징은 오히려 정답의 특징이다. 오답은 범위 초과·언급 없음·반대·단어 도용이 대표적이다.",
+      "difficulty": 3,
+      "lessonId": "to-part7-practice",
+      "tags": [
+        "오답패턴"
+      ]
+    },
+    {
+      "id": "to-p7x-09",
+      "type": "mcq",
+      "stem": "700점 목표에서 Part 7 54문항 중 목표로 삼을 정답 수는?",
+      "choices": [
+        "약 20개",
+        "약 30개",
+        "약 45개",
+        "54개 전부"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Part 7 은 30개를 확보하고 나머지는 일괄 마킹해도 700 에 도달할 수 있다. 앞쪽 단일 지문을 정확히 잡는 것이 우선이다.",
+      "difficulty": 2,
+      "lessonId": "to-part7-types",
+      "tags": [
+        "전략"
+      ]
+    },
+    {
+      "id": "to-p7x-10",
+      "type": "mcq",
+      "stem": "시간이 부족할 때 Part 7 에서 가장 먼저 풀어야 할 문항 유형은?",
+      "choices": [
+        "추론 문항",
+        "NOT/EXCEPT 문항",
+        "주제·목적 문항",
+        "문장 삽입 문항"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "주제·목적은 첫 단락만 읽으면 되므로 시간 대비 효율이 가장 높다.",
+      "difficulty": 2,
+      "lessonId": "to-part7-types",
+      "tags": [
+        "전략"
+      ]
+    }
+  ]
+}

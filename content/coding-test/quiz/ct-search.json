@@ -1,0 +1,116 @@
+{
+  "items": [
+    {
+      "id": "cts-param-signal",
+      "type": "mcq",
+      "difficulty": 2,
+      "lessonId": "ct-binary-search",
+      "tags": ["파라메트릭서치", "유형판별"],
+      "stem": "다음 중 **파라메트릭 서치**를 가장 먼저 의심해야 할 문제는?",
+      "choices": [
+        "$N \\le 15$ 인 도시를 모두 한 번씩 방문하는 최소 비용",
+        "가능한 한 많은 사람이 만족하도록 배송 간격을 정할 때, 그 최대 간격 (간격 범위 1 ~ 10억)",
+        "괄호 문자열이 올바른지 판정",
+        "두 정점 사이의 최단 거리"
+      ],
+      "answer": [1],
+      "explanation": "답의 범위가 매우 넓고(1~10억), '간격이 x 일 때 가능한가'는 배열을 한 번 훑으면 판정되며, 간격이 커질수록 만족하는 사람 수는 줄기만 하므로 단조성이 성립한다. 세 조건이 모두 맞으면 파라메트릭 서치다."
+    },
+    {
+      "id": "cts-monotonic",
+      "type": "short",
+      "difficulty": 3,
+      "lessonId": "ct-binary-search",
+      "tags": ["파라메트릭서치"],
+      "stem": "파라메트릭 서치를 적용하려면 판정 함수 `possible(x)` 가 어떤 성질을 만족해야 하는가? 세 글자로 답하시오.",
+      "answer": ["단조성", "단조", "monotonic", "단조 성질"],
+      "explanation": "x 가 커질 때 판정 결과가 O→X 또는 X→O 로 한 번만 바뀌어야 그 경계를 이분탐색으로 찾을 수 있다. 결과가 들쭉날쭉하면 절반을 버리는 근거가 사라진다."
+    },
+    {
+      "id": "cts-bisect-count",
+      "type": "mcq",
+      "difficulty": 2,
+      "lessonId": "ct-binary-search",
+      "tags": ["bisect"],
+      "stem": "정렬된 리스트 `arr` 에서 값 `x` 의 **개수**를 $O(\\log N)$ 에 구하는 식으로 옳은 것은?",
+      "choices": [
+        "`bisect_left(arr, x) - bisect_right(arr, x)`",
+        "`bisect_right(arr, x) - bisect_left(arr, x)`",
+        "`bisect_right(arr, x) - bisect_right(arr, x - 1)` 만 가능",
+        "`arr.count(x)`"
+      ],
+      "answer": [1],
+      "explanation": "`bisect_left` 는 x 가 시작되는 위치, `bisect_right` 는 x 가 끝난 다음 위치이므로 그 차이가 개수다. `arr.count(x)` 는 전체를 훑어 $O(N)$ 이다."
+    },
+    {
+      "id": "cts-bruteforce-n",
+      "type": "mcq",
+      "difficulty": 2,
+      "lessonId": "ct-bruteforce",
+      "tags": ["완전탐색", "복잡도"],
+      "stem": "$N$ 개 원소의 **모든 부분집합**을 확인하는 풀이를 쓰려 한다. 파이썬 기준 $10^7$ 연산 안에서 감당 가능한 $N$ 의 한계로 가장 알맞은 것은?",
+      "choices": ["$N \\le 10$", "$N \\le 23$ 내외", "$N \\le 100$", "$N \\le 1000$"],
+      "answer": [1],
+      "explanation": "$2^{23}\\approx8.4\\times10^6$ 이라 아슬아슬하게 들어오고 $2^{25}\\approx3.4\\times10^7$ 은 넘친다. 부분집합 완전탐색의 실전 한계는 20대 초반으로 기억해 두면 된다."
+    },
+    {
+      "id": "cts-backtrack-pop",
+      "type": "mcq",
+      "difficulty": 3,
+      "lessonId": "ct-bruteforce",
+      "tags": ["백트래킹"],
+      "stem": "백트래킹 코드에서 재귀 호출 뒤의 `chosen.pop()` 을 빠뜨리면 어떤 일이 벌어지는가?",
+      "choices": [
+        "재귀 깊이가 초과되어 즉시 에러가 난다",
+        "이전 가지에서 고른 원소가 그대로 남아 다음 가지의 탐색에 섞여 든다",
+        "결과는 같고 속도만 느려진다",
+        "가지치기가 동작하지 않아 완전탐색이 된다"
+      ],
+      "answer": [1],
+      "explanation": "`pop` 은 '이 선택을 없던 일로 되돌리는' 단계다. 빠뜨리면 상태가 계속 쌓여, 형제 가지를 탐색할 때 이전 가지의 선택이 남아 있는 잘못된 조합이 만들어진다."
+    },
+    {
+      "id": "cts-code-lower-bound",
+      "type": "code",
+      "lang": "python",
+      "difficulty": 2,
+      "lessonId": "ct-binary-search",
+      "tags": ["이분탐색"],
+      "entry": "solve",
+      "stem": "### 이상인 첫 원소 찾기\n\n오름차순 정렬된 배열 `arr` 과 값 `target` 이 주어진다. **`target` 이상인 첫 원소의 인덱스**를 반환하시오. 그런 원소가 없으면 `len(arr)` 을 반환한다.\n\n- $1 \\le$ 배열 길이 $\\le 200{,}000$\n- `bisect` 를 쓰지 말고 직접 구현하시오\n\n```\nsolve([1, 3, 3, 5, 7], 3) → 1\nsolve([1, 3, 3, 5, 7], 4) → 3\nsolve([1, 3, 3, 5, 7], 9) → 5\n```",
+      "starter": "def solve(arr, target):\n    lo, hi = 0, len(arr)\n    while lo < hi:\n        mid = (lo + hi) // 2\n        # TODO: arr[mid] 를 target 과 비교해 lo 또는 hi 를 옮긴다\n        break  # ← TODO 를 채운 뒤 이 줄을 지우세요 (없으면 무한 루프)\n    return lo\n",
+      "tests": [
+        { "name": "중복값의 첫 위치", "args": [[1, 3, 3, 5, 7], 3], "expect": 1 },
+        { "name": "없는 값", "args": [[1, 3, 3, 5, 7], 4], "expect": 3 },
+        { "name": "전부보다 큼", "args": [[1, 3, 3, 5, 7], 9], "expect": 5 },
+        { "name": "전부보다 작음", "args": [[1, 3, 3, 5, 7], 0], "expect": 0 },
+        { "name": "원소 하나", "args": [[5], 5], "expect": 0 },
+        { "name": "전부 같은 값", "args": [[2, 2, 2, 2], 2], "expect": 0 }
+      ],
+      "model": "def solve(arr, target):\n    lo, hi = 0, len(arr)\n    while lo < hi:\n        mid = (lo + hi) // 2\n        if arr[mid] < target:\n            lo = mid + 1\n        else:\n            hi = mid\n    return lo\n",
+      "explanation": "`hi` 를 `len(arr)` 로 잡고 `lo < hi` 로 도는 것이 요령이다. `arr[mid] < target` 이면 mid 는 절대 답이 아니므로 `lo = mid + 1`, 아니면 mid 자신이 후보이므로 `hi = mid` 로 남긴다. 범위가 매번 최소 1은 줄어 무한 루프가 나지 않는다.",
+      "hint": "arr[mid] < target 이면 답은 mid 오른쪽에 있다. 아니면 mid 도 후보다."
+    },
+    {
+      "id": "cts-code-cable",
+      "type": "code",
+      "lang": "python",
+      "difficulty": 3,
+      "lessonId": "ct-binary-search",
+      "tags": ["파라메트릭서치", "실버"],
+      "entry": "solve",
+      "stem": "### 랜선 자르기 (백준 1654 유형)\n\n길이가 `lines` 인 랜선들을 잘라 **길이가 모두 같은 랜선 `m` 개 이상**을 만들려 한다. 만들 수 있는 랜선의 **최대 길이**를 반환하시오. 랜선은 자를 수만 있고 이어 붙일 수 없으며 길이는 자연수다.\n\n- 랜선 개수 $\\le 10{,}000$, 각 길이 $\\le 2^{31}-1$, $m \\le 1{,}000{,}000$\n- 답이 0 인 경우는 입력으로 주어지지 않는다\n\n길이를 하나씩 늘려 보면 시간 초과다. **길이 $x$ 로 잘랐을 때 몇 개가 나오는지**는 한 번 훑으면 알 수 있으니, 그 $x$ 를 이분탐색하시오.\n\n```\nsolve([802, 743, 457, 539], 11) → 200\n```",
+      "starter": "def solve(lines, m):\n    def count(x):\n        # 길이 x 로 자르면 총 몇 개가 나오는가\n        return sum(l // x for l in lines)\n\n    lo, hi = 1, max(lines)\n    answer = 0\n    while lo <= hi:\n        mid = (lo + hi) // 2\n        # TODO: count(mid) >= m 이면 answer 갱신 후 lo 를, 아니면 hi 를 옮긴다\n        break  # ← TODO 를 채운 뒤 이 줄을 지우세요 (없으면 무한 루프)\n    return answer\n",
+      "tests": [
+        { "name": "예제", "args": [[802, 743, 457, 539], 11], "expect": 200 },
+        { "name": "딱 나누어떨어짐", "args": [[10, 10], 2], "expect": 10 },
+        { "name": "하나를 여러 개로", "args": [[100], 3], "expect": 33 },
+        { "name": "개수가 많을 때", "args": [[7, 7, 7], 21], "expect": 1 },
+        { "name": "길이가 제각각", "args": [[1000, 1, 1], 2], "expect": 500 }
+      ],
+      "model": "def solve(lines, m):\n    def count(x):\n        return sum(l // x for l in lines)\n\n    lo, hi = 1, max(lines)\n    answer = 0\n    while lo <= hi:\n        mid = (lo + hi) // 2\n        if count(mid) >= m:\n            answer = mid\n            lo = mid + 1\n        else:\n            hi = mid - 1\n    return answer\n",
+      "explanation": "길이를 늘리면 나오는 개수는 줄기만 하므로 '개수 $\\ge m$ 인가'는 단조 판정이다. 조건을 만족하면 답 후보로 저장한 뒤 더 큰 길이를 노리고(`lo = mid + 1`), 못 만들면 줄인다. 판정이 $O(N)$, 이분탐색이 $O(\\log(\\max))$ 라 전체는 $O(N\\log(\\max))$ 다.",
+      "hint": "possible 이면 answer 에 저장하고 lo = mid + 1 로 더 큰 값을 노린다."
+    }
+  ]
+}

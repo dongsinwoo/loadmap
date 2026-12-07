@@ -1,0 +1,163 @@
+{
+  "chapterId": "aws-iam",
+  "items": [
+    {
+      "id": "aws-iam-q01",
+      "type": "mcq",
+      "stem": "Ground Station 이 버킷에 객체를 쓰게 하는 올바른 방법은?",
+      "choices": [
+        "사람 액세스 키를 미션 프로파일에 넣는다",
+        "Ground Station 이 맡을(assume) 수 있는 작업용 역할(gs-delivery)에 PutObject 를 준다",
+        "버킷을 퍼블릭으로 연다",
+        "루트 계정 키를 EC2 에 둔다"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "작업은 역할이다. 신뢰 정책은 groundstation.amazonaws.com, 권한은 GetBucketLocation + PutObject. 같은 계정이면 역할 정책으로 충분하고, 버킷 이름은 aws-groundstation 으로 시작해야 한다.",
+      "difficulty": 2,
+      "lessonId": "aws-iam",
+      "tags": [
+        "역할"
+      ]
+    },
+    {
+      "id": "aws-iam-q02",
+      "type": "mcq",
+      "stem": "학습 역할에 `s3:*` 를 주면 안 되는 이유는?",
+      "choices": [
+        "S3 API 가 느려진다",
+        "원본 삭제 권한까지 학습 잡에 주어, 잡이 탈취되면 원본이 날아간다",
+        "SageMaker 가 거부한다",
+        "요금이 두 배가 된다"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "최소 권한은 편의의 반대가 아니라 사고 반경이다. 학습은 curated 읽기 + artifacts 쓰기면 충분하다.",
+      "difficulty": 2,
+      "lessonId": "aws-iam",
+      "tags": [
+        "최소권한"
+      ]
+    },
+    {
+      "id": "aws-iam-q03",
+      "type": "multi",
+      "stem": "시크릿을 두기에 **적절한 곳**을 모두 고르세요.",
+      "choices": [
+        "Secrets Manager 또는 SSM Parameter Store",
+        "학습 컨테이너 환경변수에 평문 토큰",
+        "Docker 이미지에 구운 액세스 키",
+        "KMS 키 정책으로 decrypt 대상을 제한"
+      ],
+      "answer": [
+        0,
+        3
+      ],
+      "explanation": "런타임에 역할이 읽고, 키 정책이 마지막 자물쇠다. 이미지와 환경변수에 심으면 유출 한 번에 같이 나간다.",
+      "difficulty": 2,
+      "lessonId": "aws-iam",
+      "tags": [
+        "시크릿"
+      ]
+    },
+    {
+      "id": "aws-iam-q04",
+      "type": "mcq",
+      "stem": "역할 정책은 허용인데 객체가 안 생긴다. 다음으로 볼 것은?",
+      "choices": [
+        "GPU 사양",
+        "버킷 정책의 명시적 Deny 나 KMS 키 정책이 쓰기를 막는지",
+        "Python 버전",
+        "CloudFront"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "같은 계정이면 역할 정책의 Allow 로 충분하지만, 버킷 정책이나 KMS 키 정책의 명시적 Deny 는 항상 이긴다. 교차 계정이라면 버킷 정책의 Allow 도 따로 필요하다. 막히면 하늘에선 성공, 디스크엔 없다.",
+      "difficulty": 3,
+      "lessonId": "aws-iam",
+      "tags": [
+        "버킷정책"
+      ]
+    },
+    {
+      "id": "aws-iam-q05",
+      "type": "mcq",
+      "stem": "일상 콘솔 작업에 루트 계정을 쓰지 않는 이유는?",
+      "choices": [
+        "루트는 서울 리전을 못 쓴다",
+        "루트는 잠그고 MFA, 일상은 Identity Center 세션으로 — 유출 반경을 나눈다",
+        "루트는 S3 를 못 본다",
+        "루트는 요금이 더 나온다"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "루트는 계정 전체의 열쇠다. 일상 작업에 쓰면 키 하나 유출이 회사 전체다.",
+      "difficulty": 1,
+      "lessonId": "aws-iam",
+      "tags": [
+        "루트"
+      ]
+    },
+    {
+      "id": "aws-iam-q06",
+      "type": "order",
+      "stem": "최소 권한을 줄여 가는 순서로 나열하세요.",
+      "choices": [
+        "읽기 전용에 가깝게 시작한다",
+        "CloudTrail 로 실제 호출 API 를 본다",
+        "쓰지 않은 액션을 제거한다",
+        "Access Analyzer 로 외부 공유를 점검한다"
+      ],
+      "answer": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "처음부터 완벽한 정책을 쓰지 않는다. 로그를 보고 줄이고, 외부 공유를 따로 본다.",
+      "difficulty": 2,
+      "lessonId": "aws-iam",
+      "tags": [
+        "최소권한"
+      ]
+    },
+    {
+      "id": "aws-iam-q07",
+      "type": "short",
+      "stem": "Ground Station 이 raw 버킷에 쓰기만 하는 역할의 권장 이름을 레슨대로 쓰세요. (소문자-하이픈)",
+      "answer": [
+        "gs-delivery"
+      ],
+      "explanation": "레슨의 역할 표: gs-delivery 는 콘택 결과 기록. 삭제와 다른 버킷은 주지 않는다.",
+      "difficulty": 1,
+      "lessonId": "aws-iam",
+      "tags": [
+        "역할"
+      ]
+    },
+    {
+      "id": "aws-iam-q08",
+      "type": "mcq",
+      "stem": "연구 계정과 운영 계정을 나눌 때 연구가 원본을 보는 바람직한 방법은?",
+      "choices": [
+        "운영 루트 키를 공유한다",
+        "복사본 또는 교차 계정 읽기 역할. 원본 삭제 권한은 주지 않는다",
+        "버킷을 퍼블릭으로 한다",
+        "raw 를 이메일로 보낸다"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "계정은 청구와 권한의 벽이다. 연구는 읽기만, 삭제는 보관 담당만.",
+      "difficulty": 2,
+      "lessonId": "aws-iam",
+      "tags": [
+        "계정"
+      ]
+    }
+  ]
+}

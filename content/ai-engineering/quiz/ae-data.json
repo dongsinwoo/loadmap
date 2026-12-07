@@ -1,0 +1,139 @@
+{
+  "chapterId": "ae-data",
+  "items": [
+    {
+      "id": "ae-dt-q01",
+      "type": "mcq",
+      "stem": "환자 1명당 CT 이미지가 여러 장인 데이터를 `train_test_split` 으로 나눴다. 검증 AUC 0.99, 실제 병원 배포 후 0.71. 원인은?",
+      "choices": [
+        "모델이 과적합됐다",
+        "그룹 누수 — 같은 환자의 이미지가 train/test 양쪽에 들어가 모델이 그 환자를 외웠다",
+        "테스트 데이터가 부족하다",
+        "정규화가 잘못됐다"
+      ],
+      "answer": [1],
+      "explanation": "**그룹 누수가 누수 유형 1위**다. 같은 환자의 다른 각도 사진은 거의 같은 이미지라, 모델이 그 환자를 외운 채 검증에서 맞힌다. 환자·화자·사용자·문서 같은 그룹 식별자가 있으면 `GroupKFold` 로 나눈다. 그리고 분할 직후 `assert not (set(tr) & set(te))` 를 박아 둔다.",
+      "difficulty": 2,
+      "lessonId": "ae-data-defects",
+      "tags": ["데이터누수"]
+    },
+    {
+      "id": "ae-dt-q02",
+      "type": "mcq",
+      "stem": "다음 코드의 문제는?\n\n```python\ndf[\"amount_z\"] = (df.amount - df.amount.mean()) / df.amount.std()\ntrain, test = train_test_split(df, test_size=0.2)\n```",
+      "choices": [
+        "std 가 0이면 나누기 오류가 난다",
+        "전체 데이터로 통계를 낸 뒤 분할해 test 정보가 train 에 스며들었다 (누수)",
+        "z-score 대신 min-max 를 써야 한다",
+        "문제 없다"
+      ],
+      "answer": [1],
+      "explanation": "**전처리를 분할 전에 하면 거의 항상 누수다.** 정규화·결측 대치·타깃 인코딩·어휘 사전 구축·이상치 제거 전부 해당한다. 순서는 반드시 **분할 → `fit(train)` → `transform(train, test)`** 다. scikit-learn 의 `Pipeline` 을 쓰면 구조적으로 강제된다.",
+      "difficulty": 2,
+      "lessonId": "ae-data-defects",
+      "tags": ["데이터누수", "전처리"]
+    },
+    {
+      "id": "ae-dt-q03",
+      "type": "mcq",
+      "stem": "라벨 오류를 30분 안에 대량으로 찾아내는 가장 효율적인 방법은?",
+      "choices": [
+        "전체 데이터를 다시 라벨링한다",
+        "학습 데이터에 대한 예측에서 '모델이 높은 확신으로 틀린' 샘플 상위 50개를 사람이 직접 본다",
+        "라벨 분포를 시각화한다",
+        "교차검증 점수를 본다"
+      ],
+      "answer": [1],
+      "explanation": "**모델이 확신을 갖고 틀렸다는 것은 그 샘플이 같은 라벨의 다른 샘플들과 확연히 다르다는 뜻**이다. `pred != label and confidence > 0.95` 로 정렬해 상위 50개를 보면 거의 항상 라벨 오류다. 데이터 품질을 올리는 가장 가성비 높은 30분 작업이다.",
+      "difficulty": 2,
+      "lessonId": "ae-data-defects",
+      "tags": ["라벨노이즈"]
+    },
+    {
+      "id": "ae-dt-q04",
+      "type": "mcq",
+      "stem": "라벨러 3명의 일치도(Cohen's kappa)가 0.31 로 측정됐다. 가장 먼저 할 일은?",
+      "choices": [
+        "라벨러를 교체한다",
+        "다수결로 라벨을 확정하고 학습을 진행한다",
+        "작업 정의와 가이드라인이 모호하다는 뜻이므로 정의부터 고친다",
+        "더 큰 모델을 쓴다"
+      ],
+      "answer": [2],
+      "explanation": "$\\kappa < 0.4$ 는 **사람끼리도 합의가 안 되는 작업**이라는 뜻이다. 이 상태에서 다수결로 라벨을 만들면 노이즈를 학습한다. **인간 일치도가 사실상의 성능 상한**이므로, 사람도 60%만 일치하는 작업에서 모델에게 90%를 요구할 수 없다. 경계 사례 예시를 넣어 가이드라인을 다시 쓰는 것이 먼저다.",
+      "difficulty": 3,
+      "lessonId": "ae-data-defects",
+      "tags": ["라벨품질"]
+    },
+    {
+      "id": "ae-dt-q05",
+      "type": "mcq",
+      "stem": "양성 1.5% 의 불균형 데이터에서 소수 클래스를 못 잡는다. **재학습 없이** 가장 먼저 시도할 것은?",
+      "choices": [
+        "SMOTE 로 오버샘플링",
+        "결정 임계값을 0.5 에서 PR 곡선 기준으로 조정",
+        "모델을 더 크게",
+        "학습률을 낮춘다"
+      ],
+      "answer": [1],
+      "explanation": "**임계값 조정은 가장 저평가된 기법이다.** 모델은 그대로 두고 임계값만 0.5 → 0.23 으로 바꾸면 재현율이 크게 오르는 경우가 많고, **재학습 비용이 0**이다. \"모델이 소수 클래스를 못 잡는다\"는 말의 절반은 사실 \"임계값을 안 만졌다\"는 뜻이다. 그 전에 지표부터 정확도 → PR-AUC·클래스별 재현율로 바꾼다.",
+      "difficulty": 2,
+      "lessonId": "ae-data-defects",
+      "tags": ["불균형", "임계값"]
+    },
+    {
+      "id": "ae-dt-q06",
+      "type": "mcq",
+      "stem": "학습 코드는 결측을 median(=34.2)으로 채우고, 서빙 코드는 0으로 채우고 있다. 이 결함의 이름과 근본 대책은?",
+      "choices": [
+        "과적합 — 정규화를 강화한다",
+        "학습/서빙 왜곡(training-serving skew) — 전처리를 모델과 함께 직렬화해 같은 코드를 쓰게 한다",
+        "데이터 드리프트 — 재학습한다",
+        "클래스 불균형 — 가중치를 준다"
+      ],
+      "answer": [1],
+      "explanation": "**가장 흔하고 가장 잡기 어려운 결함**이다. 에러가 나지 않고 성능만 조용히 나쁘다. 전처리를 학습 스크립트와 서빙 코드에 각각 구현하면 반드시 어긋난다. `Pipeline([(\"prep\", preprocessor), (\"clf\", model)])` 로 묶어 함께 저장하거나, 하나의 모듈을 양쪽에서 임포트한다.",
+      "difficulty": 3,
+      "lessonId": "ae-data-defects",
+      "tags": ["학습서빙왜곡"]
+    },
+    {
+      "id": "ae-dt-q07",
+      "type": "mcq",
+      "stem": "대출 심사 데이터에서 소득 컬럼의 결측을 평균으로 채웠다. 어떤 위험이 있는가?",
+      "choices": [
+        "평균이 왜곡된다",
+        "결측 자체가 신호(정보성 결측)일 수 있는데 그 신호를 지워버린다",
+        "메모리를 더 쓴다",
+        "위험 없다"
+      ],
+      "answer": [1],
+      "explanation": "소득 미기재는 그 자체로 강한 신호일 수 있다. **정보성 결측**은 채우기 전에 `df[\"income_missing\"] = df.income.isna().astype(int)` 로 결측 여부를 특징으로 보존한 뒤 채운다. 채우기 전에 **\"이 값이 왜 비어 있는가\"** 를 도메인 담당자에게 묻는 것이 순서다.",
+      "difficulty": 3,
+      "lessonId": "ae-data-defects",
+      "tags": ["결측"]
+    },
+    {
+      "id": "ae-dt-q08",
+      "type": "code",
+      "lang": "python",
+      "entry": "leaked_groups",
+      "stem": "### 그룹 누수 탐지\n\n학습셋과 테스트셋의 그룹 식별자 목록을 받아, **양쪽에 모두 나타나는 그룹**을 정렬된 리스트로 반환하시오.\n\n```python\nleaked_groups([\"u1\", \"u2\", \"u3\"], [\"u3\", \"u4\"])   # → [\"u3\"]\nleaked_groups([\"a\", \"b\"], [\"c\"])                  # → []\n```\n\n- 중복 입력이 들어와도 결과에는 한 번만 나온다\n- 데이터 크기가 수십만이어도 동작해야 한다 (리스트 `in` 탐색 금지)\n\n이 함수는 분할 코드 바로 뒤 `assert not leaked_groups(tr, te)` 로 쓰인다.",
+      "starter": "def leaked_groups(train_groups, test_groups):\n    # TODO: 교집합을 정렬해 반환\n    pass\n",
+      "tests": [
+        { "name": "한 그룹 누수", "args": [["u1", "u2", "u3"], ["u3", "u4"]], "expect": ["u3"] },
+        { "name": "누수 없음", "args": [["a", "b"], ["c"]], "expect": [] },
+        { "name": "정렬된 다중 누수", "args": [["c", "a", "b"], ["b", "c", "z"]], "expect": ["b", "c"] },
+        { "name": "중복 입력 — 결과는 한 번만", "args": [["a", "a", "b"], ["b", "b", "b"]], "expect": ["b"] },
+        { "name": "빈 학습셋", "args": [[], ["x"]], "expect": [] },
+        { "name": "빈 테스트셋", "args": [["x"], []], "expect": [] },
+        { "name": "완전 일치", "args": [["p", "q"], ["q", "p"]], "expect": ["p", "q"] }
+      ],
+      "model": "def leaked_groups(train_groups, test_groups):\n    return sorted(set(train_groups) & set(test_groups))\n",
+      "explanation": "`set` 교집합은 $O(N+M)$ 이다. 리스트로 `in` 을 쓰면 $O(N \\times M)$ 이라 10만 × 10만에서 사실상 끝나지 않는다 — **자료구조 하나 차이로 몇 시간과 몇 초가 갈리는** 전형적인 사례다. `sorted()` 로 감싸는 이유는 `set` 의 순회 순서가 보장되지 않아 테스트와 로그가 불안정해지기 때문이다.",
+      "difficulty": 1,
+      "lessonId": "ae-data-defects",
+      "tags": ["구현", "데이터누수"]
+    }
+  ]
+}

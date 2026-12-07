@@ -1,0 +1,40 @@
+{
+  "id": "ep-mock-02",
+  "subjectId": "embedded-practical",
+  "kind": "practical",
+  "title": "임베디드기사 실기 모의고사 2회 (예상 문제)",
+  "durationMin": 150,
+  "notice": "기출에서 반복되는 인접 개념을 중심으로 구성한 예상 20문항입니다. 1회를 푼 뒤 오답 정리를 마치고 도전하세요.",
+  "sections": [
+    { "id": "s1", "name": "임베디드 하드웨어", "count": 5 },
+    { "id": "s2", "name": "임베디드 펌웨어", "count": 5 },
+    { "id": "s3", "name": "임베디드 플랫폼", "count": 5 },
+    { "id": "s4", "name": "임베디드 소프트웨어", "count": 5 }
+  ],
+  "scoring": { "passTotal": 0.6, "perSectionCutoff": false },
+  "items": [
+    { "id": "epm2-01", "sectionId": "s1", "type": "short", "stem": "단위 시간당 접근되는 메모리의 수를 증가시켜 메모리 대역폭을 높이는 기법으로, RAS 와 CAS 로 메모리 모듈을 관리하는 것은?", "answer": ["메모리 인터리빙", "인터리빙", "Memory Interleaving"], "explanation": "칩 선택 비트의 위치에 따라 상위/하위 인터리빙으로 나뉜다.", "difficulty": 2, "lessonId": "ep-arch" },
+    { "id": "epm2-02", "sectionId": "s1", "type": "short", "stem": "I2C 와 SPI 에서 사용하는 신호선을 각각 모두 쓰시오.", "answer": ["I2C: SCL, SDA / SPI: SCLK, MOSI, MISO, SS", "I2C 는 SCL·SDA, SPI 는 SCLK·MOSI·MISO·SS"], "explanation": "I2C 는 2선 반이중이며 풀업 저항이 필요하고, SPI 는 4선 전이중이다.", "difficulty": 2, "lessonId": "ep-periph" },
+    { "id": "epm2-03", "sectionId": "s1", "type": "numeric", "stem": "12V 전원에 3kΩ 과 1kΩ 저항이 직렬 연결되어 있을 때 1kΩ 양단의 전압은 몇 V 인가?", "answer": { "value": 3, "tol": 0.01 }, "explanation": "분압 법칙 V = 12 × 1k/(3k+1k) = 3V.", "difficulty": 2, "lessonId": "ep-logic" },
+    { "id": "epm2-04", "sectionId": "s1", "type": "short", "stem": "페이지 테이블 접근에 따른 지연 문제를 해결하기 위해 최근 사용된 페이지 테이블 항목을 유지하는 변환 버퍼는?", "answer": ["TLB", "Translation Lookaside Buffer"], "explanation": "가상 주소를 물리 주소로 변환하는 하드웨어는 MMU 이고, TLB 는 그 변환 결과의 캐시다.", "difficulty": 2, "lessonId": "ep-arch" },
+    { "id": "epm2-05", "sectionId": "s1", "type": "short", "stem": "DMA 의 두 가지 동작 방식을 쓰고 각각을 설명하시오.", "answer": ["Cycle Stealing 과 Burst Mode", "사이클 스틸링, 버스트 모드"], "explanation": "Cycle Stealing 은 CPU 가 버스를 쓰지 않는 사이클에만 접근하는 방식, Burst Mode 는 DMA 가 버스를 점유해 처리한 뒤 해제하는 방식이다.", "difficulty": 3, "lessonId": "ep-arch" },
+
+    { "id": "epm2-06", "sectionId": "s2", "type": "short", "stem": "플래시 메모리를 블록 디바이스처럼 사용하기 위한 기술로, 하드웨어 장치와 VFS 사이에 표준 인터페이스를 제공하는 것은?", "answer": ["MTD", "Memory Technology Device"], "explanation": "플래시를 여러 파티션으로 나눌 수 있게 한다.", "difficulty": 2, "lessonId": "ep-boot" },
+    { "id": "epm2-07", "sectionId": "s2", "type": "short", "stem": "ARM SoC 에서 초기화 이후 RAM 을 0x00번지에 할당하도록 메모리 구조를 변경하는 기법과, 그렇게 하는 이유를 쓰시오.", "answer": ["메모리 리매핑 — 예외 처리·인터럽트 벡터를 런타임에 변경하기 위해", "메모리 리매핑, 인터럽트 벡터를 런타임에 수정하기 위해"], "explanation": "전원 인가 시에는 리셋 벡터를 읽어야 하므로 0번지가 ROM 이어야 한다.", "difficulty": 4, "lessonId": "ep-boot" },
+    { "id": "epm2-08", "sectionId": "s2", "type": "order", "stem": "커널 포팅 과정을 순서대로 나열하시오.", "choices": ["커널 소스 풀기", "커널 패치", "커널 Configuration", "커널 컴파일", "tftp 전송", "플래시 퓨징"], "answer": [0, 1, 2, 3, 4, 5], "explanation": "소스 → 패치 → 설정 → 컴파일 → 전송 → 퓨징.", "difficulty": 3, "lessonId": "ep-porting" },
+    { "id": "epm2-09", "sectionId": "s2", "type": "short", "stem": "디바이스 드라이버 작성 절차 5단계를 쓰시오.", "answer": ["이름·주번호 결정 → 코어 함수 구현 → file_operations 래퍼 작성 → 커널에 등록(register_chrdev, insmod) → mknod 로 장치 파일 생성"], "explanation": "커널 등록은 register_XXXdev(), 장치 파일 생성은 mknod 명령이다.", "difficulty": 4, "lessonId": "ep-driver" },
+    { "id": "epm2-10", "sectionId": "s2", "type": "short", "stem": "커널 공간에서 사용자 공간으로, 사용자 공간에서 커널 공간으로 데이터를 복사하는 함수를 각각 쓰시오.", "answer": ["copy_to_user(), copy_from_user()", "copy_to_user / copy_from_user"], "explanation": "사용자 포인터는 유효성을 신뢰할 수 없어 검증과 페이지 폴트 처리를 포함한 전용 함수를 써야 한다.", "difficulty": 2, "lessonId": "ep-sync" },
+
+    { "id": "epm2-11", "sectionId": "s3", "type": "short", "stem": "교착 상태의 발생 조건 4가지를 쓰시오.", "answer": ["상호배제, 점유와 대기, 비선점, 환형 대기", "상호 배제 / 점유와 대기 / 비선점 / 순환 대기"], "explanation": "네 조건이 모두 성립해야 발생하므로 하나만 깨뜨려도 예방된다.", "difficulty": 2, "lessonId": "ep-process" },
+    { "id": "epm2-12", "sectionId": "s3", "type": "short", "stem": "SJF 의 기아 문제를 aging 기법으로 해결하는 스케줄링 기법의 이름과 우선순위 계산식을 쓰시오.", "answer": ["HRN — (대기 시간 + 서비스 시간) / 서비스 시간", "HRN, (대기시간+서비스시간)/서비스시간"], "explanation": "값이 클수록 우선순위가 높다.", "difficulty": 3, "lessonId": "ep-process" },
+    { "id": "epm2-13", "sectionId": "s3", "type": "mcq", "stem": "다음 중 마이크로 커널의 특징으로 옳은 것은?", "choices": ["모든 기능을 커널과 같은 메모리 공간에 적재한다", "핵심 기능만 커널에 두고 나머지는 서버 형태로 제공한다", "드라이버 추가 시 반드시 커널을 재빌드해야 한다", "컴포넌트 간 통신 오버헤드가 전혀 없다"], "answer": [1], "explanation": "①③은 모놀리식 커널의 특징이고, 마이크로 커널은 서버 간 메시지 통신 오버헤드가 존재한다.", "difficulty": 2, "lessonId": "ep-os" },
+    { "id": "epm2-14", "sectionId": "s3", "type": "short", "stem": "커널 동기화에서 완료 변수(completion)의 동작을 설명하시오.", "answer": ["대기 태스크는 wait_for_completion() 을 호출하고 이벤트 발생 시 complete() 로 대기 태스크를 깨운다"], "explanation": "2023년 서술형 기출이다.", "difficulty": 3, "lessonId": "ep-sync" },
+    { "id": "epm2-15", "sectionId": "s3", "type": "short", "stem": "리눅스 커널 소스 트리에서 프로세스 관리, 메모리 관리, 파일 시스템, 네트워크에 해당하는 디렉터리를 각각 쓰시오.", "answer": ["kernel, mm, fs, net", "/kernel, /mm, /fs, /net"], "explanation": "디바이스 드라이버는 drivers, 초기화는 init, 아키텍처 종속 코드는 arch 다.", "difficulty": 3, "lessonId": "ep-os" },
+
+    { "id": "epm2-16", "sectionId": "s4", "type": "short", "stem": "로더의 4가지 기능을 쓰시오.", "answer": ["할당, 연결, 재배치, 적재", "Allocation, Linking, Relocation, Loading"], "explanation": "이 네 기능을 모두 수행하는 것이 직접 연결 로더다.", "difficulty": 3, "lessonId": "ep-tools" },
+    { "id": "epm2-17", "sectionId": "s4", "type": "short", "stem": "UML 의 관계 중 속이 채워진 마름모로 표현하며 생명주기를 공유하는 관계와, 속 빈 마름모로 표현하는 관계의 이름을 각각 쓰시오.", "answer": ["포함 관계(Composition), 집합 관계(Aggregation)", "Composition, Aggregation", "포함, 집합"], "explanation": "포함은 전체가 소멸하면 부분도 소멸, 집합은 부분이 남는다.", "difficulty": 3, "lessonId": "ep-uml" },
+    { "id": "epm2-18", "sectionId": "s4", "type": "short", "stem": "화이트박스 테스트의 유형을 3가지 쓰시오.", "answer": ["기초 경로 검사, 조건 검사, 루프 검사", "기초 경로, 조건, 루프, 데이터 흐름 검사"], "explanation": "블랙박스는 동등분할·경계값 분석·원인결과 그래프·오류 예측이다. 2016년 기출.", "difficulty": 2, "lessonId": "ep-debug" },
+    { "id": "epm2-19", "sectionId": "s4", "type": "code", "stem": "다음 pthread 코드의 (A), (B), (C) 에 들어갈 함수 이름을 쓰시오.\n\nvoid *t_function(void *data) {\n    (C)(&mutex_lock);\n    /* critical section */\n    pthread_mutex_unlock(&mutex_lock);\n}\nint main() {\n    (A)(&mutex_lock, NULL);\n    pthread_create(&p_thread, NULL, t_function, (void *)&a);\n    (B)(&p_thread, (void **)&status);\n}", "model": "(A) pthread_mutex_init\n(B) pthread_join\n(C) pthread_mutex_lock", "explanation": "뮤텍스는 init → lock → unlock → destroy, 스레드는 create → join 순이다.", "difficulty": 3, "lessonId": "ep-sync" },
+    { "id": "epm2-20", "sectionId": "s4", "type": "short", "stem": "gcc 최적화 옵션 -O0, -O1, -O2, -O3 의 의미를 각각 한 줄로 쓰시오.", "answer": ["-O0 최적화 없음, -O1 코드 크기와 실행 시간만, -O2 메모리·속도를 희생하지 않는 범위의 모든 최적화, -O3 인라인 함수와 레지스터까지 최적화"], "explanation": "임베디드에서는 코드 크기 우선인 -Os 도 자주 쓴다.", "difficulty": 3, "lessonId": "ep-tools" }
+  ]
+}

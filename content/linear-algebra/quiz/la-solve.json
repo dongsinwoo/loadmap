@@ -1,0 +1,74 @@
+{
+  "chapterId": "la-solve",
+  "items": [
+    {
+      "id": "la-s-q01",
+      "type": "mcq",
+      "stem": "$A$ 가 $4\\times6$ 이고 $\\text{rank}(A)=3$, $\\text{rank}([A|\\mathbf{b}])=3$ 이다. $A\\mathbf{x}=\\mathbf{b}$ 의 해는?",
+      "choices": ["해 없음", "유일해", "자유변수 3개인 무한개 해", "자유변수 1개인 무한개 해"],
+      "answer": [2],
+      "explanation": "$\\text{rank}(A)=\\text{rank}([A|\\mathbf{b}])$ 이므로 해가 존재한다. 변수는 $n=6$ 개, rank 는 3 이므로 자유변수는 $6-3=3$ 개, 즉 무한개 해다.",
+      "difficulty": 2,
+      "lessonId": "la-elimination",
+      "tags": ["rank", "해의구조"]
+    },
+    {
+      "id": "la-s-q02",
+      "type": "mcq",
+      "stem": "$\\text{rank}(A) < \\text{rank}([A|\\mathbf{b}])$ 인 상황의 기하적 의미로 옳은 것은?",
+      "choices": [
+        "$\\mathbf{b}$ 가 $A$ 의 열공간 안에 있다",
+        "$\\mathbf{b}$ 가 $A$ 의 열공간 밖에 있다",
+        "$A$ 의 영공간이 자명하다",
+        "$A$ 가 정사각행렬이다"
+      ],
+      "answer": [1],
+      "explanation": "$\\mathbf{b}$ 를 붙였더니 rank 가 올라갔다는 것은 $\\mathbf{b}$ 가 기존 열들로 만들 수 없는 새로운 방향을 추가했다는 뜻이다. 즉 $\\mathbf{b}\\notin C(A)$ 이고 해가 없다. 이때 최소제곱법으로 $\\mathbf{b}$ 의 열공간 성분만 근사한다.",
+      "difficulty": 2,
+      "lessonId": "la-elimination",
+      "tags": ["rank", "열공간"]
+    },
+    {
+      "id": "la-s-q03",
+      "type": "mcq",
+      "stem": "$A\\mathbf{x}=\\mathbf{b}$ 의 해집합에 대한 설명으로 옳은 것은? (단 $\\mathbf{b}\\ne\\mathbf{0}$ 이고 해가 존재한다)",
+      "choices": [
+        "해집합은 항상 부분공간이다",
+        "해집합은 특수해 하나에 영공간을 더한 아핀 집합이다",
+        "해집합은 반드시 원점을 포함한다",
+        "해집합의 차원은 $\\text{rank}(A)$ 다"
+      ],
+      "answer": [1],
+      "explanation": "두 해의 차는 항상 영공간에 있으므로 $\\mathbf{x}=\\mathbf{x}_p+\\mathbf{x}_n$ 구조를 갖는다. $\\mathbf{b}\\ne\\mathbf{0}$ 이면 $\\mathbf{x}=\\mathbf{0}$ 은 해가 아니므로 원점을 지나지 않고, 따라서 부분공간이 아니라 평행이동된 아핀 집합이다.",
+      "difficulty": 2,
+      "lessonId": "la-elimination",
+      "tags": ["해의구조", "영공간"]
+    },
+    {
+      "id": "la-s-q04",
+      "type": "mcq",
+      "stem": "같은 $A$ 에 대해 서로 다른 $\\mathbf{b}$ 가 100개 주어졌을 때 가장 효율적인 풀이 전략은?",
+      "choices": [
+        "$A^{-1}$ 을 구해 100번 곱한다",
+        "$LU$ 분해를 한 번 하고 100번 전진·후진 대입한다",
+        "매번 가우스 소거를 처음부터 반복한다",
+        "크래머 공식을 100번 적용한다"
+      ],
+      "answer": [1],
+      "explanation": "$LU$ 분해는 $O(n^3)$ 을 한 번만 치르고, 이후 $\\mathbf{b}$ 마다 $O(n^2)$ 의 대입만 하면 된다. 역행렬을 명시적으로 구하는 것은 비용이 더 크고 수치적으로도 불안정하며, 희소행렬의 희소성을 파괴한다. 크래머 공식은 $O(n!)$ 급으로 실용성이 없다.",
+      "difficulty": 2,
+      "lessonId": "la-elimination",
+      "tags": ["LU분해", "수치해석"]
+    },
+    {
+      "id": "la-s-q05",
+      "type": "cloze",
+      "stem": "$A$ 가 $m\\times n$ 이고 $\\text{rank}(A)=r$ 일 때, 영공간의 차원은 (1) 이고 열공간의 차원은 (2) 이다. (식으로 답하시오. 예: n-r)",
+      "answer": ["n-r|n - r", "r"],
+      "explanation": "rank-nullity 정리에 의해 $\\dim N(A) = n - r$ 이다. 열공간의 차원은 정의상 rank 와 같은 $r$ 이다. 입력 공간 $\\mathbb{R}^n$ 이 행공간($r$차원)과 영공간($n-r$차원)으로 정확히 쪼개진다.",
+      "difficulty": 2,
+      "lessonId": "la-elimination",
+      "tags": ["rank-nullity"]
+    }
+  ]
+}

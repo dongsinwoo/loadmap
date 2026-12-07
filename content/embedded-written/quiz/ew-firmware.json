@@ -1,0 +1,123 @@
+{
+  "chapterId": "ew-firmware",
+  "items": [
+    {
+      "id": "ew-f-q01",
+      "type": "order",
+      "stem": "MCU 에 전원이 들어온 뒤 main() 이 호출되기까지의 순서를 나열하시오.",
+      "choices": [
+        "리셋 벡터를 읽고 스택 포인터(SP) 초기화",
+        ".data 섹션을 플래시에서 RAM 으로 복사",
+        ".bss 섹션을 0 으로 채움",
+        "클럭 설정 후 main() 호출"
+      ],
+      "answer": [0, 1, 2, 3],
+      "explanation": "이 과정을 스타트업 코드가 담당한다. main() 이 시작되기 전에 전역 변수가 이미 올바른 값을 갖고 있는 이유가 바로 이 복사·초기화 덕분이다.",
+      "difficulty": 2,
+      "lessonId": "ew-firmware",
+      "tags": ["부팅"]
+    },
+    {
+      "id": "ew-f-q02",
+      "type": "mcq",
+      "stem": "`int a = 10;` 같은 초기값 있는 전역 변수가 .data 섹션에 들어가는데, 이 섹션이 플래시와 RAM 양쪽에 관련되는 이유는?",
+      "choices": [
+        "컴파일러 버그 때문",
+        "초기값은 전원이 꺼져도 남아야 하므로 플래시에 저장하고, 실행 중에는 값을 바꿔야 하므로 시작 시 RAM 으로 복사하기 때문",
+        "플래시가 더 빠르기 때문",
+        "RAM 용량이 부족하기 때문"
+      ],
+      "answer": [1],
+      "explanation": "링커 스크립트에서 `> RAM AT> FLASH` 로 표현되는 부분이다. 그래서 펌웨어 크기 계산에서 Flash=text+data, RAM=data+bss 로 .data 가 양쪽에 모두 들어간다.",
+      "difficulty": 3,
+      "lessonId": "ew-firmware",
+      "tags": ["메모리맵"]
+    },
+    {
+      "id": "ew-f-q03",
+      "type": "mcq",
+      "stem": "초기값이 없는 전역 변수(.bss)가 펌웨어 바이너리 파일 크기를 늘리지 않는 이유는?",
+      "choices": [
+        "컴파일러가 최적화로 제거하기 때문",
+        "값이 모두 0 이므로 '어디부터 어디까지 0' 이라는 정보만 남기고 시작할 때 RAM 에서 0 으로 채우기 때문",
+        "RAM 에만 존재하는 가상의 영역이기 때문",
+        "링커가 무시하기 때문"
+      ],
+      "answer": [1],
+      "explanation": "0 을 수천 개 파일에 저장할 이유가 없다. 다만 RAM 은 실제로 차지하므로, RAM 사용량 계산에는 반드시 포함해야 한다.",
+      "difficulty": 3,
+      "lessonId": "ew-firmware",
+      "tags": ["메모리맵"]
+    },
+    {
+      "id": "ew-f-q04",
+      "type": "numeric",
+      "stem": "`arm-none-eabi-size` 결과가 text=40000, data=2000, bss=8000 바이트일 때 RAM 사용량은 몇 바이트인가? (스택·힙 제외)",
+      "answer": { "value": 10000, "tol": 1 },
+      "explanation": "RAM = data + bss = 2000 + 8000 = 10000 바이트다. Flash 사용량은 text + data = 42000 바이트로, .data 가 양쪽에 모두 계산된다는 점이 핵심이다.",
+      "difficulty": 3,
+      "lessonId": "ew-firmware",
+      "tags": ["메모리계산"],
+      "hint": "RAM = data + bss, Flash = text + data"
+    },
+    {
+      "id": "ew-f-q05",
+      "type": "mcq",
+      "stem": "U-Boot 의 `bootcmd` 와 `bootargs` 의 차이는?",
+      "choices": [
+        "같은 것이며 별칭 관계다",
+        "bootcmd 는 부트로더가 자동 부팅 시 실행할 명령이고, bootargs 는 커널에게 전달할 인자 문자열(root=, console= 등)이다",
+        "bootcmd 는 커널 인자, bootargs 는 부트로더 명령이다",
+        "bootargs 는 하드웨어 초기화 설정이다"
+      ],
+      "answer": [1],
+      "explanation": "bootcmd 는 '커널을 어디서 읽어 어떻게 부팅할지', bootargs 는 '커널이 부팅 후 루트 파일시스템을 어디서 찾을지'를 정한다. 설정 후 saveenv 로 저장해야 유지된다.",
+      "difficulty": 3,
+      "lessonId": "ew-firmware",
+      "tags": ["부트로더"]
+    },
+    {
+      "id": "ew-f-q06",
+      "type": "mcq",
+      "stem": "크로스 컴파일 툴체인 `arm-none-eabi-gcc` 에서 'none-eabi' 가 의미하는 것은?",
+      "choices": [
+        "부동소수점을 지원하지 않음",
+        "특정 벤더가 없고 운영체제가 없는(베어메탈) 환경용 임베디드 ABI 라는 뜻",
+        "네트워크 기능이 없음",
+        "32 비트 전용"
+      ],
+      "answer": [1],
+      "explanation": "툴체인 이름은 아키텍처-벤더-OS-ABI 순이다. 리눅스가 올라간 보드용은 arm-linux-gnueabihf-gcc 를 쓰며, 여기서 hf 는 하드웨어 FPU 사용을 뜻한다.",
+      "difficulty": 3,
+      "lessonId": "ew-firmware",
+      "tags": ["크로스컴파일"]
+    },
+    {
+      "id": "ew-f-q07",
+      "type": "mcq",
+      "stem": "플래시에 그대로 기록할 수 있는 순수 바이너리 형식의 파일 확장자는?",
+      "choices": [".elf", ".bin", ".map", ".o"],
+      "answer": [1],
+      "explanation": ".elf 는 디버깅 정보와 섹션 헤더가 포함된 형식이고, .map 은 심볼·주소 배치표, .o 는 컴파일만 끝난 목적 파일이다. objcopy -O binary 로 .elf 에서 .bin 을 만든다.",
+      "difficulty": 2,
+      "lessonId": "ew-firmware",
+      "tags": ["빌드"]
+    },
+    {
+      "id": "ew-f-q08",
+      "type": "mcq",
+      "stem": "OTA 펌웨어 업데이트에서 A/B 뱅크 방식을 사용하는 이유는?",
+      "choices": [
+        "업데이트 속도를 높이기 위해",
+        "실행 중인 영역과 기록하는 영역을 분리해, 업데이트 중 전원이 꺼지거나 검증에 실패해도 이전 펌웨어로 되돌릴 수 있게 하기 위해",
+        "플래시 용량을 절약하기 위해",
+        "부트로더를 없애기 위해"
+      ],
+      "answer": [1],
+      "explanation": "실행 중인 영역에 직접 덮어쓰다 전원이 끊기면 기기가 벽돌이 된다. 새 이미지를 B 뱅크에 쓰고 CRC 검증에 통과했을 때만 부팅 대상을 전환하며, 부팅 실패 시 자동 롤백한다.",
+      "difficulty": 3,
+      "lessonId": "ew-firmware",
+      "tags": ["펌웨어업데이트"]
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "chapterId": "es-interview",
+  "items": [
+    {
+      "id": "es-iv-q01",
+      "type": "cloze",
+      "stem": "자기소개의 \"현재\" 부분입니다. 빈칸을 채우세요.\n\n> I'm an embedded software engineer (1)_____ three years of experience (2)_____ automotive firmware.\n\n각각 전치사 한 단어",
+      "answer": ["with", "in"],
+      "explanation": "`with N years of experience in ___` 는 자기소개의 표준 뼈대다. 자기소개는 **현재 → 과거 → 미래(지원 이유)** 순서로 60~90초가 적정하다.",
+      "difficulty": 2,
+      "lessonId": "es-interview",
+      "tags": ["자기소개"]
+    },
+    {
+      "id": "es-iv-q02",
+      "type": "cloze",
+      "stem": "STAR 구조의 각 단계를 여는 문장입니다. 빈칸을 채우세요.\n\n> **S**: At my previous company, we were having boot time issues.\n> **T**: I was (1)_____ for the bootloader.\n> **A**: So I (2)_____ to profile each init stage.\n> **R**: As a (3)_____, boot time dropped from 8 seconds to 3.\n\n각각 한 단어",
+      "answer": ["responsible", "decided", "result"],
+      "explanation": "**S**ituation → **T**ask → **A**ction → **R**esult. 경험 질문은 전부 이 구조로 처리된다. 특히 **Result에는 반드시 숫자**를 넣는다 — `It worked well` 보다 `dropped from 8 seconds to 3` 이 백 배 강하다.",
+      "difficulty": 2,
+      "lessonId": "es-interview",
+      "tags": ["STAR"]
+    },
+    {
+      "id": "es-iv-q03",
+      "type": "short",
+      "stem": "면접관이 `What's your weakness?` 라고 물었습니다. **위임을 잘 못하는 성향**을 진짜 약점으로 답하세요.\n\n> 저는 위임하기보다 혼자 너무 많이 떠안는 편입니다.\n> (I tend to 로 시작, take on too much myself / instead of delegating 사용)",
+      "answer": [
+        "I tend to take on too much myself instead of delegating.",
+        "I tend to take on too much myself instead of delegating",
+        "I tend to take on too much myself, instead of delegating."
+      ],
+      "explanation": "약점 질문은 **치명적이지 않은 진짜 약점 + 개선 노력** 구조로 답한다. `I'm a perfectionist.` 는 면접관이 가장 싫어하는 클리셰다. 답변 뒤에 `I've been working on it by ___` 를 붙이면 완성된다.",
+      "difficulty": 3,
+      "lessonId": "es-interview",
+      "tags": ["면접", "약점"]
+    },
+    {
+      "id": "es-iv-q04",
+      "type": "short",
+      "stem": "퇴사 이유를 **부정 없이 긍정 프레임으로** 답하세요.\n\n> 지금 자리보다 더 깊은 기술적 경험을 찾고 있습니다.\n> (I'm looking for 로 시작, more technical depth than my current role offers 사용)",
+      "answer": [
+        "I'm looking for more technical depth than my current role offers.",
+        "I'm looking for more technical depth than my current role offers",
+        "I am looking for more technical depth than my current role offers.",
+        "I am looking for more technical depth than my current role offers"
+      ],
+      "explanation": "퇴사 이유에서 **전 직장·상사 험담은 즉시 감점**이다. \"무엇이 싫었나\"가 아니라 \"무엇을 찾고 있나\"로 프레임을 바꾼다. 연봉 불만도 `I want to grow into a position with more ownership.` 로 돌린다.",
+      "difficulty": 3,
+      "lessonId": "es-interview",
+      "tags": ["면접", "퇴사이유"]
+    },
+    {
+      "id": "es-iv-q05",
+      "type": "short",
+      "stem": "면접 끝에 `Do you have any questions for us?` 를 받았습니다. **첫 6개월의 성공 기준**을 묻는 역질문을 영작하세요.\n\n> 이 자리에서 첫 6개월 동안의 성공은 어떤 모습일까요?\n> (What does success look like 로 시작, in this role in the first six months 사용)",
+      "answer": [
+        "What does success look like in this role in the first six months?",
+        "What does success look like in this role in the first six months",
+        "What does success look like in this role in the first 6 months?"
+      ],
+      "explanation": "역질문은 **평가 항목이다.** `No, I don't have any questions.` 는 관심 없음으로 해석된다. 성공 기준, 팀 구성, 현재 과제, 다음 절차 — 최소 2개는 준비할 것.",
+      "difficulty": 3,
+      "lessonId": "es-interview",
+      "tags": ["역질문"]
+    },
+    {
+      "id": "es-iv-q06",
+      "type": "cloze",
+      "stem": "면접 중 생각할 시간을 버는 표현입니다. 빈칸을 채우세요.\n\n> That's a (1)_____ question. Let me (2)_____ for a moment.\n\n각각 한 단어",
+      "answer": ["great|good", "think"],
+      "explanation": "침묵 대신 이 두 문장을 쓰면 **3초를 자연스럽게 벌 수 있다.** 질문 자체를 못 알아들었다면 `Could you clarify what you mean by ___?` 로 되묻는다. 감점이 아니다.",
+      "difficulty": 1,
+      "lessonId": "es-interview",
+      "tags": ["면접", "필러"]
+    },
+    {
+      "id": "es-iv-q07",
+      "type": "cloze",
+      "stem": "경력을 설명하는 관용 표현입니다. 뜻에 맞게 빈칸을 채우세요.\n\n> I have (1)_____-on experience with RTOS.  ← 실무 경험\n> I took (2)_____ of the migration project.  ← 주도적으로 맡았다\n> I have a strong track (3)_____ in firmware optimization.  ← 실적\n\n각각 한 단어",
+      "answer": ["hands", "ownership", "record"],
+      "explanation": "`hands-on experience`(실무 경험), `take ownership of`(주도적으로 맡다), `track record`(실적) 는 영어 면접에서 강한 인상을 주는 표현들이다. 형용사 나열보다 **이런 구체적 표현 + 숫자**가 훨씬 효과적이다.",
+      "difficulty": 3,
+      "lessonId": "es-interview",
+      "tags": ["면접", "어휘"]
+    }
+  ]
+}

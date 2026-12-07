@@ -1,0 +1,84 @@
+{
+  "chapterId": "mc-gradient",
+  "items": [
+    {
+      "id": "mc-g-q01",
+      "type": "mcq",
+      "stem": "방향도함수 $D_\\mathbf{u}f = \\nabla f\\cdot\\mathbf{u}$ 를 쓸 때 반드시 확인해야 할 조건은?",
+      "choices": [
+        "$\\mathbf{u}$ 가 단위벡터일 것",
+        "$\\mathbf{u}$ 가 $\\nabla f$ 와 평행할 것",
+        "$f$ 가 다항식일 것",
+        "$\\nabla f \\ne \\mathbf{0}$ 일 것"
+      ],
+      "answer": [0],
+      "explanation": "정규화를 빠뜨리면 변화율이 $\\|\\mathbf{u}\\|$ 배로 잘못 계산된다. 방향만 주어졌다면 반드시 $\\mathbf{u}/\\|\\mathbf{u}\\|$ 로 바꿔 쓴다.",
+      "difficulty": 1,
+      "lessonId": "mc-gradient",
+      "tags": ["방향도함수"]
+    },
+    {
+      "id": "mc-g-q02",
+      "type": "mcq",
+      "stem": "$\\nabla f$ 가 등위면에 수직인 이유는?",
+      "choices": [
+        "정의상 그렇게 만들었기 때문",
+        "등위면 위 곡선 $\\mathbf{r}(t)$ 에 대해 $f(\\mathbf{r}(t))=c$ 를 미분하면 $\\nabla f\\cdot\\mathbf{r}'=0$ 이기 때문",
+        "$\\nabla f$ 의 크기가 1이기 때문",
+        "등위면이 평면이기 때문"
+      ],
+      "answer": [1],
+      "explanation": "$\\mathbf{r}'$ 은 등위면의 접벡터이므로 $\\nabla f$ 는 모든 접벡터와 직교, 즉 법선이다. 이 사실이 접평면 공식과 라그랑주 승수법의 기하적 근거가 된다.",
+      "difficulty": 2,
+      "lessonId": "mc-gradient",
+      "tags": ["gradient", "등위면"]
+    },
+    {
+      "id": "mc-g-q03",
+      "type": "numeric",
+      "stem": "$f(x,y)=x^2+3y^2$ 의 점 $(1,1)$ 에서 $\\nabla f$ 의 크기를 구하시오. (소수 둘째 자리까지)",
+      "answer": { "value": 6.32, "tol": 0.05 },
+      "explanation": "$\\nabla f = (2x, 6y) = (2,6)$ 이므로 $\\|\\nabla f\\|=\\sqrt{4+36}=\\sqrt{40}\\approx 6.32$. 이 값이 가장 가파른 방향의 경사도다.",
+      "difficulty": 2,
+      "lessonId": "mc-gradient",
+      "tags": ["gradient"]
+    },
+    {
+      "id": "mc-g-q04",
+      "type": "mcq",
+      "stem": "경사하강법에서 학습률이 너무 클 때 발산하는 이론적 기준은?",
+      "choices": [
+        "$\\alpha > 1$",
+        "$\\alpha > 2/L$ (L은 기울기의 립시츠 상수 = 헤시안 최대 고유값)",
+        "$\\alpha > \\|\\nabla f\\|$",
+        "$\\alpha > \\kappa$"
+      ],
+      "answer": [1],
+      "explanation": "$L$-smooth 함수에서 $\\alpha<2/L$ 이어야 수렴이 보장된다. 즉 **곡률이 가장 큰 방향이 학습률 상한을 결정**한다. 이것이 학습률 튜닝이 까다로운 이유다.",
+      "difficulty": 3,
+      "lessonId": "mc-gradient",
+      "tags": ["경사하강"]
+    },
+    {
+      "id": "mc-g-q05",
+      "type": "multi",
+      "stem": "경사하강의 '조건수 문제'에 대한 대응책을 **모두** 고르시오.",
+      "choices": ["모멘텀", "Adam 등 좌표별 적응 학습률", "배치 정규화", "학습 데이터 증가"],
+      "answer": [0, 1, 2],
+      "explanation": "모멘텀은 진동을 상쇄해 유효 조건수를 $\\sqrt\\kappa$ 로 개선하고, Adam 은 대각 전처리에 해당하며, 배치 정규화는 입력 분포를 정규화해 조건수를 낮춘다. 데이터 양은 일반화와 관련될 뿐 조건수와 직접 관계가 없다.",
+      "difficulty": 3,
+      "lessonId": "mc-gradient",
+      "tags": ["최적화", "조건수"]
+    },
+    {
+      "id": "mc-g-q06",
+      "type": "cloze",
+      "stem": "$\\nabla$ 연산자에서 스칼라장에 적용하면 (1), 벡터장에 내적으로 적용하면 (2), 외적으로 적용하면 회전이 나온다. (한글로 답하시오)",
+      "answer": ["기울기|gradient|그래디언트", "발산|divergence|다이버전스"],
+      "explanation": "$\\nabla f$ = 기울기(스칼라→벡터), $\\nabla\\cdot\\mathbf{F}$ = 발산(벡터→스칼라), $\\nabla\\times\\mathbf{F}$ = 회전(벡터→벡터). 그리고 $\\nabla\\cdot\\nabla f$ 가 라플라시안이다.",
+      "difficulty": 2,
+      "lessonId": "mc-gradient",
+      "tags": ["벡터연산자"]
+    }
+  ]
+}

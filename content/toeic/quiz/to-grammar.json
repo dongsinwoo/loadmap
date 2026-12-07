@@ -1,0 +1,611 @@
+{
+  "chapterId": "to-grammar",
+  "items": [
+    {
+      "id": "to-g-q01",
+      "type": "mcq",
+      "stem": "The marketing team completed the campaign ______ ahead of the deadline.",
+      "choices": [
+        "success",
+        "successful",
+        "successfully",
+        "succeed"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "주어(The marketing team) · 동사(completed) · 목적어(the campaign)가 모두 있어 문장이 완전하다. **빈칸을 빼도 완전하면 부사** 자리이므로 successfully 가 답이다. 해석하지 않고 자리만 봐도 풀린다.",
+      "difficulty": 1,
+      "lessonId": "to-parts-of-speech",
+      "tags": [
+        "품사"
+      ],
+      "hint": "빈칸을 지워도 문장이 성립하는지 확인해보세요."
+    },
+    {
+      "id": "to-g-q02",
+      "type": "mcq",
+      "stem": "The report ______ about the new products was submitted yesterday.",
+      "choices": [
+        "that including data",
+        "which include data",
+        "including data",
+        "include data"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "주어 The report 뒤에 수식어구가 오고 본동사는 was submitted 다. 빈칸에 또 다른 본동사가 오면 안 되므로 분사구 including 이 답이다. **주어와 동사 사이의 수식어구를 괄호로 묶어 지우는 습관**이 이 유형의 핵심이다.",
+      "difficulty": 3,
+      "lessonId": "to-verb-forms",
+      "tags": [
+        "수식어구",
+        "분사"
+      ]
+    },
+    {
+      "id": "to-g-q03",
+      "type": "mcq",
+      "stem": "Neither the supervisor nor the technicians ______ aware of the schedule change.",
+      "choices": [
+        "was",
+        "were",
+        "has been",
+        "is"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Neither A nor B 는 **B(가까운 쪽)에 수일치**한다. technicians 가 복수이므로 were 다. Either A or B, Not only A but also B 도 같은 규칙이다.",
+      "difficulty": 2,
+      "lessonId": "to-verb-forms",
+      "tags": [
+        "수일치"
+      ]
+    },
+    {
+      "id": "to-g-q04",
+      "type": "mcq",
+      "stem": "The new safety regulations ______ by the committee last month.",
+      "choices": [
+        "approved",
+        "were approved",
+        "have approved",
+        "approving"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "빈칸 뒤에 목적어가 없고 by 구가 있으므로 **수동태**다. 또한 last month 라는 명확한 과거 시점이 있으므로 현재완료(have approved)는 쓸 수 없다. **목적어 유무 → 태, 시간 표현 → 시제** 순서로 소거한다.",
+      "difficulty": 2,
+      "lessonId": "to-verb-forms",
+      "tags": [
+        "수동태",
+        "시제"
+      ]
+    },
+    {
+      "id": "to-g-q05",
+      "type": "mcq",
+      "stem": "Please submit your application ______ Friday to be considered for the position.",
+      "choices": [
+        "until",
+        "by",
+        "during",
+        "since"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "**by = ~까지 (완료 시점)**, until = ~까지 (계속). 제출은 한 번에 끝나는 완료 동작이므로 by 다. 'The office is open until 6 p.m.'처럼 상태가 지속되면 until 을 쓴다. 최다 출제 구분이다.",
+      "difficulty": 2,
+      "lessonId": "to-connectors",
+      "tags": [
+        "전치사"
+      ]
+    },
+    {
+      "id": "to-g-q06",
+      "type": "mcq",
+      "stem": "______ the heavy rain, the outdoor event proceeded as scheduled.",
+      "choices": [
+        "Although",
+        "Despite",
+        "However",
+        "Because"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "빈칸 뒤가 **명사구(the heavy rain)** 이므로 전치사 Despite 가 답이다. Although 는 접속사라 절이 와야 하고, However 는 접속부사라 절을 연결하지 못한다. **뒤에 오는 것이 명사인지 절인지**가 판별 기준이다.",
+      "difficulty": 2,
+      "lessonId": "to-connectors",
+      "tags": [
+        "전치사",
+        "접속사"
+      ]
+    },
+    {
+      "id": "to-g-q07",
+      "type": "mcq",
+      "stem": "We will begin the presentation as soon as Mr. Tanaka ______.",
+      "choices": [
+        "will arrive",
+        "arrives",
+        "arrived",
+        "is arriving"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "**시간·조건 부사절에서는 현재시제가 미래를 대신한다.** as soon as, when, if, before, until 뒤에서는 will 을 쓰지 않는다. 단 명사절(I don't know when he will arrive)에서는 미래시제를 그대로 쓴다.",
+      "difficulty": 3,
+      "lessonId": "to-verb-forms",
+      "tags": [
+        "시제",
+        "부사절"
+      ]
+    },
+    {
+      "id": "to-g-q08",
+      "type": "mcq",
+      "stem": "The board recommended that the proposal ______ before the end of the quarter.",
+      "choices": [
+        "is revised",
+        "be revised",
+        "was revised",
+        "revises"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "suggest / recommend / request / insist / demand + that + 주어 + **(should) 동사원형**. should 가 생략된 형태이므로 3인칭 단수여도 -s 가 붙지 않는다. 여기서는 수동이므로 be revised 다.",
+      "difficulty": 3,
+      "lessonId": "to-verb-forms",
+      "tags": [
+        "가정법",
+        "동사원형"
+      ]
+    },
+    {
+      "id": "to-g-q09",
+      "type": "mcq",
+      "stem": "Employees are required to submit ______ expense reports by the fifth of each month.",
+      "choices": [
+        "they",
+        "them",
+        "their",
+        "theirs"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "빈칸 뒤에 명사(expense reports)가 있으므로 **소유격**이다. 명사 없이 단독으로 쓰이면 소유대명사(theirs), 동사·전치사 뒤면 목적격(them)이다.",
+      "difficulty": 1,
+      "lessonId": "to-parts-of-speech",
+      "tags": [
+        "대명사"
+      ]
+    },
+    {
+      "id": "to-g-q10",
+      "type": "mcq",
+      "stem": "다음 중 문법적으로 **틀린** 문장은?",
+      "choices": [
+        "I have worked here since 2020.",
+        "I have finished the report yesterday.",
+        "I finished the report yesterday.",
+        "I had finished the report before he arrived."
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "**명확한 과거 시점(yesterday, last week, ago)은 현재완료와 함께 쓸 수 없다.** 현재완료는 '과거부터 지금까지'라는 기간을 나타내므로 특정 과거 시점과 충돌한다. since/for 가 있으면 현재완료가 맞다.",
+      "difficulty": 2,
+      "lessonId": "to-verb-forms",
+      "tags": [
+        "시제"
+      ]
+    },
+    {
+      "id": "to-g-q11",
+      "type": "mcq",
+      "stem": "The conference room, ______ was renovated last year, can accommodate 50 people.",
+      "choices": [
+        "that",
+        "which",
+        "where",
+        "what"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "**콤마 뒤(계속적 용법)에는 that 을 쓸 수 없다.** 또한 뒤 문장에 주어가 없어 불완전하므로 관계부사 where 도 아니다. 사물 선행사의 주격 관계대명사 which 가 답이다.",
+      "difficulty": 3,
+      "lessonId": "to-connectors",
+      "tags": [
+        "관계사"
+      ]
+    },
+    {
+      "id": "to-g-q12",
+      "type": "mcq",
+      "stem": "The manager provided ______ information about the merger.",
+      "choices": [
+        "many",
+        "a few",
+        "several",
+        "little"
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "information 은 **불가산 명사**이므로 셀 수 있는 명사용 수식어(many, a few, several)를 쓸 수 없다. equipment, furniture, advice, machinery 도 마찬가지이며 복수형이 없다. little 은 '거의 없는'이라는 뜻이다.",
+      "difficulty": 2,
+      "lessonId": "to-parts-of-speech",
+      "tags": [
+        "가산/불가산"
+      ]
+    },
+    {
+      "id": "to-gx-01",
+      "type": "mcq",
+      "stem": "The board of directors ______ scheduled to review the proposal next Tuesday.",
+      "choices": [
+        "is",
+        "are",
+        "were",
+        "being"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "주어는 The board 이고 of directors 는 수식어다. 수식어를 괄호로 지우면 단수 주어이므로 is 가 맞다. 동사 문제의 1단계는 언제나 '진짜 주어 찾기'다.",
+      "difficulty": 2,
+      "lessonId": "to-agreement",
+      "tags": [
+        "수일치"
+      ]
+    },
+    {
+      "id": "to-gx-02",
+      "type": "mcq",
+      "stem": "A number of employees ______ already registered for the training session.",
+      "choices": [
+        "has",
+        "have",
+        "is",
+        "was"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "a number of + 복수명사는 '많은'이라는 뜻으로 복수 취급한다. 반대로 the number of(~의 수)는 단수다. 관사 하나로 갈리는 최빈출 함정이다.",
+      "difficulty": 3,
+      "lessonId": "to-agreement",
+      "tags": [
+        "수일치"
+      ]
+    },
+    {
+      "id": "to-gx-03",
+      "type": "mcq",
+      "stem": "The equipment ______ by a licensed technician every six months.",
+      "choices": [
+        "inspects",
+        "is inspected",
+        "inspecting",
+        "has inspected"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "빈칸 뒤에 목적어가 없고 by 행위자가 있으므로 수동태다. 태 문제는 '빈칸 뒤 목적어 유무'로 결정한다.",
+      "difficulty": 2,
+      "lessonId": "to-agreement",
+      "tags": [
+        "태"
+      ]
+    },
+    {
+      "id": "to-gx-04",
+      "type": "mcq",
+      "stem": "Ms. Delgado has managed the Seoul branch ______ 2019.",
+      "choices": [
+        "for",
+        "since",
+        "during",
+        "by"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "since + 시점은 현재완료와 짝을 이룬다. for 는 기간(for five years), during 은 명사(during the year)와 쓴다.",
+      "difficulty": 2,
+      "lessonId": "to-prepositions",
+      "tags": [
+        "시제"
+      ]
+    },
+    {
+      "id": "to-gx-05",
+      "type": "mcq",
+      "stem": "Please submit the expense report ______ Friday so that payroll can process it.",
+      "choices": [
+        "until",
+        "by",
+        "since",
+        "among"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "submit 은 한 번에 끝나는 동작이므로 완료 기한을 뜻하는 by 를 쓴다. until 은 상태가 계속되는 동사(stay, remain, be open)와 어울린다.",
+      "difficulty": 3,
+      "lessonId": "to-prepositions",
+      "tags": [
+        "전치사"
+      ]
+    },
+    {
+      "id": "to-gx-06",
+      "type": "mcq",
+      "stem": "______ the heavy snowfall, all scheduled flights departed on time.",
+      "choices": [
+        "Although",
+        "Despite",
+        "However",
+        "Because"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "빈칸 뒤가 명사구(the heavy snowfall)이므로 전치사 Despite 가 답이다. Although·Because 는 절을, However 는 문장 연결을 필요로 한다.",
+      "difficulty": 2,
+      "lessonId": "to-prepositions",
+      "tags": [
+        "전치사"
+      ]
+    },
+    {
+      "id": "to-gx-07",
+      "type": "mcq",
+      "stem": "The training was postponed ______ several participants were unable to attend.",
+      "choices": [
+        "because of",
+        "due to",
+        "because",
+        "despite"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "빈칸 뒤가 주어+동사의 완전한 절이므로 접속사 because 를 쓴다. because of·due to 뒤에는 명사만 온다.",
+      "difficulty": 2,
+      "lessonId": "to-clauses",
+      "tags": [
+        "접속사"
+      ]
+    },
+    {
+      "id": "to-gx-08",
+      "type": "mcq",
+      "stem": "We are looking for a supplier ______ can deliver within 48 hours.",
+      "choices": [
+        "which",
+        "who",
+        "whose",
+        "what"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "선행사 a supplier(사람/업체)이고 빈칸 뒤에 동사 can 이 바로 오므로 주격 관계대명사 who 가 답이다.",
+      "difficulty": 2,
+      "lessonId": "to-clauses",
+      "tags": [
+        "관계사"
+      ]
+    },
+    {
+      "id": "to-gx-09",
+      "type": "mcq",
+      "stem": "The report indicated ______ customer satisfaction had improved in all regions.",
+      "choices": [
+        "what",
+        "that",
+        "which",
+        "whether"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "빈칸 뒤가 완전한 절이므로 명사절 접속사 that 을 쓴다. what 은 뒤가 불완전할 때 쓴다.",
+      "difficulty": 3,
+      "lessonId": "to-clauses",
+      "tags": [
+        "명사절"
+      ]
+    },
+    {
+      "id": "to-gx-10",
+      "type": "mcq",
+      "stem": "This is the warehouse ______ all returned merchandise is stored.",
+      "choices": [
+        "which",
+        "that",
+        "where",
+        "what"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "뒤가 완전한 절이고 선행사가 장소이므로 관계부사 where(= in which)를 쓴다.",
+      "difficulty": 3,
+      "lessonId": "to-clauses",
+      "tags": [
+        "관계사"
+      ]
+    },
+    {
+      "id": "to-gx-11",
+      "type": "mcq",
+      "stem": "______ you have any questions about the policy, please contact the HR department.",
+      "choices": [
+        "Should",
+        "Unless",
+        "Despite",
+        "Whether"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Should you ~ 는 If you should ~ 의 도치형으로 비즈니스 문서에서 매우 자주 쓰이는 공손한 조건 표현이다.",
+      "difficulty": 4,
+      "lessonId": "to-agreement",
+      "tags": [
+        "가정법"
+      ]
+    },
+    {
+      "id": "to-gx-12",
+      "type": "mcq",
+      "stem": "The manager requested that all timesheets ______ by the end of the month.",
+      "choices": [
+        "are submitted",
+        "be submitted",
+        "will submit",
+        "submitting"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "request·suggest·require·insist 등의 동사 뒤 that절에서는 should 가 생략되어 동사원형을 쓴다. 주어의 수와 무관하다.",
+      "difficulty": 4,
+      "lessonId": "to-agreement",
+      "tags": [
+        "가정법"
+      ]
+    },
+    {
+      "id": "to-gx-13",
+      "type": "mcq",
+      "stem": "The new packaging is ______ more durable than the previous version.",
+      "choices": [
+        "very",
+        "much",
+        "so",
+        "too"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "비교급을 강조할 때는 much, far, even, still, a lot 을 쓴다. very 는 원급만 강조한다.",
+      "difficulty": 3,
+      "lessonId": "to-agreement",
+      "tags": [
+        "비교"
+      ]
+    },
+    {
+      "id": "to-gx-14",
+      "type": "mcq",
+      "stem": "We look forward to ______ with your team on this project.",
+      "choices": [
+        "work",
+        "working",
+        "worked",
+        "be working"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "look forward to 의 to 는 전치사이므로 뒤에 동명사가 온다. be committed to, be accustomed to 도 같은 유형이다.",
+      "difficulty": 3,
+      "lessonId": "to-prepositions",
+      "tags": [
+        "관용구"
+      ]
+    },
+    {
+      "id": "to-gx-15",
+      "type": "mcq",
+      "stem": "All vendors must comply ______ the updated safety regulations.",
+      "choices": [
+        "to",
+        "with",
+        "for",
+        "on"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "comply with 가 고정 결합이다. adhere to, conform to 와 혼동하지 않도록 짝으로 외운다.",
+      "difficulty": 2,
+      "lessonId": "to-prepositions",
+      "tags": [
+        "짝표현"
+      ]
+    },
+    {
+      "id": "to-gx-16",
+      "type": "mcq",
+      "stem": "______ in haste, the initial draft contained several factual errors.",
+      "choices": [
+        "Writing",
+        "Written",
+        "To write",
+        "Wrote"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "분사구문에서 주어(the draft)와의 관계가 수동이므로 과거분사 Written 을 쓴다. 능동이면 -ing 를 쓴다.",
+      "difficulty": 4,
+      "lessonId": "to-clauses",
+      "tags": [
+        "분사구문"
+      ]
+    },
+    {
+      "id": "to-gx-17",
+      "type": "mcq",
+      "stem": "Each of the applicants ______ required to complete a background check.",
+      "choices": [
+        "is",
+        "are",
+        "were",
+        "have been"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "Each of + 복수명사는 단수 취급한다. one of, every, either, neither 도 마찬가지다.",
+      "difficulty": 3,
+      "lessonId": "to-agreement",
+      "tags": [
+        "수일치"
+      ]
+    },
+    {
+      "id": "to-gx-18",
+      "type": "mcq",
+      "stem": "The renovation will have been completed ______ the end of next quarter.",
+      "choices": [
+        "until",
+        "by",
+        "since",
+        "for"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "by + 미래 시점은 미래완료와 어울린다. until 은 완료 동사와 함께 쓰지 않는다.",
+      "difficulty": 3,
+      "lessonId": "to-prepositions",
+      "tags": [
+        "시제"
+      ]
+    }
+  ]
+}

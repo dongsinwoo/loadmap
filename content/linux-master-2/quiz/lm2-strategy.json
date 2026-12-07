@@ -1,0 +1,121 @@
+{
+  "chapterId": "lm2-strategy",
+  "items": [
+    {
+      "id": "lm2-st-q01",
+      "type": "mcq",
+      "stem": "리눅스마스터 1급 2차 시험의 배점 구조로 옳은 것은?",
+      "choices": [
+        "단답·서술 60% + 작업식 40%",
+        "단답·서술 40% + 작업식 60%",
+        "전부 작업식 100%",
+        "단답 50% + 작업식 50%"
+      ],
+      "answer": [1],
+      "explanation": "작업식 배점이 더 크므로 시간 배분에서 우선순위를 둬야 한다. 단답에서 막히면 넘기고 작업식을 먼저 확보하는 전략이 합격률을 높인다.",
+      "difficulty": 1,
+      "lessonId": "lm2-strategy",
+      "tags": ["시험구조"]
+    },
+    {
+      "id": "lm2-st-q02",
+      "type": "multi",
+      "stem": "'재부팅 후에도 유지되도록 설정하시오' 라는 조건이 붙었을 때 반드시 함께 수행해야 할 작업을 **모두** 고르시오.",
+      "choices": [
+        "방화벽은 --permanent 옵션 사용 후 --reload",
+        "마운트는 /etc/fstab 에 등록",
+        "서비스는 systemctl enable 로 부팅 시 자동 시작 설정",
+        "sysctl -w 로 커널 파라미터 변경"
+      ],
+      "answer": [0, 1, 2],
+      "explanation": "sysctl -w 는 메모리상 임시 변경이라 재부팅 시 사라진다. /etc/sysctl.conf 에 기록하고 sysctl -p 로 적용해야 한다. '영구 적용 누락'이 2 차 최다 감점 지점이다.",
+      "difficulty": 2,
+      "lessonId": "lm2-strategy",
+      "tags": ["영구설정"]
+    },
+    {
+      "id": "lm2-st-q03",
+      "type": "mcq",
+      "stem": "작업식 답안에서 부분점수를 확보하기 위한 태도로 가장 적절한 것은?",
+      "choices": [
+        "확실하지 않으면 빈칸으로 둔다",
+        "전체 절차를 모르더라도 확실히 아는 명령과 단계를 순서대로 최대한 기술한다",
+        "비슷한 다른 명령으로 대체해 적는다",
+        "한글 설명만 적는다"
+      ],
+      "answer": [1],
+      "explanation": "빈칸은 확정 0 점이다. LVM 확장이라면 lvextend 만 알아도 그 부분 점수를 받을 수 있다. 다만 틀린 명령을 확신에 차서 적는 것보다는 아는 범위를 정확히 적는 편이 낫다.",
+      "difficulty": 2,
+      "lessonId": "lm2-strategy",
+      "tags": ["답안작성"]
+    },
+    {
+      "id": "lm2-st-q04",
+      "type": "short",
+      "stem": "사용자 kim 을 기존 보조그룹을 유지한 채 docker 그룹에 추가하는 명령을 쓰시오.",
+      "answer": ["usermod -aG docker kim", "usermod -a -G docker kim", "gpasswd -a kim docker"],
+      "explanation": "-a(append) 없이 -G 만 쓰면 지정하지 않은 기존 보조그룹에서 제거된다. gpasswd -a 도 같은 결과를 주는 안전한 대안이다. 2 차에서 옵션 하나로 정답·오답이 갈리는 대표 사례다.",
+      "difficulty": 2,
+      "lessonId": "lm2-strategy",
+      "tags": ["계정관리"]
+    },
+    {
+      "id": "lm2-st-q05",
+      "type": "mcq",
+      "stem": "서술형 문항에서 높은 점수를 받기 위한 작성 방식은?",
+      "choices": [
+        "결론만 짧게 한 문장으로 쓴다",
+        "설정 파일의 절대 경로와 지시자를 명시하고, 그 조치가 필요한 이유(보안·동작 원리)를 핵심 용어와 함께 서술한다",
+        "가능한 모든 관련 내용을 길게 나열한다",
+        "명령어만 나열한다"
+      ],
+      "answer": [1],
+      "explanation": "채점은 대개 키워드 기반이다. 'PermitRootLogin no', '/etc/ssh/sshd_config', '무차별 대입' 같은 핵심 용어가 들어가야 점수가 붙는다. 무관한 내용을 길게 쓰는 것은 시간만 낭비한다.",
+      "difficulty": 2,
+      "lessonId": "lm2-strategy",
+      "tags": ["서술형"]
+    },
+    {
+      "id": "lm2-st-q06",
+      "type": "short",
+      "stem": "systemd 유닛 파일을 새로 만들거나 수정한 뒤 systemd 가 변경 사항을 인식하게 하는 명령을 쓰시오.",
+      "answer": ["systemctl daemon-reload", "systemctl daemon-reexec"],
+      "explanation": "이 단계를 빠뜨리면 수정한 내용이 반영되지 않은 채 예전 설정으로 동작한다. 작업식에서 서비스 유닛을 다루는 문항이 나오면 반드시 포함해야 하는 명령이다.",
+      "difficulty": 2,
+      "lessonId": "lm2-strategy",
+      "tags": ["systemd"]
+    },
+    {
+      "id": "lm2-st-q07",
+      "type": "mcq",
+      "stem": "방화벽 기본 정책을 DROP 으로 변경하는 작업에서 반드시 먼저 해야 할 일은?",
+      "choices": [
+        "로그 설정",
+        "SSH(22 번 포트) 접속 허용 규칙을 먼저 추가한다 — 순서를 바꾸면 원격 세션이 끊겨 복구가 불가능해진다",
+        "NAT 설정",
+        "서비스 재시작"
+      ],
+      "answer": [1],
+      "explanation": "실기 환경뿐 아니라 실무에서도 자기 자신을 잠그는 사고가 흔하다. 순서와 함께 ESTABLISHED,RELATED 허용 규칙을 앞에 두는 것도 잊지 말아야 한다.",
+      "difficulty": 3,
+      "lessonId": "lm2-strategy",
+      "tags": ["방화벽"]
+    },
+    {
+      "id": "lm2-st-q08",
+      "type": "mcq",
+      "stem": "2 차 시험 대비 학습 방법으로 가장 효과적인 것은?",
+      "choices": [
+        "1 차 문제집의 객관식을 반복해서 푼다",
+        "명령어 표를 가리고 손으로 재현한 뒤 실제 VM 에서 직접 실행해 보고, 틀린 것은 명령 전체를 오답 노트에 다시 적는다",
+        "동영상 강의를 반복 시청한다",
+        "설정 파일을 눈으로 읽는다"
+      ],
+      "answer": [1],
+      "explanation": "객관식은 보기를 보면 기억이 나지만 단답형은 아무 단서가 없다. '아, 그거'라고 떠오르는 수준은 0 점이며, 철자까지 쓸 수 있어야 한다. 손과 키보드로 반복하는 것이 유일한 방법이다.",
+      "difficulty": 2,
+      "lessonId": "lm2-strategy",
+      "tags": ["학습법"]
+    }
+  ]
+}

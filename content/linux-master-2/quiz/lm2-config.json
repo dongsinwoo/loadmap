@@ -1,0 +1,97 @@
+{
+  "chapterId": "lm2-config",
+  "items": [
+    {
+      "id": "lm2-cf-q01",
+      "type": "short",
+      "stem": "SSH 서버의 주 설정 파일 경로를 절대 경로로 쓰시오.",
+      "answer": ["/etc/ssh/sshd_config"],
+      "explanation": "클라이언트 설정인 /etc/ssh/ssh_config 와 혼동하지 않아야 한다. 서버 데몬(sshd)의 설정이므로 파일명에도 d 가 붙는다는 점으로 기억한다.",
+      "difficulty": 1,
+      "lessonId": "lm2-config",
+      "tags": ["SSH"]
+    },
+    {
+      "id": "lm2-cf-q02",
+      "type": "short",
+      "stem": "SSH 에서 root 계정의 직접 로그인을 차단하기 위해 설정해야 할 지시자와 값을 쓰시오.",
+      "answer": ["PermitRootLogin no"],
+      "explanation": "root 는 계정명이 알려져 있어 무차별 대입 공격의 표적이 된다. 일반 계정으로 로그인 후 su/sudo 를 쓰도록 강제하며, 설정 후 systemctl restart sshd 로 적용한다.",
+      "difficulty": 2,
+      "lessonId": "lm2-config",
+      "tags": ["SSH"]
+    },
+    {
+      "id": "lm2-cf-q03",
+      "type": "short",
+      "stem": "NFS 공유 디렉터리를 정의하는 설정 파일의 절대 경로를 쓰시오.",
+      "answer": ["/etc/exports"],
+      "explanation": "형식은 `/공유경로 클라이언트(옵션)` 이며, 수정 후 `exportfs -ra` 로 적용한다. 클라이언트에서는 `showmount -e 서버` 로 공유 목록을 확인한다.",
+      "difficulty": 2,
+      "lessonId": "lm2-config",
+      "tags": ["NFS"]
+    },
+    {
+      "id": "lm2-cf-q04",
+      "type": "short",
+      "stem": "SSH 공개키 인증을 위해 서버의 사용자 홈에 공개키를 저장하는 파일의 경로(홈 기준)와 권한을 쓰시오.",
+      "answer": ["~/.ssh/authorized_keys 600", "~/.ssh/authorized_keys, 600", ".ssh/authorized_keys 600", "~/.ssh/authorized_keys (600)"],
+      "explanation": "디렉터리 ~/.ssh 는 700, 파일은 600 이어야 한다. 권한이 느슨하면 SSH 가 보안상 키를 무시해 조용히 암호 인증으로 넘어가므로 찾기 어려운 함정이다. 파일명 복수형 s 에도 주의한다.",
+      "difficulty": 3,
+      "lessonId": "lm2-config",
+      "tags": ["SSH"]
+    },
+    {
+      "id": "lm2-cf-q05",
+      "type": "short",
+      "stem": "레드햇 계열에서 사용자 인증·sudo 관련 로그가 기록되는 파일의 절대 경로를 쓰시오.",
+      "answer": ["/var/log/secure"],
+      "explanation": "데비안 계열은 /var/log/auth.log 다. 로그인 실패 분석에 자주 쓰이며, 바이너리 파일인 /var/log/btmp 는 lastb 명령으로 조회한다는 점과 구분해야 한다.",
+      "difficulty": 2,
+      "lessonId": "lm2-config",
+      "tags": ["로그"]
+    },
+    {
+      "id": "lm2-cf-q06",
+      "type": "mcq",
+      "stem": "Apache 설정을 변경한 뒤 서비스를 재시작하기 전에 반드시 수행해야 할 명령은?",
+      "choices": [
+        "systemctl daemon-reload",
+        "apachectl configtest (또는 httpd -t)",
+        "firewall-cmd --reload",
+        "restorecon -R /var/www"
+      ],
+      "answer": [1],
+      "explanation": "문법 오류가 있는 상태로 재시작하면 서비스가 아예 기동하지 않아 장애가 발생한다. Nginx 는 `nginx -t`, BIND 는 `named-checkconf`, Samba 는 `testparm` 이 같은 역할을 한다.",
+      "difficulty": 2,
+      "lessonId": "lm2-config",
+      "tags": ["Apache"]
+    },
+    {
+      "id": "lm2-cf-q07",
+      "type": "short",
+      "stem": "DHCP 서버의 주 설정 파일 절대 경로를 쓰시오.",
+      "answer": ["/etc/dhcp/dhcpd.conf"],
+      "explanation": "데몬 이름이 dhcpd 이므로 파일명도 dhcpd.conf 다. 임대 기록은 /var/lib/dhcpd/dhcpd.leases 에 저장되며, 서버 포트 67·클라이언트 포트 68(UDP)을 함께 기억한다.",
+      "difficulty": 2,
+      "lessonId": "lm2-config",
+      "tags": ["DHCP"]
+    },
+    {
+      "id": "lm2-cf-q08",
+      "type": "multi",
+      "stem": "레드햇 계열과 데비안 계열의 경로·이름 차이로 **옳은** 것을 모두 고르시오.",
+      "choices": [
+        "웹 서비스 데몬: httpd vs apache2",
+        "인증 로그: /var/log/secure vs /var/log/auth.log",
+        "시스템 로그: /var/log/messages vs /var/log/syslog",
+        "SSH 설정: /etc/ssh/sshd_config vs /etc/sshd/ssh_config"
+      ],
+      "answer": [0, 1, 2],
+      "explanation": "SSH 설정 경로는 양쪽 모두 /etc/ssh/sshd_config 로 동일하다. 문제에 배포판이 명시되지 않으면 레드햇 계열 기준으로 답하되, 둘 다 병기하면 더 안전하다.",
+      "difficulty": 3,
+      "lessonId": "lm2-config",
+      "tags": ["배포판차이"]
+    }
+  ]
+}

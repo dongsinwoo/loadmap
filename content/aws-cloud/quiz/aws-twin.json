@@ -1,0 +1,127 @@
+{
+  "chapterId": "aws-twin",
+  "items": [
+    {
+      "id": "aws-twin-q01",
+      "type": "mcq",
+      "stem": "디지털 트윈을 **화면이 아니라 운영**으로 시작하려면 먼저 정할 것은?",
+      "choices": [
+        "3D 엔진 벤더",
+        "엔티티와 시간 — 이 시각에 이 대상의 이 속성",
+        "폴리곤 수",
+        "언리얼 라이선스"
+      ],
+      "answer": [1],
+      "explanation": "장면은 껍질이다. TwinMaker 도 엔티티-컴포넌트 작업실이다.",
+      "difficulty": 1,
+      "lessonId": "aws-twin",
+      "tags": ["정의"]
+    },
+    {
+      "id": "aws-twin-q02",
+      "type": "multi",
+      "stem": "우주 의약 트윈이 먹는 세 세계를 모두 고르세요.",
+      "choices": [
+        "위성 텔레메트리 (지상국 → S3)",
+        "지상·공정 계측 (lab 프리픽스 또는 IoT)",
+        "모델 점수 (학습 배치 추론)",
+        "루트 계정의 액세스 키"
+      ],
+      "answer": [0, 1, 2],
+      "explanation": "세 출처를 같은 entityId + timestamp 로 맞추는 것이 커넥터의 일이다.",
+      "difficulty": 1,
+      "lessonId": "aws-twin",
+      "tags": ["출처"]
+    },
+    {
+      "id": "aws-twin-q03",
+      "type": "mcq",
+      "stem": "공정 성적서를 초당 시계열 DB 에 넣는 것이 어색한 이유는?",
+      "choices": [
+        "성적서는 배치 스냅샷(S3 객체)이 맞다. 초당 온도만 시계열이다",
+        "S3 는 문서를 못 담는다",
+        "TwinMaker 가 파일을 거부한다",
+        "시계열이 더 싸다"
+      ],
+      "answer": [0],
+      "explanation": "얼마나 자주 변하고 얼마나 오래 보관하는지로 저장소를 고른다.",
+      "difficulty": 2,
+      "lessonId": "aws-twin",
+      "tags": ["저장"]
+    },
+    {
+      "id": "aws-twin-q04",
+      "type": "mcq",
+      "stem": "학습 점수를 텔레메트리와 같은 ‘현재 상태’ 칸에 넣으면?",
+      "choices": [
+        "정확도가 올라간다",
+        "모델 출력과 측정값이 구분되지 않아 운영자가 착각한다",
+        "알람이 자동으로 좋아진다",
+        "리전이 합쳐진다"
+      ],
+      "answer": [1],
+      "explanation": "점수는 artifacts 의 배치 결과로 따로 붙인다. 가짜 실시간 금지.",
+      "difficulty": 2,
+      "lessonId": "aws-twin",
+      "tags": ["실시간"]
+    },
+    {
+      "id": "aws-twin-q05",
+      "type": "multi",
+      "stem": "의약 배치 엔티티 스냅샷에 남겨야 할 출처를 모두 고르세요.",
+      "choices": [
+        "sourceObjects (어느 curated 객체인가)",
+        "modelVersion",
+        "contactIds",
+        "원본 raw 전체 복사본"
+      ],
+      "answer": [0, 1, 2],
+      "explanation": "raw 는 링크로만. 트윈 역할은 raw 를 나열할 권한이 없다. 화면 캡처는 증거가 아니다.",
+      "difficulty": 2,
+      "lessonId": "aws-twin",
+      "tags": ["감사"]
+    },
+    {
+      "id": "aws-twin-q06",
+      "type": "mcq",
+      "stem": "센서가 아직 없는데 3D 공장부터 만드는 일의 문제는?",
+      "choices": [
+        "데모는 되지만 물을 질문이 없어 운영이 안 된다",
+        "TwinMaker 라이선스가 없어진다",
+        "S3 가 3D 를 거부한다",
+        "지상국과 충돌한다"
+      ],
+      "answer": [0],
+      "explanation": "월요일 아침 질문 세 개가 엔티티 목록이다.",
+      "difficulty": 2,
+      "lessonId": "aws-twin",
+      "tags": ["범위"]
+    },
+    {
+      "id": "aws-twin-q07",
+      "type": "mcq",
+      "stem": "트윈 조회 역할의 권한으로 맞는 것은?",
+      "choices": [
+        "org-raw 에 s3:*",
+        "curated 와 artifacts 의 스냅샷·시계열만",
+        "모든 버킷 퍼블릭 읽기",
+        "KMS 관리자"
+      ],
+      "answer": [1],
+      "explanation": "원본을 트윈이 훑게 하지 않는다. 경로의 마지막 칸만 연다.",
+      "difficulty": 2,
+      "lessonId": "aws-twin",
+      "tags": ["IAM"]
+    },
+    {
+      "id": "aws-twin-q08",
+      "type": "short",
+      "stem": "AWS 에서 엔티티-컴포넌트 트윈 작업실로 레슨이 든 서비스 이름은? (IoT 포함 정식에 가깝게)",
+      "answer": ["TwinMaker", "IoT TwinMaker", "AWS IoT TwinMaker", "iot twinmaker"],
+      "explanation": "구현체 중 하나다. 같은 모델을 직접 짜도 되고, 핵심은 시간으로 정렬된 상태.",
+      "difficulty": 1,
+      "lessonId": "aws-twin",
+      "tags": ["용어"]
+    }
+  ]
+}

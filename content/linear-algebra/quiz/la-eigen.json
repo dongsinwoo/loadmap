@@ -1,0 +1,90 @@
+{
+  "chapterId": "la-eigen",
+  "items": [
+    {
+      "id": "la-e-q01",
+      "type": "numeric",
+      "stem": "$A = \\begin{bmatrix} 4 & 1 \\\\ 2 & 3\\end{bmatrix}$ 의 두 고유값 중 **큰** 값은?",
+      "answer": { "value": 5, "tol": 0 },
+      "explanation": "$\\det(A-\\lambda I) = (4-\\lambda)(3-\\lambda)-2 = \\lambda^2-7\\lambda+10 = (\\lambda-5)(\\lambda-2)$ 이므로 고유값은 5와 2다. 검산: 합 $5+2=7=\\text{tr}(A)$, 곱 $5\\times2=10=\\det(A)$.",
+      "difficulty": 1,
+      "lessonId": "la-eigen-intro",
+      "tags": ["고유값"],
+      "hint": "$\\text{tr}(A)=7$, $\\det(A)=10$ 을 만족하는 두 수를 찾아보세요."
+    },
+    {
+      "id": "la-e-q02",
+      "type": "mcq",
+      "stem": "이산 시스템 $\\mathbf{x}_{k+1}=A\\mathbf{x}_k$ 가 임의의 초기값에 대해 0으로 수렴할 조건은?",
+      "choices": [
+        "모든 고유값의 실수부가 음수",
+        "모든 고유값의 절댓값이 1보다 작음",
+        "$\\det(A) < 1$",
+        "$\\text{tr}(A) < 0$"
+      ],
+      "answer": [1],
+      "explanation": "$\\mathbf{x}_k = A^k\\mathbf{x}_0 = PD^kP^{-1}\\mathbf{x}_0$ 이고 $D^k$ 의 성분은 $\\lambda_i^k$ 다. 모든 $|\\lambda_i|<1$ 이면 $\\lambda_i^k\\to0$. '실수부가 음수'는 연속 시스템 $\\dot{\\mathbf{x}}=A\\mathbf{x}$ 의 조건이므로 혼동하지 말 것.",
+      "difficulty": 3,
+      "lessonId": "la-eigen-intro",
+      "tags": ["안정성", "대각화"]
+    },
+    {
+      "id": "la-e-q03",
+      "type": "mcq",
+      "stem": "$A = \\begin{bmatrix} 1 & 1 \\\\ 0 & 1\\end{bmatrix}$ 에 대해 옳은 것은?",
+      "choices": [
+        "고유값이 서로 달라 대각화 가능하다",
+        "$\\lambda=1$ 의 대수적 중복도는 2, 기하적 중복도는 1이라 대각화 불가능하다",
+        "고유값이 존재하지 않는다",
+        "고유값이 복소수다"
+      ],
+      "answer": [1],
+      "explanation": "$\\det(A-\\lambda I)=(1-\\lambda)^2$ 이므로 $\\lambda=1$ 이 중근(대수적 중복도 2)이다. 그런데 $(A-I)\\mathbf{v}=\\mathbf{0}$ 의 해공간은 $(1,0)$ 방향 1차원뿐이라 독립 고유벡터가 2개 나오지 않는다. 두 중복도가 다르면 대각화가 불가능하고 조르당 표준형을 쓴다.",
+      "difficulty": 3,
+      "lessonId": "la-eigen-intro",
+      "tags": ["대각화", "중복도"]
+    },
+    {
+      "id": "la-e-q04",
+      "type": "mcq",
+      "stem": "회전행렬 $R_\\theta$ ($0<\\theta<\\pi$) 의 고유값에 대한 설명으로 옳은 것은?",
+      "choices": [
+        "실고유값 2개를 가진다",
+        "고유값이 $e^{\\pm i\\theta}$ 로 크기 1인 복소수다",
+        "고유값이 모두 0이다",
+        "고유값이 $\\pm\\theta$ 다"
+      ],
+      "answer": [1],
+      "explanation": "회전은 어떤 실벡터의 방향도 유지하지 않으므로 실고유벡터가 없다. 특성방정식 $\\lambda^2-2\\cos\\theta\\,\\lambda+1=0$ 의 근은 $e^{\\pm i\\theta}$ 로 크기가 1이다. 일반적으로 복소 고유값 $re^{i\\theta}$ 는 '$r$배 확대 + $\\theta$ 회전'을 뜻한다.",
+      "difficulty": 3,
+      "lessonId": "la-eigen-intro",
+      "tags": ["복소고유값"]
+    },
+    {
+      "id": "la-e-q05",
+      "type": "short",
+      "stem": "$3\\times3$ 행렬의 고유값이 $2, 3, 5$ 일 때 $\\det(A)$ 는?",
+      "answer": ["30"],
+      "explanation": "행렬식은 고유값의 곱이다: $2\\times3\\times5=30$. 참고로 대각합은 고유값의 합이므로 $\\text{tr}(A)=10$ 이다. 두 관계는 고유값 계산의 검산에 항상 쓴다.",
+      "difficulty": 1,
+      "lessonId": "la-eigen-intro",
+      "tags": ["행렬식", "고유값"]
+    },
+    {
+      "id": "la-e-q06",
+      "type": "mcq",
+      "stem": "$A=PDP^{-1}$ 로 대각화했을 때 $A^{10}$ 을 계산하는 가장 효율적인 방법은?",
+      "choices": [
+        "$A$ 를 10번 곱한다",
+        "$PD^{10}P^{-1}$ 을 계산한다 ($D^{10}$ 은 대각성분의 10제곱)",
+        "$P^{10}D^{10}(P^{-1})^{10}$ 을 계산한다",
+        "$10 \\cdot PDP^{-1}$ 을 계산한다"
+      ],
+      "answer": [1],
+      "explanation": "$A^{10}=(PDP^{-1})^{10}$ 에서 중간의 $P^{-1}P$ 가 모두 상쇄되어 $PD^{10}P^{-1}$ 이 된다. $D$ 는 대각행렬이라 $D^{10}$ 은 각 대각성분을 10제곱하면 끝이다. 행렬 거듭제곱이 스칼라 거듭제곱으로 환원되는 것이 대각화의 최대 효용이다.",
+      "difficulty": 2,
+      "lessonId": "la-eigen-intro",
+      "tags": ["대각화", "거듭제곱"]
+    }
+  ]
+}

@@ -1,0 +1,141 @@
+{
+  "chapterId": "ae-eval",
+  "items": [
+    {
+      "id": "ae-ev-q01",
+      "type": "mcq",
+      "stem": "양성이 전체의 0.8% 인 사기 탐지 문제다. 모델 비교 지표로 가장 적절한 것은?",
+      "choices": ["정확도", "ROC-AUC", "PR-AUC", "MSE"],
+      "answer": [2],
+      "explanation": "정확도는 전부 음성으로 찍어도 99.2% 다. **불균형에서 ROC-AUC 는 낙관적으로 보인다** — 음성이 압도적으로 많아 FPR 분모가 커서 오탐이 늘어도 곡선이 잘 움직이지 않는다. 양성이 1% 미만이면 **PR-AUC** 를 본다.",
+      "difficulty": 2,
+      "lessonId": "ae-metrics",
+      "tags": ["지표선택"]
+    },
+    {
+      "id": "ae-ev-q02",
+      "type": "multi",
+      "stem": "분류 임계값에 대한 설명으로 옳은 것을 모두 고르세요.",
+      "choices": [
+        "0.5 는 아무 근거 없는 기본값이다",
+        "검증셋에서 고르고 테스트셋에서는 확인만 한다",
+        "모델 파일과 함께 저장해야 한다",
+        "임계값을 바꾸려면 재학습이 필요하다"
+      ],
+      "answer": [0, 1, 2],
+      "explanation": "임계값 조정은 **재학습 없이** 정밀도/재현율 균형을 바꾸는 가장 싼 수단이다. 테스트셋에서 고르면 그 점수는 낙관 편향된다. 그리고 **배포 코드에 `0.5` 가 하드코딩되어 튜닝한 임계값이 적용되지 않는 사고**가 흔하므로 모델 메타데이터에 함께 저장한다.",
+      "difficulty": 2,
+      "lessonId": "ae-metrics",
+      "tags": ["임계값"]
+    },
+    {
+      "id": "ae-ev-q03",
+      "type": "mcq",
+      "stem": "무작위 분할로는 F1 0.94, 시간 기반 분할로는 0.71 이 나왔다. 실서비스는 미래를 예측하는 용도다. 어느 숫자를 믿어야 하는가?",
+      "choices": [
+        "0.94 — 데이터를 더 많이 쓴 쪽",
+        "0.71 — 실사용 조건(과거로 학습, 미래로 평가)을 반영한 쪽",
+        "둘의 평균",
+        "재측정이 필요하다"
+      ],
+      "answer": [1],
+      "explanation": "**분할은 \"어떻게 쓸 것인가\"를 반영해야 한다.** 미래를 예측하는데 무작위 분할을 쓰면 미래 정보가 학습에 섞여 점수가 부풀려진다. 둘 다 맞는 숫자지만 실서비스에서 만날 것은 0.71 이다. **낮은 쪽이 진실**이라고 가정하고 시작한다.",
+      "difficulty": 2,
+      "lessonId": "ae-metrics",
+      "tags": ["분할설계"]
+    },
+    {
+      "id": "ae-ev-q04",
+      "type": "mcq",
+      "stem": "평가셋이 200개다. 모델 A 정확도 0.85, 모델 B 0.87. \"B 가 2%p 낫다\"고 보고해도 되는가?",
+      "choices": [
+        "된다 — 같은 평가셋으로 쟀으므로",
+        "안 된다 — 부트스트랩 신뢰구간이 크게 겹칠 것이다. 평가셋을 늘려야 한다",
+        "된다 — 표본이 100개만 넘으면 충분하다",
+        "A/B 테스트를 해야만 알 수 있다"
+      ],
+      "answer": [1],
+      "explanation": "정확도 0.85 근처에서 ±0.02 오차를 원하면 대략 **900개** 정도가 필요하다. 200개에서 2%p 차이는 4건 차이일 뿐이라 신뢰구간이 크게 겹친다. **평가셋을 재표본해 신뢰구간을 내 보면** 주장할 수 없다는 것이 즉시 드러나고, 그 자체가 \"평가셋을 늘려야 한다\"는 신호다.",
+      "difficulty": 3,
+      "lessonId": "ae-metrics",
+      "tags": ["유의성"]
+    },
+    {
+      "id": "ae-ev-q05",
+      "type": "mcq",
+      "stem": "추천 모델의 오프라인 정확도가 크게 올라 배포했더니 사용자 이탈이 늘었다. 이런 사고를 막는 장치는?",
+      "choices": [
+        "오프라인 지표를 더 정교하게 만든다",
+        "가드레일 지표(다양성, 지연시간, 오탐률)를 함께 정해 두고 A/B 로 최종 판단한다",
+        "모델을 더 크게 만든다",
+        "평가셋을 늘린다"
+      ],
+      "answer": [1],
+      "explanation": "**오프라인 지표는 온라인 지표의 대리물(proxy)일 뿐이다.** 대리물만 최적화하면 원래 목표와 멀어지는 순간이 온다(추천 정확도↑ 다양성↓ 이탈↑). 오프라인 지표는 \"A/B 에 올릴 후보를 거르는 필터\"로 쓰고, 지연시간·다양성 같은 **가드레일 지표**를 함께 감시한다.",
+      "difficulty": 3,
+      "lessonId": "ae-metrics",
+      "tags": ["온라인평가"]
+    },
+    {
+      "id": "ae-ev-q06",
+      "type": "mcq",
+      "stem": "수요 예측에서 MAPE 를 지표로 쓰려 한다. 판매량이 0인 날이 섞여 있다면?",
+      "choices": [
+        "문제 없다",
+        "실제값이 0 근처면 상대오차가 폭발해 지표가 무의미해진다 — MAE 나 sMAPE 를 쓴다",
+        "0인 날을 제외하고 계산한다",
+        "RMSE 로 바꾸면 해결된다"
+      ],
+      "answer": [1],
+      "explanation": "MAPE 는 $|y - \\hat{y}| / |y|$ 이므로 $y \\to 0$ 에서 무한대로 튄다. 0인 날 하나가 전체 지표를 지배한다. 0을 제외하면 그날의 오차를 무시하는 것이라 또 다른 왜곡이다. **MAE(절대 오차)** 나 sMAPE 를 쓴다.",
+      "difficulty": 2,
+      "lessonId": "ae-metrics",
+      "tags": ["회귀지표"]
+    },
+    {
+      "id": "ae-ev-q07",
+      "type": "code",
+      "lang": "python",
+      "entry": "prf1",
+      "stem": "### 정밀도·재현율·F1 구현\n\n이진 분류의 정답과 예측(0/1 리스트)을 받아 세 지표를 계산하시오.\n\n$$P = \\frac{TP}{TP+FP}, \\quad R = \\frac{TP}{TP+FN}, \\quad F_1 = \\frac{2PR}{P+R}$$\n\n- 반환: `{\"precision\": float, \"recall\": float, \"f1\": float}`\n- **각 값은 소수점 4자리로 반올림** (`round(x, 4)`)\n- **분모가 0이면 해당 값은 0.0** (예외를 던지지 말 것)\n\n```python\nprf1([1,0,1,1,0,0,1], [1,0,0,1,1,0,1])\n# → {\"precision\": 0.75, \"recall\": 0.75, \"f1\": 0.75}\n```\n\n평가 코드의 버그는 성능이 좋아 보이게 만들기 때문에 경계 사례가 특히 중요하다.",
+      "starter": "def prf1(y_true, y_pred):\n    tp = fp = fn = 0\n    for t, p in zip(y_true, y_pred):\n        # TODO: tp / fp / fn 세기\n        pass\n    # TODO: 0 나누기를 방어하며 계산\n    return {\"precision\": 0.0, \"recall\": 0.0, \"f1\": 0.0}\n",
+      "tests": [
+        { "name": "일반 케이스", "args": [[1, 0, 1, 1, 0, 0, 1], [1, 0, 0, 1, 1, 0, 1]], "expect": { "precision": 0.75, "recall": 0.75, "f1": 0.75 } },
+        { "name": "완벽 예측", "args": [[1, 1, 1], [1, 1, 1]], "expect": { "precision": 1.0, "recall": 1.0, "f1": 1.0 } },
+        { "name": "양성 예측이 하나도 없음 (0 나누기)", "args": [[1, 0], [0, 0]], "expect": { "precision": 0.0, "recall": 0.0, "f1": 0.0 } },
+        { "name": "양성 라벨이 하나도 없음", "args": [[0, 0], [0, 0]], "expect": { "precision": 0.0, "recall": 0.0, "f1": 0.0 } },
+        { "name": "전부 반대로 예측", "args": [[1, 1, 0, 0], [0, 0, 1, 1]], "expect": { "precision": 0.0, "recall": 0.0, "f1": 0.0 } },
+        { "name": "정밀도 1.0, 재현율 0.5", "args": [[1, 1, 0, 0], [1, 0, 0, 0]], "expect": { "precision": 1.0, "recall": 0.5, "f1": 0.6667 } },
+        { "name": "빈 입력", "args": [[], []], "expect": { "precision": 0.0, "recall": 0.0, "f1": 0.0 } }
+      ],
+      "model": "def prf1(y_true, y_pred):\n    tp = fp = fn = 0\n    for t, p in zip(y_true, y_pred):\n        if t == 1 and p == 1:\n            tp += 1\n        elif t == 0 and p == 1:\n            fp += 1\n        elif t == 1 and p == 0:\n            fn += 1\n\n    precision = tp / (tp + fp) if (tp + fp) else 0.0\n    recall = tp / (tp + fn) if (tp + fn) else 0.0\n    f1 = 2 * precision * recall / (precision + recall) if (precision + recall) else 0.0\n\n    return {\n        \"precision\": round(precision, 4),\n        \"recall\": round(recall, 4),\n        \"f1\": round(f1, 4),\n    }\n",
+      "explanation": "경계 사례 네 개가 핵심이다. **양성 예측 없음**(P 분모 0), **양성 라벨 없음**(R 분모 0), **전부 반대**(P=R=0 → F1 분모 0), **빈 입력**. 실무 지표 함수의 버그는 대부분 이 네 곳에서 나고, 예외를 던지면 평가 파이프라인 전체가 멈춘다. `if (tp+fp)` 처럼 분모를 먼저 확인하는 패턴을 몸에 익혀 둔다.",
+      "difficulty": 2,
+      "lessonId": "ae-metrics",
+      "tags": ["구현", "지표"],
+      "hint": "세 번의 나눗셈 각각에서 분모가 0인지 확인합니다."
+    },
+    {
+      "id": "ae-ev-q08",
+      "type": "code",
+      "lang": "python",
+      "entry": "mrr",
+      "stem": "### MRR (Mean Reciprocal Rank) 구현\n\n검색·RAG 평가에 쓰는 MRR 을 구현하시오.\n\n각 질의마다 결과 목록에서 **정답이 처음 등장한 순위의 역수**를 구하고, 전체 질의에 대해 평균한다. 정답이 목록에 없으면 그 질의의 기여는 0이다.\n\n$$\\text{MRR} = \\frac{1}{|Q|}\\sum_{q} \\frac{1}{\\text{rank}_q}$$\n\n```python\nmrr([[\"a\",\"b\",\"c\"], [\"x\",\"y\"], [\"p\",\"q\"]], [\"a\", \"y\", \"z\"])\n# 1/1 + 1/2 + 0 = 1.5,  1.5 / 3 = 0.5\n```\n\n- 순위는 **1부터** 센다\n- 결과는 소수점 4자리로 반올림\n- 질의가 0개면 0.0",
+      "starter": "def mrr(ranked_lists, answers):\n    total = 0.0\n    for ranked, ans in zip(ranked_lists, answers):\n        # TODO: 정답의 첫 등장 순위를 찾아 역수를 더한다\n        pass\n    # TODO: 평균 (질의 0개 방어)\n    return 0.0\n",
+      "tests": [
+        { "name": "문제 예시", "args": [[["a", "b", "c"], ["x", "y"], ["p", "q"]], ["a", "y", "z"]], "expect": 0.5 },
+        { "name": "2등에 정답", "args": [[["a", "b"]], ["b"]], "expect": 0.5 },
+        { "name": "전부 1등", "args": [[["a"], ["b"], ["c"]], ["a", "b", "c"]], "expect": 1.0 },
+        { "name": "정답이 목록에 없음", "args": [[["a", "b"]], ["z"]], "expect": 0.0 },
+        { "name": "3등에 정답", "args": [[["x", "y", "z"]], ["z"]], "expect": 0.3333 },
+        { "name": "중복 등장 — 첫 번째만 센다", "args": [[["a", "b", "b"]], ["b"]], "expect": 0.5 },
+        { "name": "질의 0개", "args": [[], []], "expect": 0.0 }
+      ],
+      "model": "def mrr(ranked_lists, answers):\n    if not ranked_lists:\n        return 0.0\n    total = 0.0\n    for ranked, ans in zip(ranked_lists, answers):\n        for rank, item in enumerate(ranked, start=1):\n            if item == ans:\n                total += 1.0 / rank\n                break          # 첫 등장에서 멈춘다\n    return round(total / len(ranked_lists), 4)\n",
+      "explanation": "두 가지가 함정이다. ① **`break` 를 빼먹으면** 중복 등장 시 여러 번 더해져 MRR 이 1을 넘을 수 있다. ② **`enumerate(ranked, start=1)`** — 0부터 세면 첫 항목에서 1/0 으로 터진다. MRR 은 \"첫 정답이 얼마나 위에 있는가\"를 재는 지표라 Recall@k 와 함께 보면 검색 품질을 입체적으로 파악할 수 있다.",
+      "difficulty": 2,
+      "lessonId": "ae-metrics",
+      "tags": ["구현", "랭킹지표"]
+    }
+  ]
+}

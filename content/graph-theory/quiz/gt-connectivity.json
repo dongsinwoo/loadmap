@@ -1,0 +1,91 @@
+{
+  "chapterId": "gt-connectivity",
+  "items": [
+    {
+      "id": "gt-c-q01",
+      "type": "mcq",
+      "stem": "BFS 가 최단경로를 주는 조건은?",
+      "choices": [
+        "항상 준다",
+        "**비가중** 그래프일 때 (모든 간선 가중치가 같을 때)",
+        "가중치가 양수일 때",
+        "DAG 일 때"
+      ],
+      "answer": [1],
+      "explanation": "레벨 순서로 방문하므로 처음 도달한 거리가 최단이다. 가중치가 있으면 다익스트라가 필요하고, 가중치가 0/1 뿐이면 덱을 쓰는 0-1 BFS 로 $O(n+m)$ 에 풀 수 있다.",
+      "difficulty": 1,
+      "lessonId": "gt-traversal",
+      "tags": ["BFS"]
+    },
+    {
+      "id": "gt-c-q02",
+      "type": "mcq",
+      "stem": "DFS 에서 '역방향 간선(back edge)'이 존재한다는 것은 무엇을 뜻하는가?",
+      "choices": ["그래프가 연결되어 있다", "사이클이 존재한다", "이분그래프다", "트리다"],
+      "answer": [1],
+      "explanation": "조상으로 돌아가는 간선이 있으면 그 경로를 따라 사이클이 만들어진다. 무방향에서는 부모 제외 방문된 정점, 방향에서는 현재 재귀 스택에 있는 정점을 만나면 역방향 간선이다.",
+      "difficulty": 2,
+      "lessonId": "gt-traversal",
+      "tags": ["DFS", "사이클"]
+    },
+    {
+      "id": "gt-c-q03",
+      "type": "mcq",
+      "stem": "Kahn 알고리즘(진입차수 기반 위상정렬)이 DFS 기반보다 나은 점은?",
+      "choices": [
+        "더 빠르다",
+        "결과 크기가 $n$ 보다 작으면 사이클이 있다는 것을 자동으로 검출한다",
+        "메모리를 덜 쓴다",
+        "가중치를 처리할 수 있다"
+      ],
+      "answer": [1],
+      "explanation": "둘 다 $O(n+m)$ 이다. Kahn 은 진입차수 0인 정점이 더 이상 없는데 정점이 남아 있으면 사이클이라는 것이 바로 드러난다. DFS 방식은 별도로 역방향 간선을 확인해야 한다.",
+      "difficulty": 2,
+      "lessonId": "gt-traversal",
+      "tags": ["위상정렬"]
+    },
+    {
+      "id": "gt-c-q04",
+      "type": "mcq",
+      "stem": "2-SAT 이 $O(n+m)$ 에 풀리는데 3-SAT 은 NP-완전인 이유의 핵심은?",
+      "choices": [
+        "3-SAT 은 변수가 더 많아서",
+        "2-SAT 의 각 절 $(x\\lor y)$ 를 함의 $\\neg x\\to y$ 로 바꿔 함의 그래프를 만들면 SCC 로 판정되기 때문",
+        "3-SAT 은 그래프로 표현할 수 없어서",
+        "2-SAT 은 항상 만족 가능해서"
+      ],
+      "answer": [1],
+      "explanation": "$x$ 와 $\\neg x$ 가 같은 SCC 에 있으면 모순이므로 불만족이다. 절의 크기가 2일 때만 함의가 두 개로 깔끔하게 나뉜다. 구조가 난이도를 결정하는 극적인 예다.",
+      "difficulty": 3,
+      "lessonId": "gt-traversal",
+      "tags": ["SCC", "2-SAT"]
+    },
+    {
+      "id": "gt-c-q05",
+      "type": "mcq",
+      "stem": "SCC 를 하나의 정점으로 축약한 '응축 그래프'의 성질은?",
+      "choices": ["항상 완전그래프", "항상 DAG", "항상 트리", "항상 이분그래프"],
+      "answer": [1],
+      "explanation": "사이클이 남아 있다면 그 사이클의 SCC 들이 서로 도달 가능하므로 하나의 SCC 로 합쳐졌어야 한다. 축약 후 위상정렬·DP 를 적용하는 것이 복잡한 방향 그래프 문제의 표준 전처리다.",
+      "difficulty": 3,
+      "lessonId": "gt-traversal",
+      "tags": ["SCC"]
+    },
+    {
+      "id": "gt-c-q06",
+      "type": "mcq",
+      "stem": "네트워크에서 '다리(bridge)'를 찾는 것이 실무적으로 중요한 이유는?",
+      "choices": [
+        "간선 수를 세기 위해",
+        "제거하면 네트워크가 분단되는 **단일 장애점(SPOF)** 이기 때문",
+        "최단경로를 구하기 위해",
+        "채색을 위해"
+      ],
+      "answer": [1],
+      "explanation": "DFS 의 low-link 로 $O(n+m)$ 에 찾는다: $\\text{low}[v]>\\text{tin}[u]$ 이면 $(u,v)$ 가 다리다. 통신망·전력망 설계에서 다리와 절단점을 없애 이중연결을 확보하는 것이 목표다.",
+      "difficulty": 3,
+      "lessonId": "gt-traversal",
+      "tags": ["다리", "절단점"]
+    }
+  ]
+}

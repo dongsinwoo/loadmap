@@ -1,0 +1,99 @@
+{
+  "chapterId": "es-office",
+  "items": [
+    {
+      "id": "es-of-q01",
+      "type": "cloze",
+      "stem": "상사와의 진행상황 보고 대화입니다. 빈칸을 채우세요.\n\n> **Lead**: How's the sensor module coming along?\n> **Me**: It's in (1)_____. I finished the driver and I'm testing now.\n> **Lead**: Any blockers?\n> **Me**: Actually, yes. I'm (2)_____ on the calibration.  ← 막혀 있어요\n\n각각 한 단어",
+      "answer": ["progress", "stuck"],
+      "explanation": "`It's in progress.` = 진행 중, `I'm stuck on ___.` = ~에서 막혀 있다. **막혔다고 빨리 말하는 것은 영어권 직장에서 능력으로 평가된다.** 숨기다가 마감을 놓치는 쪽이 훨씬 나쁘다.",
+      "difficulty": 2,
+      "lessonId": "es-workplace",
+      "tags": ["보고"]
+    },
+    {
+      "id": "es-of-q02",
+      "type": "short",
+      "stem": "동료에게 부탁하려 합니다. **쿠션을 깐 정중한 요청**으로 영작하세요.\n\n> 방해해서 죄송한데, 시간 되실 때 이것 좀 봐주시겠어요?\n> (Sorry to bother you 로 시작, take a look at this / when you have a minute 사용)",
+      "answer": [
+        "Sorry to bother you, but could you take a look at this when you have a minute?",
+        "Sorry to bother you but could you take a look at this when you have a minute",
+        "Sorry to bother you, but could you take a look at this when you have a minute",
+        "Sorry to bother you, but can you take a look at this when you have a minute?"
+      ],
+      "explanation": "부탁은 **쿠션 + 요청 + 기한/여유** 3단 구조다. `when you have a minute`, `if you get a chance` 같은 꼬리가 압박감을 낮춘다. 없으면 명령처럼 들린다.",
+      "difficulty": 3,
+      "lessonId": "es-workplace",
+      "tags": ["부탁"],
+      "hint": "쿠션 → 요청 → 여유를 주는 꼬리, 순서대로 붙입니다."
+    },
+    {
+      "id": "es-of-q03",
+      "type": "short",
+      "stem": "이번 주에 일이 너무 많아 부탁을 거절해야 합니다. **공감 + 거절 + 대안** 구조로 영작하세요.\n\n> 도와드리고 싶은데 이번 주는 출시 때문에 정신이 없어요. 월요일에 보면 안 될까요?\n> (I'd love to help / swamped with the release / Could we look at it on Monday 사용)",
+      "answer": [
+        "I'd love to help, but I'm swamped with the release this week. Could we look at it on Monday?",
+        "I'd love to help but I'm swamped with the release this week. Could we look at it on Monday",
+        "I'd love to help, but I'm swamped with the release this week. Could we look at it on Monday",
+        "I would love to help, but I'm swamped with the release this week. Could we look at it on Monday?"
+      ],
+      "explanation": "**거절은 3단 구조**로: 공감(`I'd love to help`) + 거절(`but I'm swamped`) + 대안(`Could we ~ on Monday?`). `No.` 한 글자만 말하면 관계가 상한다. `swamped` = 일에 파묻힌.",
+      "difficulty": 3,
+      "lessonId": "es-workplace",
+      "tags": ["거절"],
+      "hint": "공감 → 거절 이유 → 대안 제시"
+    },
+    {
+      "id": "es-of-q04",
+      "type": "cloze",
+      "stem": "일정 조율 대화입니다. 빈칸을 채우세요.\n\n> **A**: Something came up — can we (1)_____ it back to Thursday?  ← 미루다\n> **B**: Sure. Or we could (2)_____ it up to 10 tomorrow.  ← 앞당기다\n\n각각 한 단어",
+      "answer": ["push", "move"],
+      "explanation": "`push back` = 미루다 ↔ `move up` = 앞당기다. 헷갈리기 쉬우니 **짝으로 외운다.** `Something came up.` 은 \"갑자기 일이 생겼다\"는 만능 변명 표현이다.",
+      "difficulty": 3,
+      "lessonId": "es-workplace",
+      "tags": ["일정", "구동사"]
+    },
+    {
+      "id": "es-of-q05",
+      "type": "short",
+      "stem": "회의에서 상대 의견을 이해했음을 확인하려 합니다. 영작하세요.\n\n> 제가 제대로 이해했는지 확인차 여쭐게요 — 다음 주에 출시하자는 말씀이신가요?\n> (Just so I understand 로 시작, are you saying we should launch next week 사용)",
+      "answer": [
+        "Just so I understand — are you saying we should launch next week?",
+        "Just so I understand, are you saying we should launch next week?",
+        "Just so I understand are you saying we should launch next week",
+        "Just so I understand, are you saying we should launch next week",
+        "Just so I understand - are you saying we should launch next week?"
+      ],
+      "explanation": "`Just so I understand — are you saying ___?` 는 회의에서 오해를 막는 핵심 문장이다. 되묻는 것은 못 알아들었다는 신호가 아니라 **꼼꼼하다는 신호**로 받아들여진다.",
+      "difficulty": 3,
+      "lessonId": "es-workplace",
+      "tags": ["회의", "확인"]
+    },
+    {
+      "id": "es-of-q06",
+      "type": "cloze",
+      "stem": "사내 관용 표현입니다. 뜻에 맞게 빈칸을 채우세요.\n\n> Let's (1)_____ base next week.  ← 다음 주에 간단히 상황 공유하자\n> I'll keep you (2)_____.  ← 계속 알려줄게\n> Can you (3)_____ me in on that email?  ← 그 메일에 나도 포함시켜 줄래\n\n각각 한 단어",
+      "answer": ["touch", "posted", "loop"],
+      "explanation": "`touch base` = 간단히 상황을 공유하다, `keep someone posted` = 계속 알려주다, `loop someone in` = 논의·메일에 포함시키다. 영어권 직장에서 매일 나오는 표현이라 **뜻을 모르면 회의가 안 들린다.**",
+      "difficulty": 3,
+      "lessonId": "es-workplace",
+      "tags": ["비즈니스 관용표현"]
+    },
+    {
+      "id": "es-of-q07",
+      "type": "short",
+      "stem": "마감이 빠듯하지만 불가능하진 않습니다. **완곡하게** 답하세요.\n\n> 그건 좀 빠듯하겠는데요. (That's 로 시작하는 5단어, tight 사용)",
+      "answer": [
+        "That's going to be tight.",
+        "That's going to be tight",
+        "That is going to be tight.",
+        "That's gonna be tight.",
+        "That's gonna be tight"
+      ],
+      "explanation": "`That's going to be tight.` = 가능하긴 하지만 어렵다는 완곡한 신호. `Impossible.` 이라고 단정하지 않으면서도 위험을 알린다. 영어권 직장에서 리스크를 전달하는 표준 표현이다.",
+      "difficulty": 2,
+      "lessonId": "es-workplace",
+      "tags": ["완곡어법"]
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+{
+  "items": [
+    {
+      "id": "ctps-vps",
+      "type": "code",
+      "lang": "python",
+      "difficulty": 2,
+      "lessonId": "ct-silver-guide",
+      "tags": ["스택", "실버4"],
+      "entry": "solve",
+      "stem": "### 괄호 검사 (백준 9012 유형) · 실버 4\n\n`(` 와 `)` 로만 이루어진 문자열 `s` 가 올바른 괄호열인지 판정해 `True`/`False` 를 반환하시오.\n\n올바른 괄호열이란 여는 괄호마다 짝이 되는 닫는 괄호가 뒤에 있고, 서로 교차하지 않는 것을 뜻한다.\n\n- 문자열 길이 $\\le 50$\n\n```\nsolve(\"(())()\") → True\nsolve(\"(()\")    → False\nsolve(\")(\")     → False\n```",
+      "starter": "def solve(s):\n    depth = 0\n    for ch in s:\n        # TODO: 여는 괄호면 depth 증가, 닫는 괄호면 감소\n        # depth 가 음수가 되는 순간 이미 실패다\n        pass\n    return depth == 0\n",
+      "tests": [
+        { "name": "올바른 중첩", "args": ["(())()"], "expect": true },
+        { "name": "닫히지 않음", "args": ["(()"], "expect": false },
+        { "name": "먼저 닫힘", "args": [")("], "expect": false },
+        { "name": "빈 문자열", "args": [""], "expect": true },
+        { "name": "나란히", "args": ["()()()"], "expect": true },
+        { "name": "깊은 중첩", "args": ["((((()))))"], "expect": true },
+        { "name": "닫는 괄호 초과", "args": ["())"], "expect": false }
+      ],
+      "model": "def solve(s):\n    depth = 0\n    for ch in s:\n        if ch == '(':\n            depth += 1\n        else:\n            depth -= 1\n            if depth < 0:\n                return False\n    return depth == 0\n",
+      "explanation": "괄호가 한 종류뿐이라 스택에 실제로 문자를 쌓을 필요 없이 깊이를 세는 것만으로 충분하다. 핵심은 **중간에 음수가 되는 순간 즉시 실패**라는 점이다. 마지막에 0 인지만 보면 `)(` 를 통과시켜 버린다.",
+      "hint": "depth 가 음수가 되면 그 자리에서 False 를 반환한다."
+    },
+    {
+      "id": "ctps-sort-xy",
+      "type": "code",
+      "lang": "python",
+      "difficulty": 2,
+      "lessonId": "ct-silver-guide",
+      "tags": ["정렬", "실버5"],
+      "entry": "solve",
+      "stem": "### 좌표 정렬하기 2 (백준 11651 유형) · 실버 5\n\n좌표 목록 `points`(각 원소는 `[x, y]`)를 **y 오름차순, y 가 같으면 x 오름차순**으로 정렬해 반환하시오.\n\n- 좌표 개수 $\\le 100{,}000$\n- 좌표값은 음수일 수 있다\n\n```\nsolve([[0,4],[1,2],[1,-1],[2,2],[3,3]])\n→ [[1,-1],[1,2],[2,2],[3,3],[0,4]]\n```",
+      "starter": "def solve(points):\n    # TODO: 튜플 key 로 다중 기준 정렬\n    return sorted(points, key=lambda p: ...)\n",
+      "tests": [
+        {
+          "name": "예제",
+          "args": [[[0, 4], [1, 2], [1, -1], [2, 2], [3, 3]]],
+          "expect": [[1, -1], [1, 2], [2, 2], [3, 3], [0, 4]]
+        },
+        { "name": "y 가 모두 같음", "args": [[[3, 1], [1, 1], [2, 1]]], "expect": [[1, 1], [2, 1], [3, 1]] },
+        { "name": "원소 하나", "args": [[[5, 5]]], "expect": [[5, 5]] },
+        { "name": "음수 좌표", "args": [[[-1, -1], [-1, -2], [0, -2]]], "expect": [[-1, -2], [0, -2], [-1, -1]] },
+        { "name": "빈 입력", "args": [[]], "expect": [] }
+      ],
+      "model": "def solve(points):\n    return sorted(points, key=lambda p: (p[1], p[0]))\n",
+      "explanation": "튜플을 key 로 주면 앞 원소부터 차례로 비교하므로 다중 기준 정렬이 한 줄로 끝난다. y 가 먼저이므로 `(p[1], p[0])` 순서다. 두 기준의 방향이 같으므로 음수를 씌울 필요가 없다.",
+      "hint": "key=lambda p: (p[1], p[0])"
+    },
+    {
+      "id": "ctps-find-num",
+      "type": "code",
+      "lang": "python",
+      "difficulty": 2,
+      "lessonId": "ct-silver-guide",
+      "tags": ["집합", "실버4"],
+      "entry": "solve",
+      "stem": "### 수 찾기 (백준 1920 유형) · 실버 4\n\n정수 배열 `a` 와 질의 배열 `queries` 가 주어진다. 각 질의 값이 `a` 안에 있으면 `1`, 없으면 `0` 을 담은 리스트를 순서대로 반환하시오.\n\n- $|a| \\le 100{,}000$, 질의 개수 $\\le 100{,}000$\n\n리스트에 `in` 을 쓰면 $O(NM)$ 이라 시간 초과다.\n\n```\nsolve([4,1,5,2,3], [1,3,7,9,5]) → [1,1,0,0,1]\n```",
+      "starter": "def solve(a, queries):\n    # TODO: 조회가 O(1) 인 자료구조로 바꾼 뒤 질의를 처리한다\n    pass\n",
+      "tests": [
+        { "name": "예제", "args": [[4, 1, 5, 2, 3], [1, 3, 7, 9, 5]], "expect": [1, 1, 0, 0, 1] },
+        { "name": "전부 없음", "args": [[1, 2], [3, 4]], "expect": [0, 0] },
+        { "name": "중복 원소", "args": [[7, 7, 7], [7, 8]], "expect": [1, 0] },
+        { "name": "음수", "args": [[-3, 0, 5], [-3, 0, 3]], "expect": [1, 1, 0] },
+        { "name": "질의 없음", "args": [[1, 2, 3], []], "expect": [] }
+      ],
+      "model": "def solve(a, queries):\n    s = set(a)\n    return [1 if q in s else 0 for q in queries]\n",
+      "explanation": "집합으로 바꾸는 데 $O(N)$, 각 질의가 $O(1)$ 이라 전체 $O(N+M)$ 이다. 이분탐색(정렬 후 `bisect`)으로도 풀 수 있지만 $O(N\\log N)$ 이라 집합이 더 낫다. 중복이 있어도 존재 여부만 보므로 문제되지 않는다.",
+      "hint": "set(a) 로 바꾸면 in 이 O(1) 이 된다."
+    },
+    {
+      "id": "ctps-josephus",
+      "type": "code",
+      "lang": "python",
+      "difficulty": 3,
+      "lessonId": "ct-silver-guide",
+      "tags": ["덱", "구현", "실버4"],
+      "entry": "solve",
+      "stem": "### 요세푸스 문제 (백준 1158 유형) · 실버 4\n\n1번부터 `n` 번까지 사람이 원을 이루어 앉아 있다. 순서대로 세어 나가며 **`k` 번째 사람을 제거**하고, 남은 사람들로 계속 반복한다. 제거되는 순서를 리스트로 반환하시오.\n\n- $1 \\le k \\le n \\le 5{,}000$\n\n```\nsolve(7, 3) → [3, 6, 2, 7, 5, 1, 4]\n```",
+      "starter": "from collections import deque\n\ndef solve(n, k):\n    dq = deque(range(1, n + 1))\n    order = []\n    while dq:\n        # TODO: k-1 명을 뒤로 보낸 뒤 맨 앞을 제거해 order 에 담는다\n        break  # ← TODO 를 채운 뒤 이 줄을 지우세요 (없으면 무한 루프)\n    return order\n",
+      "tests": [
+        { "name": "예제", "args": [7, 3], "expect": [3, 6, 2, 7, 5, 1, 4] },
+        { "name": "한 명", "args": [1, 1], "expect": [1] },
+        { "name": "k=1 이면 순서대로", "args": [4, 1], "expect": [1, 2, 3, 4] },
+        { "name": "k=2", "args": [5, 2], "expect": [2, 4, 1, 5, 3] },
+        { "name": "k 가 n 보다 큼", "args": [3, 5], "expect": [2, 3, 1] }
+      ],
+      "model": "from collections import deque\n\ndef solve(n, k):\n    dq = deque(range(1, n + 1))\n    order = []\n    while dq:\n        dq.rotate(-(k - 1))\n        order.append(dq.popleft())\n    return order\n",
+      "explanation": "`rotate(-x)` 는 앞의 x개를 뒤로 보낸다. $k-1$ 명을 넘긴 뒤 맨 앞을 빼면 곧 k번째 사람이 제거된다. 리스트로 같은 일을 하면 `pop(0)` 이 $O(N)$ 이라 전체 $O(N^2)$ 이 되지만, 덱은 양 끝 연산이 $O(1)$ 이다. `k` 가 남은 인원보다 커도 회전이 알아서 돌아가므로 따로 나머지 연산을 할 필요가 없다.",
+      "hint": "dq.rotate(-(k-1)) 뒤 dq.popleft()"
+    },
+    {
+      "id": "ctps-make-one",
+      "type": "code",
+      "lang": "python",
+      "difficulty": 3,
+      "lessonId": "ct-silver-guide",
+      "tags": ["DP", "실버3"],
+      "entry": "solve",
+      "stem": "### 1로 만들기 (백준 1463 유형) · 실버 3\n\n정수 `n` 에 다음 세 연산을 적용할 수 있다.\n\n1. 3으로 나누어떨어지면 3으로 나눈다\n2. 2로 나누어떨어지면 2로 나눈다\n3. 1을 뺀다\n\n`n` 을 1로 만드는 **최소 연산 횟수**를 반환하시오.\n\n- $1 \\le n \\le 1{,}000{,}000$\n\n큰 수부터 탐욕적으로 3으로 나누면 반례가 있다(예: $n=10$). 작은 수부터 표를 채우시오.\n\n```\nsolve(10) → 3   (10 → 5 → 4 → 2 → 1 은 4회, 최적은 10 → 9 → 3 → 1 로 3회)\n```",
+      "starter": "def solve(n):\n    dp = [0] * (n + 1)\n    for i in range(2, n + 1):\n        dp[i] = dp[i - 1] + 1\n        # TODO: 2 나 3 으로 나누어떨어지면 그쪽 경로도 후보로 비교\n    return dp[n]\n",
+      "tests": [
+        { "name": "예제", "args": [10], "expect": 3 },
+        { "name": "이미 1", "args": [1], "expect": 0 },
+        { "name": "2", "args": [2], "expect": 1 },
+        { "name": "3", "args": [3], "expect": 1 },
+        { "name": "탐욕이 틀리는 값", "args": [25], "expect": 5 },
+        { "name": "조금 큰 값", "args": [1000], "expect": 9 }
+      ],
+      "model": "def solve(n):\n    dp = [0] * (n + 1)\n    for i in range(2, n + 1):\n        dp[i] = dp[i - 1] + 1\n        if i % 2 == 0:\n            dp[i] = min(dp[i], dp[i // 2] + 1)\n        if i % 3 == 0:\n            dp[i] = min(dp[i], dp[i // 3] + 1)\n    return dp[n]\n",
+      "explanation": "`dp[i]` 를 'i 를 1로 만드는 최소 횟수'로 정의하면, i 에 도달하는 마지막 연산이 셋 중 하나이므로 그 세 경우의 최솟값이 된다. 작은 값부터 채우므로 참조하는 `dp[i//2]`, `dp[i//3]`, `dp[i-1]` 은 이미 확정되어 있다. 큰 수부터 무조건 3으로 나누는 그리디는 $n=10$ 에서 4회가 나와 최적(3회)을 놓친다.",
+      "hint": "dp[i] = min(dp[i-1]+1, dp[i//2]+1, dp[i//3]+1) — 나누어떨어질 때만 후보에 넣는다."
+    },
+    {
+      "id": "ctps-complex",
+      "type": "code",
+      "lang": "python",
+      "difficulty": 3,
+      "lessonId": "ct-silver-guide",
+      "tags": ["BFS", "그래프탐색", "실버1"],
+      "entry": "solve",
+      "stem": "### 단지번호붙이기 (백준 2667 유형) · 실버 1\n\n0과 1로 이루어진 정사각 격자 `grid` 가 주어진다. 상하좌우로 이어진 1들의 덩어리를 하나의 단지로 볼 때, **각 단지의 집 수를 오름차순 정렬한 리스트**를 반환하시오.\n\n- 격자 한 변의 길이 $\\le 25$\n- 대각선은 이어진 것으로 보지 않는다\n\n```\nsolve([[0,1,1],[0,1,0],[1,0,0]]) → [1, 3]\n```",
+      "starter": "from collections import deque\n\ndef solve(grid):\n    n = len(grid)\n    visited = [[False] * n for _ in range(n)]\n    dx, dy = [-1, 1, 0, 0], [0, 0, -1, 1]\n    sizes = []\n\n    for i in range(n):\n        for j in range(n):\n            if grid[i][j] == 1 and not visited[i][j]:\n                # TODO: BFS 로 덩어리 크기를 세어 sizes 에 추가\n                pass\n    return sorted(sizes)\n",
+      "tests": [
+        { "name": "예제", "args": [[[0, 1, 1], [0, 1, 0], [1, 0, 0]]], "expect": [1, 3] },
+        { "name": "대각선은 따로", "args": [[[1, 0], [0, 1]]], "expect": [1, 1] },
+        { "name": "집이 없음", "args": [[[0, 0], [0, 0]]], "expect": [] },
+        { "name": "전부 한 단지", "args": [[[1, 1], [1, 1]]], "expect": [4] },
+        {
+          "name": "백준 예제",
+          "args": [
+            [
+              [0, 1, 1, 0, 1, 0, 0],
+              [0, 1, 1, 0, 1, 0, 1],
+              [1, 1, 1, 0, 1, 0, 1],
+              [0, 0, 0, 0, 1, 1, 1],
+              [0, 1, 0, 0, 0, 0, 0],
+              [0, 1, 1, 1, 1, 1, 0],
+              [0, 1, 1, 1, 0, 0, 0]
+            ]
+          ],
+          "expect": [7, 8, 9]
+        }
+      ],
+      "model": "from collections import deque\n\ndef solve(grid):\n    n = len(grid)\n    visited = [[False] * n for _ in range(n)]\n    dx, dy = [-1, 1, 0, 0], [0, 0, -1, 1]\n    sizes = []\n\n    for i in range(n):\n        for j in range(n):\n            if grid[i][j] != 1 or visited[i][j]:\n                continue\n            visited[i][j] = True\n            dq = deque([(i, j)])\n            count = 0\n            while dq:\n                x, y = dq.popleft()\n                count += 1\n                for d in range(4):\n                    nx, ny = x + dx[d], y + dy[d]\n                    if not (0 <= nx < n and 0 <= ny < n):\n                        continue\n                    if grid[nx][ny] == 1 and not visited[nx][ny]:\n                        visited[nx][ny] = True\n                        dq.append((nx, ny))\n            sizes.append(count)\n    return sorted(sizes)\n",
+      "explanation": "아직 방문하지 않은 1을 만날 때마다 BFS 를 한 번 돌려 그 덩어리를 통째로 방문 처리하고 크기를 센다. **방문 표시를 큐에 넣는 순간에 하는 것**이 중요하다. 꺼낼 때 하면 같은 칸이 여러 번 큐에 들어가 크기가 부풀려진다. 범위 검사를 인덱싱보다 먼저 하는 것도 필수인데, 파이썬은 음수 인덱스가 에러 없이 반대편을 읽어 버리기 때문이다.",
+      "hint": "방문하지 않은 1을 만나면 BFS 시작. 큐에 넣을 때 visited 를 True 로."
+    }
+  ]
+}

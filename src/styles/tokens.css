@@ -1,0 +1,128 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+:root {
+  /* 표면 */
+  --bg: #EEF1F4;
+  --card: #FFF;
+  --card-soft: #FBFCFD;
+  --line: #E1E7EC;
+  --side: #141F2A;
+  --sidetxt: #B9C6D2;
+  --side-line: #22303D;
+  --side-hover: #1B2937;
+  --side-w: 268px;
+
+  /* 텍스트 */
+  --ink: #22303C;
+  --sub: #5E6B78;
+  --faint: #8A97A4;
+
+  /* 액센트 */
+  --grn: #1F8A4C;
+  --grnl: #E7F5EC;
+  --grnd: #166B3A;
+  --grn-line: #CBE7D6;
+  --red: #D6455D;
+  --redl: #FDF1F3;
+  --amber: #B7791F;
+  --amberl: #FBF7EE;
+  --amber-line: #EBDFC6;
+  --blue: #3D4A8C;
+  --bluel: #E4E8F8;
+  --orange: #C05717;
+  --orangel: #FCEEE0;
+
+  /* 난이도 / 레벨 색 */
+  --lv-basic: #2F80ED;
+  --lv-basic-bg: #E8F1FE;
+  --lv-core: #1F8A4C;
+  --lv-core-bg: #E7F5EC;
+  --lv-adv: #8B3DBE;
+  --lv-adv-bg: #F3E9FB;
+
+  /* 세부 표면 — 다크 모드에서 함께 바뀐다 */
+  --grn-solid: #166B3A;        /* 흰 글씨를 얹는 진한 초록 */
+  --blue-solid: #3D4A8C;
+  --blue-solid-hover: #2F3A73;
+  --red-line: #E8B4BC;
+  --orange-line: #E8C9A0;
+  --orange-ink: #8A4B12;
+  --code-bg: #EFF3F0;          /* 본문 속 인라인 코드 */
+  --code-line: #DCE5DE;
+  --code-ink: #14532D;
+  --code-block: #16232E;       /* 코드 블록은 두 모드 모두 어둡다 */
+  --code-block-line: #16232E;
+  --strong: #16232E;
+  --quote-ink: #1D4B30;
+  --th: #F4F7F9;
+  --head-soft: #F7FAF8;
+  --paper: #FFFDF6;            /* 메모·해설 칸 */
+  --track: #E4E9EE;            /* 진행 막대 바탕 */
+  --check-line: #9AAAB8;
+  --done-ink: #7A9485;
+  --done-strong: #3B5A48;
+  --tag-lesson: #D7EEDF;
+  --tag-review: #EDE4F8;
+  --fig-box: #EEF2F5;
+  --fig-line2: #B5C0CA;
+
+  /* 형태 */
+  --r-sm: 6px;
+  --r: 10px;
+  --r-lg: 14px;
+  --shadow: 0 1px 2px rgba(20, 31, 42, .05);
+  --shadow-lg: 0 8px 28px rgba(20, 31, 42, .16);
+
+  /* 타이포 */
+  --font: 'IBM Plex Sans KR', 'Apple SD Gothic Neo', -apple-system, sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  color-scheme: light;
+}
+
+/*
+ * 다크 모드 — 설정의 테마가 '시스템'이면 기기 설정을 따르고,
+ * '어둡게'를 고르면 <html data-theme="dark"> 로 강제한다. 두 블록은 같은 값이다.
+ */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0F161D; --card: #17212B; --card-soft: #1B2631; --line: #2A3845;
+    --side: #0B1117; --sidetxt: #B4C1CD; --side-line: #1C2731; --side-hover: #16212B;
+    --ink: #DCE4EA; --sub: #9DABB8; --faint: #6F7E8C;
+    --grn: #2E9E5E; --grnl: #15291D; --grnd: #6CCF96; --grn-line: #24503A;
+    --red: #E8657B; --redl: #33181E; --amber: #E0A84A; --amberl: #2A2316; --amber-line: #4A3C22;
+    --blue: #9AA6E8; --bluel: #1F2542; --orange: #E58A4C; --orangel: #33210F;
+    --lv-basic: #6EA9F5; --lv-basic-bg: #15263D; --lv-core: #4CC47F; --lv-core-bg: #15291D;
+    --lv-adv: #BC8BE8; --lv-adv-bg: #2A1C3A;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .3); --shadow-lg: 0 8px 28px rgba(0, 0, 0, .5);
+    --grn-solid: #1F7A45; --blue-solid: #4351A0; --blue-solid-hover: #36428A;
+    --red-line: #6A2F3A; --orange-line: #6A4A28; --orange-ink: #F0B07A;
+    --code-bg: #1E2E26; --code-line: #2C4236; --code-ink: #8EE0B0;
+    --code-block: #0B1218; --code-block-line: #26333F;
+    --strong: #F2F6F9; --quote-ink: #B9E6CB; --th: #1E2A35; --head-soft: #1B2631;
+    --paper: #1E1F1A; --track: #26333F; --check-line: #5A6B7A;
+    --done-ink: #6E8A7B; --done-strong: #9CC7AE; --tag-lesson: #1D3A28; --tag-review: #2E2342;
+    --fig-box: #1F2B36; --fig-line2: #4A5A68;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0F161D; --card: #17212B; --card-soft: #1B2631; --line: #2A3845;
+  --side: #0B1117; --sidetxt: #B4C1CD; --side-line: #1C2731; --side-hover: #16212B;
+  --ink: #DCE4EA; --sub: #9DABB8; --faint: #6F7E8C;
+  --grn: #2E9E5E; --grnl: #15291D; --grnd: #6CCF96; --grn-line: #24503A;
+  --red: #E8657B; --redl: #33181E; --amber: #E0A84A; --amberl: #2A2316; --amber-line: #4A3C22;
+  --blue: #9AA6E8; --bluel: #1F2542; --orange: #E58A4C; --orangel: #33210F;
+  --lv-basic: #6EA9F5; --lv-basic-bg: #15263D; --lv-core: #4CC47F; --lv-core-bg: #15291D;
+  --lv-adv: #BC8BE8; --lv-adv-bg: #2A1C3A;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .3); --shadow-lg: 0 8px 28px rgba(0, 0, 0, .5);
+  --grn-solid: #1F7A45; --blue-solid: #4351A0; --blue-solid-hover: #36428A;
+  --red-line: #6A2F3A; --orange-line: #6A4A28; --orange-ink: #F0B07A;
+  --code-bg: #1E2E26; --code-line: #2C4236; --code-ink: #8EE0B0;
+  --code-block: #0B1218; --code-block-line: #26333F;
+  --strong: #F2F6F9; --quote-ink: #B9E6CB; --th: #1E2A35; --head-soft: #1B2631;
+  --paper: #1E1F1A; --track: #26333F; --check-line: #5A6B7A;
+  --done-ink: #6E8A7B; --done-strong: #9CC7AE; --tag-lesson: #1D3A28; --tag-review: #2E2342;
+  --fig-box: #1F2B36; --fig-line2: #4A5A68;
+  color-scheme: dark;
+}

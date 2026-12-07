@@ -1,0 +1,127 @@
+{
+  "chapterId": "aws-ops",
+  "items": [
+    {
+      "id": "aws-ops-q01",
+      "type": "multi",
+      "stem": "대시보드보다 먼저 사람을 깨워야 할 알람을 모두 고르세요.",
+      "choices": [
+        "Ground Station 콘택 FAILED 또는 객체 0개",
+        "학습 잡 실패 또는 GPU 유휴 2시간",
+        "raw 버킷의 퍼블릭 오개방",
+        "CPU 크레딧이 예쁘지 않음"
+      ],
+      "answer": [0, 1, 2],
+      "explanation": "패스 손실, 예산 손실, 원본 유출. CPU 그래프는 그다음이다.",
+      "difficulty": 1,
+      "lessonId": "aws-ops",
+      "tags": ["알람"]
+    },
+    {
+      "id": "aws-ops-q02",
+      "type": "mcq",
+      "stem": "우리 경로에서 이그레스가 나오는 대표 사례는?",
+      "choices": [
+        "같은 리전 게이트웨이 엔드포인트로 S3 읽기",
+        "안테나 리전 → 서울 복사, NAT 경유 S3, 노트북으로 raw 통째 다운로드",
+        "CloudWatch 메트릭 하나",
+        "버킷 버전 조회"
+      ],
+      "answer": [1],
+      "explanation": "raw 를 랩탑으로 받지 않는다. 구간만 curated 로 본다.",
+      "difficulty": 2,
+      "lessonId": "aws-ops",
+      "tags": ["비용"]
+    },
+    {
+      "id": "aws-ops-q03",
+      "type": "mcq",
+      "stem": "원본 버킷에 CloudTrail 데이터 이벤트를 켜는 이유는?",
+      "choices": [
+        "학습을 빠르게 한다",
+        "누가 원본을 읽었는가를 남긴다. 비용이 있어도 raw 만이라도",
+        "S3 내구성을 올린다",
+        "퍼블릭 액세스를 켠다"
+      ],
+      "answer": [1],
+      "explanation": "관리 이벤트만으로는 객체 단위 읽기가 안 보인다. 의약·위성 원본의 감사 최소선.",
+      "difficulty": 2,
+      "lessonId": "aws-ops",
+      "tags": ["감사"]
+    },
+    {
+      "id": "aws-ops-q04",
+      "type": "order",
+      "stem": "온콜이 경로를 따라가는 순서를 나열하세요.",
+      "choices": [
+        "오늘 콘택 상태와 raw 객체 수",
+        "리전 복제가 끝났는가",
+        "학습 역할·엔드포인트·매니페스트",
+        "트윈이 가리키는 스냅샷 시각"
+      ],
+      "answer": [0, 1, 2, 3],
+      "explanation": "하늘 → 버킷 → 잡 → 트윈. 모델 재학습은 그 이후다.",
+      "difficulty": 2,
+      "lessonId": "aws-ops",
+      "tags": ["온콜"]
+    },
+    {
+      "id": "aws-ops-q05",
+      "type": "mcq",
+      "stem": "GxP/규제에 대해 AWS 가 대신해 주는 것과 우리가 채울 것의 구분으로 맞는 것은?",
+      "choices": [
+        "인증 로고만 있으면 충분하다",
+        "불변 원본, 접근 로그, 모델·배치의 출처 링크는 우리가 설계한다",
+        "TwinMaker 를 쓰면 자동 충족된다",
+        "서울 리전이면 자동 충족된다"
+      ],
+      "answer": [1],
+      "explanation": "클라우드 제공자의 인증과 우리 절차는 다르다. 스냅샷의 sourceObjects 가 실체다.",
+      "difficulty": 2,
+      "lessonId": "aws-ops",
+      "tags": ["규제"]
+    },
+    {
+      "id": "aws-ops-q06",
+      "type": "mcq",
+      "stem": "Cost Explorer 를 서비스 이름만 보고 끝내면 안 되는 이유는?",
+      "choices": [
+        "태그가 없으면 지상국·학습·트윈 중 무엇이 돈을 쓰는지 귀책하지 못한다",
+        "Cost Explorer 는 학습 전용이다",
+        "S3 는 비용이 안 나온다",
+        "태그는 서울에서만 된다"
+      ],
+      "answer": [0],
+      "explanation": "mission, env, contact 를 강제하고 태그 없는 리소스를 알람한다.",
+      "difficulty": 2,
+      "lessonId": "aws-ops",
+      "tags": ["태그"]
+    },
+    {
+      "id": "aws-ops-q07",
+      "type": "mcq",
+      "stem": "로그에 의약 식별 값을 남기면?",
+      "choices": [
+        "감사가 더 쉬워지므로 권장",
+        "전처리에서 빼거나 마스킹한다. 로그 집적이 곧 유출 면적이다",
+        "CloudWatch 가 자동 암호화하므로 괜찮다",
+        "트윈이 가려 준다"
+      ],
+      "answer": [1],
+      "explanation": "로그는 한곳으로 모으되, 비밀을 모으지 않는다.",
+      "difficulty": 2,
+      "lessonId": "aws-ops",
+      "tags": ["로그"]
+    },
+    {
+      "id": "aws-ops-q08",
+      "type": "short",
+      "stem": "버킷 정책으로 HTTP 를 막고 TLS 만 허용할 때 쓰는 조건 키는? (aws: 로 시작)",
+      "answer": ["aws:SecureTransport", "SecureTransport"],
+      "explanation": "aws:SecureTransport 를 false 인 요청에 Deny. 전송 중 암호화의 버킷 측 강제.",
+      "difficulty": 2,
+      "lessonId": "aws-ops",
+      "tags": ["암호화"]
+    }
+  ]
+}

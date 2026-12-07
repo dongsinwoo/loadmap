@@ -1,0 +1,275 @@
+{
+  "groups": [
+    {
+      "id": "cert",
+      "name": "자격 · 시험",
+      "desc": "출제기준 기반 학습 + 모의고사"
+    },
+    {
+      "id": "lang",
+      "name": "어학",
+      "desc": "영어 시험 대비"
+    },
+    {
+      "id": "math",
+      "name": "수학",
+      "desc": "공학·AI의 토대"
+    },
+    {
+      "id": "eng",
+      "name": "공학",
+      "desc": "물리 기반 시스템"
+    },
+    {
+      "id": "ai",
+      "name": "AI · 머신러닝",
+      "desc": "학습 기반 시스템"
+    },
+    {
+      "id": "career",
+      "name": "커리어",
+      "desc": "취업 실행 트랙"
+    },
+    {
+      "id": "practice",
+      "name": "실무",
+      "desc": "직접 짜 보면서 익히는 트랙"
+    }
+  ],
+  "subjects": [
+    {
+      "id": "embedded-written",
+      "title": "임베디드기사 필기",
+      "short": "임베디드 필기",
+      "group": "cert",
+      "color": "#1F8A4C",
+      "icon": "🔌",
+      "order": 1
+    },
+    {
+      "id": "embedded-practical",
+      "title": "임베디드기사 실기",
+      "short": "임베디드 실기",
+      "group": "cert",
+      "color": "#166B3A",
+      "icon": "🛠",
+      "order": 2
+    },
+    {
+      "id": "linux-master-1",
+      "title": "리눅스마스터 1급 1차",
+      "short": "리눅스 1차",
+      "group": "cert",
+      "color": "#C05717",
+      "icon": "🐧",
+      "order": 3
+    },
+    {
+      "id": "linux-master-2",
+      "title": "리눅스마스터 1급 2차",
+      "short": "리눅스 2차",
+      "group": "cert",
+      "color": "#B7791F",
+      "icon": "🐧",
+      "order": 4
+    },
+    {
+      "id": "toeic",
+      "title": "TOEIC",
+      "short": "토익",
+      "group": "lang",
+      "color": "#3D4A8C",
+      "icon": "🗣",
+      "order": 5
+    },
+    {
+      "id": "english-speaking",
+      "title": "영어회화",
+      "short": "영어회화",
+      "group": "lang",
+      "color": "#5A4AC7",
+      "icon": "💬",
+      "order": 6
+    },
+    {
+      "id": "linear-algebra",
+      "title": "선형대수학",
+      "short": "선형대수",
+      "group": "math",
+      "color": "#2F80ED",
+      "icon": "📐",
+      "order": 7
+    },
+    {
+      "id": "multivariable-calculus",
+      "title": "다변수 미적분학",
+      "short": "다변수 미적분",
+      "group": "math",
+      "color": "#2D6FD1",
+      "icon": "∫",
+      "order": 8
+    },
+    {
+      "id": "probability",
+      "title": "확률론",
+      "short": "확률론",
+      "group": "math",
+      "color": "#5B6ED8",
+      "icon": "🎲",
+      "order": 9
+    },
+    {
+      "id": "optimization",
+      "title": "최적화 이론",
+      "short": "최적화",
+      "group": "math",
+      "color": "#7B4FD3",
+      "icon": "📉",
+      "order": 10
+    },
+    {
+      "id": "graph-theory",
+      "title": "그래프 이론",
+      "short": "그래프 이론",
+      "group": "math",
+      "color": "#8B3DBE",
+      "icon": "🕸",
+      "order": 11
+    },
+    {
+      "id": "dynamics",
+      "title": "동역학",
+      "short": "동역학",
+      "group": "eng",
+      "color": "#C0392B",
+      "icon": "⚙️",
+      "order": 12
+    },
+    {
+      "id": "signal-processing",
+      "title": "신호처리",
+      "short": "신호처리",
+      "group": "eng",
+      "color": "#D6455D",
+      "icon": "📡",
+      "order": 13
+    },
+    {
+      "id": "digital-logic",
+      "title": "디지털논리회로",
+      "short": "디지털논리",
+      "group": "eng",
+      "color": "#8A6A1F",
+      "icon": "🔲",
+      "order": 14
+    },
+    {
+      "id": "machine-learning",
+      "title": "머신러닝",
+      "short": "머신러닝",
+      "group": "ai",
+      "color": "#0E7C86",
+      "icon": "🤖",
+      "order": 15
+    },
+    {
+      "id": "deep-learning",
+      "title": "딥러닝",
+      "short": "딥러닝",
+      "group": "ai",
+      "color": "#0B6B74",
+      "icon": "🧠",
+      "order": 16
+    },
+    {
+      "id": "reinforcement-learning",
+      "title": "강화학습",
+      "short": "강화학습",
+      "group": "ai",
+      "color": "#1F8A4C",
+      "icon": "🎮",
+      "order": 17
+    },
+    {
+      "id": "computer-vision",
+      "title": "컴퓨터 비전",
+      "short": "컴퓨터비전",
+      "group": "ai",
+      "color": "#0A5A9C",
+      "icon": "👁",
+      "order": 18
+    },
+    {
+      "id": "nlp",
+      "title": "자연어처리",
+      "short": "NLP",
+      "group": "ai",
+      "color": "#7A2F8A",
+      "icon": "💬",
+      "order": 19
+    },
+    {
+      "id": "embedded-career",
+      "title": "임베디드 취업 로드맵",
+      "short": "취업 로드맵",
+      "group": "career",
+      "color": "#141F2A",
+      "icon": "🎯",
+      "order": 20
+    },
+    {
+      "id": "coding-test",
+      "title": "코딩테스트",
+      "short": "코테",
+      "group": "practice",
+      "color": "#2F6FE0",
+      "icon": "⌨️",
+      "order": 21
+    },
+    {
+      "id": "pytorch",
+      "title": "PyTorch 실습",
+      "short": "PyTorch",
+      "group": "practice",
+      "color": "#E0562F",
+      "icon": "🔥",
+      "order": 22
+    },
+    {
+      "id": "langchain",
+      "title": "LangChain",
+      "short": "LangChain",
+      "group": "practice",
+      "color": "#1F8A6B",
+      "icon": "🔗",
+      "order": 23
+    },
+    {
+      "id": "ai-engineering",
+      "title": "AI 개발자 실무",
+      "short": "AI 실무",
+      "group": "practice",
+      "color": "#A21C69",
+      "icon": "🧰",
+      "order": 24
+    },
+    {
+      "id": "aws-cloud",
+      "title": "AWS 클라우드 실무",
+      "short": "AWS",
+      "group": "practice",
+      "color": "#DE7A22",
+      "icon": "☁️",
+      "order": 25
+    },
+    {
+      "id": "space-defense-code",
+      "title": "우주·방산 AI 코드 실무",
+      "short": "우주·방산 코드",
+      "group": "practice",
+      "color": "#2B4C7E",
+      "icon": "🛰",
+      "order": 26
+    }
+  ]
+}

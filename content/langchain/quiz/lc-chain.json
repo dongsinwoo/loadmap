@@ -1,0 +1,125 @@
+{
+  "chapterId": "lc-chain",
+  "items": [
+    {
+      "id": "lc-ch-q01",
+      "type": "multi",
+      "stem": "LCEL 로 체인을 조립했을 때 **자동으로 따라오는** 기능을 모두 고르세요.",
+      "choices": [
+        "batch (병렬 실행)",
+        "stream (토큰 스트리밍)",
+        "async (ainvoke/astream)",
+        "자동 프롬프트 최적화",
+        "부분 체인 단독 실행"
+      ],
+      "answer": [0, 1, 2, 4],
+      "explanation": "모든 부품이 **Runnable** 규격을 따르므로 `invoke`/`batch`/`stream` 과 비동기 3종이 공짜로 따라온다. 파이프의 어느 지점에서 잘라 그것만 `invoke` 하는 것도 가능해 디버깅에 유리하다. 프롬프트를 자동으로 개선해주는 기능은 없다.",
+      "difficulty": 1,
+      "lessonId": "lc-lcel",
+      "tags": ["Runnable"]
+    },
+    {
+      "id": "lc-ch-q02",
+      "type": "mcq",
+      "stem": "다음 체인에서 `RunnablePassthrough()` 의 역할은?\n\n```python\nchain = (\n    {\"context\": retriever, \"question\": RunnablePassthrough()}\n    | prompt | llm\n)\nchain.invoke(\"DMA 란?\")\n```",
+      "choices": [
+        "retriever 의 결과를 그대로 통과시킨다",
+        "체인의 입력(질문 문자열)을 변형 없이 question 키로 전달한다",
+        "빈 값을 채운다",
+        "체인 실행을 건너뛴다"
+      ],
+      "answer": [1],
+      "explanation": "딕셔너리 리터럴은 **자동으로 `RunnableParallel`** 이 되어 입력을 두 갈래로 복사한다. 한쪽은 `retriever` 로 검색되어 `context` 가 되고, 다른 쪽은 `RunnablePassthrough` 로 원본 그대로 `question` 이 된다. **두 갈래는 병렬 실행된다.**",
+      "difficulty": 2,
+      "lessonId": "lc-lcel",
+      "tags": ["Passthrough"]
+    },
+    {
+      "id": "lc-ch-q03",
+      "type": "mcq",
+      "stem": "`RunnablePassthrough.assign(context=...)` 이 `{\"context\": ...}` 와 다른 점은?",
+      "choices": [
+        "더 빠르다",
+        "입력 딕셔너리를 유지한 채 새 키를 덧붙인다 (기존 키가 사라지지 않는다)",
+        "비동기로만 동작한다",
+        "차이 없다"
+      ],
+      "answer": [1],
+      "explanation": "`{\"a\": ..., \"b\": ...}` 는 **새 딕셔너리를 만든다** — 원래 입력에 있던 다른 키는 사라진다. `assign` 은 **기존 딕셔너리에 키를 추가**하므로 앞 단계에서 만든 값을 계속 들고 갈 수 있다. 여러 단계를 거치며 값을 누적할 때 필수다.",
+      "difficulty": 3,
+      "lessonId": "lc-lcel",
+      "tags": ["assign"]
+    },
+    {
+      "id": "lc-ch-q04",
+      "type": "mcq",
+      "stem": "체인에 후처리 함수를 넣었더니 스트리밍이 끊기고 응답이 한 번에 몰려 나온다. 원인은?\n\n```python\nchain = prompt | llm | StrOutputParser() | RunnableLambda(post_process)\n```",
+      "choices": [
+        "StrOutputParser 가 스트리밍을 막는다",
+        "일반 함수는 입력이 전부 모여야 실행되므로 그 지점에서 버퍼링된다",
+        "RunnableLambda 는 스트리밍을 지원하지 않는 버그가 있다",
+        "llm 설정 문제다"
+      ],
+      "answer": [1],
+      "explanation": "일반 함수는 **완성된 입력 하나**를 받아야 하므로 그 앞까지의 스트림이 전부 모일 때까지 대기한다. 스트리밍을 유지하려면 **제너레이터 함수**를 쓰거나(`yield`), 후처리를 체인 밖으로 빼서 스트림 소비 쪽에서 처리한다.",
+      "difficulty": 3,
+      "lessonId": "lc-lcel",
+      "tags": ["스트리밍"]
+    },
+    {
+      "id": "lc-ch-q05",
+      "type": "mcq",
+      "stem": "비용을 줄이기 위해 \"쉬운 질문은 Haiku, 어려운 질문은 Opus\" 로 보내는 구조를 만들려 한다. 가장 적합한 LCEL 도구는?",
+      "choices": [
+        "RunnableParallel",
+        "RunnableBranch (또는 분류 후 RunnableLambda 로 라우팅)",
+        "RunnablePassthrough",
+        "with_fallbacks"
+      ],
+      "answer": [1],
+      "explanation": "**라우팅 패턴**이다. 조건 함수로 분기하거나, 분류 자체를 싼 모델에게 맡긴 뒤 결과에 따라 체인을 고른다. 라우팅은 품질 손실 없이 비용을 크게 줄이는 핵심 도구다. `with_fallbacks` 는 **예외가 났을 때만** 발동하므로 용도가 다르다.",
+      "difficulty": 2,
+      "lessonId": "lc-lcel",
+      "tags": ["라우팅", "비용"]
+    },
+    {
+      "id": "lc-ch-q06",
+      "type": "short",
+      "stem": "복잡한 체인의 중간 단계 출력을 확인하고 싶다. LCEL 이기 때문에 가능한, 가장 간단한 방법을 한 문장으로 쓰세요. (\"부분\" 과 \"invoke\" 를 포함할 것)",
+      "answer": [
+        "체인의 부분만 잘라 invoke 한다",
+        "부분 체인만 invoke 한다",
+        "체인을 부분까지만 조립해 invoke 한다",
+        "확인하려는 지점까지의 부분 체인을 invoke 한다",
+        "부분 체인을 만들어 invoke 해본다"
+      ],
+      "explanation": "**`({\"context\": retriever, ...} | prompt).invoke(x)`** 처럼 파이프의 어느 지점에서든 잘라서 그것만 실행할 수 있다. 합친 결과도 Runnable 이기 때문이다. 함수로 짰다면 불가능하며, 이것이 LCEL 의 실질적인 디버깅 이점이다.",
+      "difficulty": 2,
+      "lessonId": "lc-lcel",
+      "tags": ["디버깅"],
+      "hint": "합친 결과도 Runnable 이라는 성질을 씁니다."
+    },
+    {
+      "id": "lc-ch-q07",
+      "type": "cloze",
+      "stem": "웹 UI 에 \"검색 중… → 생성 중…\" 진행 표시를 만들려 한다. 각 부품의 시작/끝 이벤트를 받는 메서드는?\n\n```python\nasync for event in chain.(1)_______________(x, version=\"v2\"):\n    if event[\"event\"] == \"on_retriever_end\":\n        ...\n```\n\n(1) 메서드명 (괄호 제외)",
+      "answer": ["astream_events"],
+      "explanation": "**`astream_events`** 는 체인 내부 각 부품의 `on_*_start`/`on_*_end`/`on_*_stream` 이벤트를 전부 내보낸다. 단순 `astream` 이 최종 출력만 흘려보내는 것과 달리, **어느 단계가 진행 중인지** 알 수 있어 진행 표시 UI 에 쓴다.",
+      "difficulty": 3,
+      "lessonId": "lc-lcel",
+      "tags": ["이벤트"]
+    },
+    {
+      "id": "lc-ch-q08",
+      "type": "code",
+      "lang": "python",
+      "stem": "### 병렬 분석 체인\n\n하나의 문서를 받아 **요약·키워드·감성** 세 가지를 동시에 분석하는 체인을 작성하시오.\n\n요구사항:\n- 세 개의 서브 체인(각각 프롬프트 → llm → StrOutputParser)을 만든다\n- `RunnableParallel` 로 묶어 한 번의 `invoke` 로 세 결과를 딕셔너리로 받는다\n- 세 체인은 **순차가 아니라 병렬**로 실행되어야 한다",
+      "starter": "from langchain_anthropic import ChatAnthropic\nfrom langchain_core.prompts import ChatPromptTemplate\nfrom langchain_core.output_parsers import StrOutputParser\nfrom langchain_core.runnables import RunnableParallel\n\nllm = ChatAnthropic(model=\"claude-opus-5\", max_tokens=1024)\n\n# TODO: summary_chain, keyword_chain, sentiment_chain 정의\n# TODO: analyzer = RunnableParallel(...)\n",
+      "model": "from langchain_anthropic import ChatAnthropic\nfrom langchain_core.prompts import ChatPromptTemplate\nfrom langchain_core.output_parsers import StrOutputParser\nfrom langchain_core.runnables import RunnableParallel\n\nllm = ChatAnthropic(model=\"claude-opus-5\", max_tokens=1024)\nparser = StrOutputParser()\n\nsummary_chain = (\n    ChatPromptTemplate.from_template(\"다음 문서를 3문장으로 요약해라.\\n\\n{doc}\")\n    | llm | parser\n)\nkeyword_chain = (\n    ChatPromptTemplate.from_template(\"다음 문서의 핵심 키워드 5개를 쉼표로 구분해 나열해라.\\n\\n{doc}\")\n    | llm | parser\n)\nsentiment_chain = (\n    ChatPromptTemplate.from_template(\n        \"다음 문서의 감성을 positive/neutral/negative 중 하나로만 답해라.\\n\\n{doc}\"\n    )\n    | llm | parser\n)\n\nanalyzer = RunnableParallel(\n    summary=summary_chain,\n    keywords=keyword_chain,\n    sentiment=sentiment_chain,\n)\n\n# result = analyzer.invoke({\"doc\": document})\n# -> {\"summary\": ..., \"keywords\": ..., \"sentiment\": ...}\n",
+      "explanation": "`RunnableParallel` 은 세 체인을 **동시에** 호출하므로 순차 실행 대비 지연시간이 크게 준다. 세 프롬프트가 모두 같은 `{doc}` 변수를 받으므로 입력 딕셔너리 하나로 충분하다. 주의할 점 두 가지: ① 병렬 호출은 **rate limit 을 함께 소모**하므로 큰 팬아웃에는 `config={\"max_concurrency\": N}` 을 준다. ② 감성처럼 값이 정해진 출력은 `with_structured_output` 을 쓰면 파싱이 더 안정적이다.",
+      "difficulty": 3,
+      "lessonId": "lc-lcel",
+      "tags": ["구현", "병렬"]
+    }
+  ]
+}

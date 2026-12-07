@@ -1,0 +1,109 @@
+{
+  "chapterId": "lm2-script",
+  "items": [
+    {
+      "id": "lm2-sp-q01",
+      "type": "short",
+      "stem": "매일 새벽 3 시에 /usr/local/bin/backup.sh 를 실행하는 crontab 항목을 쓰시오.",
+      "answer": ["0 3 * * * /usr/local/bin/backup.sh", "0 3 * * * /usr/local/bin/backup.sh >> /var/log/backup.log 2>&1"],
+      "explanation": "필드 순서는 분·시·일·월·요일이다. 출력을 리다이렉션하지 않으면 결과가 root 메일로 쌓이므로 실무에서는 `>> 로그 2>&1` 을 붙이는 것이 관례다.",
+      "difficulty": 2,
+      "lessonId": "lm2-script",
+      "tags": ["cron"]
+    },
+    {
+      "id": "lm2-sp-q02",
+      "type": "short",
+      "stem": "10 분마다 스크립트를 실행하는 crontab 시간 표현을 쓰시오.",
+      "answer": ["*/10 * * * *", "*/10 * * * * "],
+      "explanation": "*/n 은 n 단위 간격을 뜻한다. 6 시간마다는 `0 */6 * * *`, 평일 09:30 은 `30 9 * * 1-5` 다. 요일은 0~7 이며 0 과 7 이 모두 일요일이다.",
+      "difficulty": 2,
+      "lessonId": "lm2-script",
+      "tags": ["cron"]
+    },
+    {
+      "id": "lm2-sp-q03",
+      "type": "mcq",
+      "stem": "터미널에서는 정상 동작하는 스크립트가 cron 에서만 'command not found' 로 실패한다. 원인은?",
+      "choices": [
+        "실행 권한이 없어서",
+        "cron 은 로그인 셸이 아니라 .bashrc/.bash_profile 이 적용되지 않고 PATH 가 매우 제한적이기 때문 — 명령을 절대 경로로 쓰거나 스크립트에서 PATH 를 선언해야 한다",
+        "crontab 문법 오류",
+        "root 권한이 없어서"
+      ],
+      "answer": [1],
+      "explanation": "cron 실패 원인 1 순위다. 스크립트 상단에 PATH 를 명시하거나 /usr/bin/tar 처럼 절대 경로를 쓴다. 실행 기록은 /var/log/cron 에서 확인할 수 있다.",
+      "difficulty": 3,
+      "lessonId": "lm2-script",
+      "tags": ["cron"]
+    },
+    {
+      "id": "lm2-sp-q04",
+      "type": "short",
+      "stem": "/backup 에서 7 일이 지난 백업 파일(*.tar.gz)을 삭제하는 명령을 쓰시오.",
+      "answer": ["find /backup -name \"*.tar.gz\" -mtime +7 -delete", "find /backup -name '*.tar.gz' -mtime +7 -delete", "find /backup -name \"*.tar.gz\" -mtime +7 -exec rm -f {} \\;"],
+      "explanation": "백업 스크립트의 필수 구성 요소다. +7 은 7 일보다 오래된 것이며, -delete 대신 -exec rm -f {} \\; 도 정답이다. 실행 전 -delete 를 빼고 목록만 확인하는 것이 안전하다.",
+      "difficulty": 2,
+      "lessonId": "lm2-script",
+      "tags": ["백업"]
+    },
+    {
+      "id": "lm2-sp-q05",
+      "type": "mcq",
+      "stem": "로그 파일을 삭제하지 않고 내용만 비우기 위해 `: > /var/log/app.log` 를 쓰는 이유는?",
+      "choices": [
+        "삭제보다 빠르기 때문",
+        "프로세스가 열고 있는 파일을 rm 하면 inode 링크는 사라져도 디스크 공간이 반환되지 않고 로그 기록도 끊기기 때문",
+        "권한 문제 때문",
+        "파일명을 유지하기 위해서만"
+      ],
+      "answer": [1],
+      "explanation": "열린 파일 디스크립터가 남아 있으면 공간이 회수되지 않는다(lsof | grep deleted 로 확인). truncate -s 0 도 같은 역할이며, 실무에서는 logrotate 의 copytruncate 옵션이 이 처리를 자동화한다.",
+      "difficulty": 4,
+      "lessonId": "lm2-script",
+      "tags": ["로그관리"]
+    },
+    {
+      "id": "lm2-sp-q06",
+      "type": "mcq",
+      "stem": "사용자 crontab(`crontab -e`)과 /etc/crontab 의 형식 차이는?",
+      "choices": [
+        "차이가 없다",
+        "사용자 crontab 은 시간 5 필드 + 명령이지만, /etc/crontab 은 시간 5 필드 뒤에 실행 사용자 필드가 추가된 6 필드 구조다",
+        "/etc/crontab 은 초 단위 필드가 추가된다",
+        "사용자 crontab 만 요일을 지정할 수 있다"
+      ],
+      "answer": [1],
+      "explanation": "시스템 전역 cron 은 어떤 사용자 권한으로 실행할지 명시해야 하기 때문이다. /etc/cron.d/ 안의 파일들도 같은 6 필드 형식을 쓴다.",
+      "difficulty": 3,
+      "lessonId": "lm2-script",
+      "tags": ["cron"]
+    },
+    {
+      "id": "lm2-sp-q07",
+      "type": "short",
+      "stem": "셸 스크립트의 실행 과정을 한 줄씩 출력하며 디버깅하는 실행 방법을 쓰시오.",
+      "answer": ["bash -x script.sh", "sh -x script.sh", "bash -x ./script.sh"],
+      "explanation": "스크립트 내부에서 특정 구간만 추적하려면 set -x 와 set +x 로 감싼다. 실행하지 않고 문법만 검사하려면 `bash -n script.sh` 를 쓴다.",
+      "difficulty": 2,
+      "lessonId": "lm2-script",
+      "tags": ["디버깅"]
+    },
+    {
+      "id": "lm2-sp-q08",
+      "type": "multi",
+      "stem": "작업식 스크립트 문항의 답안에 포함하면 좋은 요소를 **모두** 고르시오.",
+      "choices": [
+        "셔뱅(#!/bin/bash)과 chmod +x 실행 권한 부여",
+        "set -euo pipefail 같은 오류 처리와 로그 리다이렉션",
+        "crontab 등록 항목까지 함께 제시",
+        "가능한 한 많은 기능을 추가로 구현"
+      ],
+      "answer": [0, 1, 2],
+      "explanation": "요구사항에 없는 기능은 시간만 낭비하고 감점 여지를 만든다. 반대로 셔뱅·실행 권한·cron 등록은 '자동 실행되게 하시오' 조건이 붙으면 반드시 필요한 필수 요소다.",
+      "difficulty": 2,
+      "lessonId": "lm2-script",
+      "tags": ["답안작성"]
+    }
+  ]
+}

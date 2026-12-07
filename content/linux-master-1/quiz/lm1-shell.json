@@ -1,0 +1,367 @@
+{
+  "chapterId": "lm1-shell",
+  "items": [
+    {
+      "id": "lm1-sh-q01",
+      "type": "mcq",
+      "stem": "`cmd 2>&1 > file` 의 실행 결과로 옳은 것은?",
+      "choices": [
+        "표준출력과 표준에러가 모두 file 에 저장된다",
+        "표준출력만 file 에 저장되고 표준에러는 화면에 출력된다",
+        "표준에러만 file 에 저장된다",
+        "아무것도 저장되지 않는다"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "리다이렉션은 왼쪽부터 처리된다. `2>&1` 시점에는 표준출력이 아직 화면이므로 에러가 화면으로 복제되고, 그 뒤에 표준출력만 file 로 바뀐다. 올바른 표기는 `cmd > file 2>&1` 이다.",
+      "difficulty": 3,
+      "lessonId": "lm1-shell",
+      "tags": [
+        "리다이렉션"
+      ]
+    },
+    {
+      "id": "lm1-sh-q02",
+      "type": "mcq",
+      "stem": "SSH 로 원격 접속했을 때 읽히는 개인 환경 설정 파일은?",
+      "choices": [
+        "~/.bashrc 만",
+        "~/.bash_profile (없으면 ~/.bash_login, ~/.profile 순으로 첫 번째 하나)",
+        "/etc/bashrc 만",
+        "~/.bash_logout"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "SSH·콘솔 로그인은 로그인 셸이라 ~/.bash_profile 계열을 읽고, GUI 에서 터미널 창을 여는 것은 비로그인 셸이라 ~/.bashrc 를 읽는다. 그래서 관례적으로 .bash_profile 안에서 .bashrc 를 source 한다.",
+      "difficulty": 3,
+      "lessonId": "lm1-shell",
+      "tags": [
+        "환경설정"
+      ]
+    },
+    {
+      "id": "lm1-sh-q03",
+      "type": "mcq",
+      "stem": "`VAR=hello` 로 설정한 변수가 실행한 스크립트 안에서 보이지 않는 이유는?",
+      "choices": [
+        "변수명이 대문자여서",
+        "export 하지 않아 셸 변수로만 존재하며 자식 프로세스에 상속되지 않기 때문",
+        "따옴표를 쓰지 않아서",
+        "스크립트에 실행 권한이 없어서"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "`export VAR=hello` 또는 `VAR=hello; export VAR` 로 환경 변수로 만들어야 자식 프로세스가 상속받는다. `env`/`printenv` 는 환경 변수만, `set` 은 셸 변수까지 보여 준다.",
+      "difficulty": 2,
+      "lessonId": "lm1-shell",
+      "tags": [
+        "변수"
+      ]
+    },
+    {
+      "id": "lm1-sh-q04",
+      "type": "mcq",
+      "stem": "셸의 와일드카드 `*` 와 정규표현식의 `*` 의 차이는?",
+      "choices": [
+        "같은 의미다",
+        "셸의 `*` 는 임의 길이의 문자열을 뜻하지만, 정규식의 `*` 는 바로 앞 문자가 0 회 이상 반복됨을 뜻한다",
+        "정규식의 `*` 만 파일명에 쓸 수 있다",
+        "셸의 `*` 는 한 글자만 대응한다"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "정규식에서 '임의 문자열'은 `.*` 로 써야 한다. `ls *.txt` 와 `grep \"a*\"` 의 `*` 가 전혀 다른 의미라는 점이 자주 출제된다. 한 글자 대응은 셸에서 `?`, 정규식에서 `.` 이다.",
+      "difficulty": 3,
+      "lessonId": "lm1-shell",
+      "tags": [
+        "정규표현식"
+      ]
+    },
+    {
+      "id": "lm1-sh-q05",
+      "type": "mcq",
+      "stem": "/etc/passwd 에서 사용자명(첫 번째 필드)만 출력하는 명령으로 옳지 **않은** 것은?",
+      "choices": [
+        "cut -d: -f1 /etc/passwd",
+        "awk -F: '{print $1}' /etc/passwd",
+        "sed 's/:.*//' /etc/passwd",
+        "grep -f1 /etc/passwd"
+      ],
+      "answer": [
+        3
+      ],
+      "explanation": "grep 의 -f 는 패턴 파일을 지정하는 옵션이지 필드 선택이 아니다. 필드 분리는 cut 의 -d/-f, awk 의 -F, 또는 sed 정규식 치환으로 한다.",
+      "difficulty": 2,
+      "lessonId": "lm1-shell",
+      "tags": [
+        "텍스트처리"
+      ]
+    },
+    {
+      "id": "lm1-sh-q06",
+      "type": "mcq",
+      "stem": "vi 에서 파일 전체의 'old' 를 'new' 로 모두 치환하는 명령은?",
+      "choices": [
+        ":s/old/new/",
+        ":%s/old/new/g",
+        ":g/old/new",
+        "/old/new/g"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "`%` 는 전체 행 범위, `g` 는 각 행에서 모든 출현을 뜻한다. `:s/old/new/` 는 현재 행의 첫 번째만 바꾼다. 확인하며 치환하려면 `:%s/old/new/gc` 를 쓴다.",
+      "difficulty": 2,
+      "lessonId": "lm1-shell",
+      "tags": [
+        "vi"
+      ]
+    },
+    {
+      "id": "lm1-sh-q07",
+      "type": "mcq",
+      "stem": "`cmd1 && cmd2` 와 `cmd1 ; cmd2` 의 차이는?",
+      "choices": [
+        "차이가 없다",
+        "`&&` 는 cmd1 이 성공(종료 상태 0)했을 때만 cmd2 를 실행하지만, `;` 는 결과와 무관하게 순차 실행한다",
+        "`&&` 는 병렬 실행이다",
+        "`;` 는 실패 시에만 실행한다"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "`||` 는 반대로 앞 명령이 실패했을 때만 실행한다. `make && make install` 처럼 앞 단계 성공을 전제로 하는 작업에 필수이며, 종료 상태는 `$?` 로 확인한다.",
+      "difficulty": 2,
+      "lessonId": "lm1-shell",
+      "tags": [
+        "명령연결"
+      ]
+    },
+    {
+      "id": "lm1-sh-q08",
+      "type": "multi",
+      "stem": "작은따옴표 `'...'` 안에서 **일어나지 않는** 것을 모두 고르시오.",
+      "choices": [
+        "변수 확장 ($VAR)",
+        "명령 치환 ($(cmd))",
+        "와일드카드 확장 (*)",
+        "문자 그대로 출력"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "작은따옴표는 모든 확장을 막고 문자 그대로 전달한다. 큰따옴표는 변수 확장과 명령 치환은 허용하되 와일드카드 확장은 막는다. 정규식 패턴을 넘길 때 작은따옴표를 쓰는 이유다.",
+      "difficulty": 3,
+      "lessonId": "lm1-shell",
+      "tags": [
+        "따옴표"
+      ]
+    },
+    {
+      "id": "lm1x-sh-11",
+      "type": "mcq",
+      "stem": "'ls *.txt' 의 * 와 'grep \".*\" file' 의 * 에 대한 설명으로 옳은 것은?",
+      "choices": [
+        "둘 다 임의의 문자열을 의미한다",
+        "셸의 * 는 임의 문자열, 정규식의 * 는 앞 문자의 0회 이상 반복이다",
+        "둘 다 앞 문자의 반복을 의미한다",
+        "정규식에서는 * 를 쓸 수 없다"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "셸 글로빙과 정규표현식의 * 는 의미가 다르다. 정규식에서 '임의 문자열'은 .* 로 표현한다.",
+      "difficulty": 3,
+      "lessonId": "lm1-textutil",
+      "tags": [
+        "정규표현식"
+      ]
+    },
+    {
+      "id": "lm1x-sh-12",
+      "type": "mcq",
+      "stem": "'sort | uniq -c | sort -rn' 파이프라인의 결과로 옳은 것은?",
+      "choices": [
+        "중복을 제거하고 알파벳순 정렬",
+        "항목별 개수를 세어 많은 순으로 정렬",
+        "역순 정렬만 수행",
+        "파일을 병합"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "sort 로 같은 값을 인접시키고 uniq -c 로 개수를 센 뒤 sort -rn 으로 개수 내림차순 정렬한다. 로그 분석의 표준 관용구다.",
+      "difficulty": 2,
+      "lessonId": "lm1-textutil",
+      "tags": [
+        "필터"
+      ]
+    },
+    {
+      "id": "lm1x-sh-13",
+      "type": "mcq",
+      "stem": "'awk -F: '$3 >= 1000 {print $1}' /etc/passwd' 의 출력은?",
+      "choices": [
+        "모든 계정명",
+        "UID 가 1000 이상인 계정명",
+        "셸 목록",
+        "GID 목록"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "-F: 로 구분자를 콜론으로 지정하면 $3 은 UID, $1 은 계정명이다. 일반 사용자는 보통 UID 1000 이상이다.",
+      "difficulty": 3,
+      "lessonId": "lm1-textutil",
+      "tags": [
+        "awk"
+      ]
+    },
+    {
+      "id": "lm1x-sh-14",
+      "type": "mcq",
+      "stem": "sed 명령이 원본 파일을 직접 수정하게 하는 옵션은?",
+      "choices": [
+        "-n",
+        "-e",
+        "-i",
+        "-r"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "-i 는 in-place 편집이며 -i.bak 처럼 확장자를 주면 백업본을 남긴다. 옵션이 없으면 결과를 화면에만 출력한다.",
+      "difficulty": 1,
+      "lessonId": "lm1-textutil",
+      "tags": [
+        "sed"
+      ]
+    },
+    {
+      "id": "lm1x-sh-15",
+      "type": "mcq",
+      "stem": "'grep -c' 옵션의 의미로 옳은 것은?",
+      "choices": [
+        "일치하는 줄의 개수를 출력",
+        "일치하는 파일명만 출력",
+        "대소문자 무시",
+        "패턴을 정규식으로 해석하지 않음"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "-c 는 count(줄 수), -l 은 파일명만, -i 는 대소문자 무시, -F 는 고정 문자열이다.",
+      "difficulty": 1,
+      "lessonId": "lm1-textutil",
+      "tags": [
+        "grep"
+      ]
+    },
+    {
+      "id": "lm1x-sh-16",
+      "type": "mcq",
+      "stem": "vi 편집기에서 '1,10s/apple/orange/g' 의 의미는?",
+      "choices": [
+        "1행에서만 치환",
+        "1~10행의 모든 apple 을 orange 로 치환",
+        "전체 파일 치환",
+        "10행만 삭제"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "범위,범위s/찾을것/바꿀것/g 형식이며 %는 전체 행, c 를 붙이면 확인 후 치환한다.",
+      "difficulty": 2,
+      "lessonId": "lm1-textutil",
+      "tags": [
+        "vi"
+      ]
+    },
+    {
+      "id": "lm1x-sh-17",
+      "type": "mcq",
+      "stem": "find 명령으로 setuid 가 설정된 파일을 찾는 표현으로 옳은 것은?",
+      "choices": [
+        "find / -type f -perm -4000",
+        "find / -name setuid",
+        "find / -size +4000",
+        "find / -user root"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "-perm -4000 은 setuid 비트가 포함된 파일을 찾는다. 보안 점검의 기본 명령이다.",
+      "difficulty": 3,
+      "lessonId": "lm1-textutil",
+      "tags": [
+        "find"
+      ]
+    },
+    {
+      "id": "lm1x-sh-18",
+      "type": "mcq",
+      "stem": "다음 중 명령 치환(command substitution) 표기로 옳은 것은?",
+      "choices": [
+        "${cmd}",
+        "$(cmd)",
+        "$[cmd]",
+        "$<cmd>"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "$(cmd) 또는 백틱을 사용한다. ${VAR} 은 변수 확장, $((expr)) 은 산술 연산이다.",
+      "difficulty": 2,
+      "lessonId": "lm1-shell",
+      "tags": [
+        "셸문법"
+      ]
+    },
+    {
+      "id": "lm1x-sh-19",
+      "type": "mcq",
+      "stem": "'cmd1 && cmd2' 의 동작으로 옳은 것은?",
+      "choices": [
+        "cmd1 실패 시 cmd2 실행",
+        "cmd1 성공(종료 상태 0) 시 cmd2 실행",
+        "두 명령을 동시에 실행",
+        "cmd2 를 백그라운드로 실행"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "&& 는 앞 명령이 성공했을 때, || 는 실패했을 때 뒤를 실행한다. ; 는 성공 여부와 무관하게 순차 실행한다.",
+      "difficulty": 2,
+      "lessonId": "lm1-shell",
+      "tags": [
+        "셸문법"
+      ]
+    },
+    {
+      "id": "lm1x-sh-20",
+      "type": "mcq",
+      "stem": "'tail -f /var/log/messages' 의 -f 옵션이 하는 일은?",
+      "choices": [
+        "파일 강제 열기",
+        "파일에 추가되는 내용을 실시간으로 계속 출력",
+        "앞부분부터 출력",
+        "파일 형식 확인"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "-f 는 follow 로 로그 실시간 모니터링에 사용한다. 여러 파일을 동시에 보려면 tail -f a b 또는 multitail 을 쓴다.",
+      "difficulty": 1,
+      "lessonId": "lm1-textutil",
+      "tags": [
+        "로그"
+      ]
+    }
+  ]
+}

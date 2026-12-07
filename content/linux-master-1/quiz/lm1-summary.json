@@ -1,0 +1,317 @@
+{
+  "chapterId": "lm1-summary",
+  "items": [
+    {
+      "id": "lm1x-sm-01",
+      "type": "short",
+      "stem": "umask 가 022 일 때 새로 생성되는 '파일'의 권한을 숫자로 쓰시오.",
+      "answer": [
+        "644",
+        "0644",
+        "rw-r--r--"
+      ],
+      "explanation": "파일 기본값은 666 이므로 666-022=644 다. 디렉터리는 777-022=755. 파일에 실행 권한이 기본으로 붙지 않는 것이 함정이다.",
+      "difficulty": 2,
+      "lessonId": "lm1-file-index",
+      "tags": [
+        "함정"
+      ]
+    },
+    {
+      "id": "lm1x-sm-02",
+      "type": "short",
+      "stem": "'cmd > file 2>&1' 과 'cmd 2>&1 > file' 중 표준출력과 표준에러를 모두 file 로 보내는 것은?",
+      "answer": [
+        "cmd > file 2>&1",
+        "앞의 것",
+        "첫 번째"
+      ],
+      "explanation": "리다이렉션은 왼쪽부터 처리된다. 2>&1 을 먼저 쓰면 그 시점의 표준출력(화면)을 복제하므로 에러는 화면에 남는다.",
+      "difficulty": 3,
+      "lessonId": "lm1-file-index",
+      "tags": [
+        "함정"
+      ]
+    },
+    {
+      "id": "lm1x-sm-03",
+      "type": "mcq",
+      "stem": "다음 중 관리자용 명령(fdisk, reboot 등)이 저장되는 디렉터리는?",
+      "choices": [
+        "/bin",
+        "/sbin",
+        "/usr/local",
+        "/opt"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "일반 사용자 명령은 /bin·/usr/bin, 관리자 명령은 /sbin·/usr/sbin 이다.",
+      "difficulty": 1,
+      "lessonId": "lm1-file-index",
+      "tags": [
+        "FHS"
+      ]
+    },
+    {
+      "id": "lm1x-sm-04",
+      "type": "mcq",
+      "stem": "네임서버 주소를 지정하는 클라이언트 설정 파일은?",
+      "choices": [
+        "/etc/hosts",
+        "/etc/resolv.conf",
+        "/etc/nsswitch.conf",
+        "/etc/named.conf"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "/etc/hosts 는 정적 매핑, nsswitch.conf 는 조회 순서, named.conf 는 BIND 서버 설정이다.",
+      "difficulty": 2,
+      "lessonId": "lm1-file-index",
+      "tags": [
+        "설정파일"
+      ]
+    },
+    {
+      "id": "lm1x-sm-05",
+      "type": "mcq",
+      "stem": "NFS 공유를 정의하는 설정 파일은?",
+      "choices": [
+        "/etc/exports",
+        "/etc/fstab",
+        "/etc/samba/smb.conf",
+        "/etc/nfs.conf"
+      ],
+      "answer": [
+        0
+      ],
+      "explanation": "/etc/exports 에 공유 경로와 허용 대상·옵션을 쓰고 exportfs -ra 로 반영한다.",
+      "difficulty": 2,
+      "lessonId": "lm1-file-index",
+      "tags": [
+        "설정파일"
+      ]
+    },
+    {
+      "id": "lm1x-sm-06",
+      "type": "mcq",
+      "stem": "인증·su·sudo·ssh 관련 기록이 남는 로그 파일은?(RHEL 계열)",
+      "choices": [
+        "/var/log/messages",
+        "/var/log/secure",
+        "/var/log/boot.log",
+        "/var/log/cron"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "데비안 계열에서는 /var/log/auth.log 다.",
+      "difficulty": 2,
+      "lessonId": "lm1-file-index",
+      "tags": [
+        "로그"
+      ]
+    },
+    {
+      "id": "lm1x-sm-07",
+      "type": "mcq",
+      "stem": "SSH 서버의 설정 파일 경로로 옳은 것은?",
+      "choices": [
+        "/etc/ssh/ssh_config",
+        "/etc/ssh/sshd_config",
+        "/etc/sshd.conf",
+        "~/.ssh/config"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "ssh_config 는 클라이언트 설정, sshd_config 가 서버(데몬) 설정이다. d 한 글자 차이를 묻는다.",
+      "difficulty": 2,
+      "lessonId": "lm1-file-index",
+      "tags": [
+        "설정파일"
+      ]
+    },
+    {
+      "id": "lm1x-sm-08",
+      "type": "mcq",
+      "stem": "다음 포트 번호 중 잘못 연결된 것은?",
+      "choices": [
+        "22 - SSH",
+        "25 - SMTP",
+        "110 - IMAP",
+        "443 - HTTPS"
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "110 은 POP3, IMAP 은 143 이다. IMAPS 는 993, POP3S 는 995.",
+      "difficulty": 2,
+      "lessonId": "lm1-file-index",
+      "tags": [
+        "포트"
+      ]
+    },
+    {
+      "id": "lm1x-sm-09",
+      "type": "mcq",
+      "stem": "NFS 가 사용하는 기본 포트는?",
+      "choices": [
+        "445",
+        "2049",
+        "111 만",
+        "69"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "NFSv4 는 2049 를 사용하며 v3 는 rpcbind(111)가 추가로 필요하다. 445 는 SMB(Samba)다.",
+      "difficulty": 2,
+      "lessonId": "lm1-file-index",
+      "tags": [
+        "포트"
+      ]
+    },
+    {
+      "id": "lm1x-sm-10",
+      "type": "mcq",
+      "stem": "1급 1차 시험의 합격 기준으로 옳은 것은?",
+      "choices": [
+        "총점 60점 이상이면 과목 점수와 무관하게 합격",
+        "총점 60점 이상이면서 과목별 40% 이상",
+        "전 과목 60점 이상",
+        "총점 70점 이상"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "과목별 40% 미만이면 총점이 높아도 과락이다. 100문항 100분, 과목 구성은 20/40/40 이다.",
+      "difficulty": 1,
+      "lessonId": "lm1-file-index",
+      "tags": [
+        "시험"
+      ]
+    },
+    {
+      "id": "lm1x-sm-11",
+      "type": "mcq",
+      "stem": "'systemctl disable' 과 'systemctl mask' 의 차이로 옳은 것은?",
+      "choices": [
+        "차이가 없다",
+        "mask 는 수동 시작까지 차단한다",
+        "disable 은 설정 파일을 삭제한다",
+        "mask 는 재부팅 시 해제된다"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "mask 는 유닛을 /dev/null 로 링크한다. 해제는 unmask 다.",
+      "difficulty": 3,
+      "lessonId": "lm1-file-index",
+      "tags": [
+        "함정"
+      ]
+    },
+    {
+      "id": "lm1x-sm-12",
+      "type": "mcq",
+      "stem": "'apt update' 만 실행했을 때 일어나는 일로 옳은 것은?",
+      "choices": [
+        "설치된 패키지가 모두 최신으로 업그레이드된다",
+        "저장소의 패키지 목록만 갱신된다",
+        "캐시가 삭제된다",
+        "커널이 업데이트된다"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "실제 업그레이드는 apt upgrade(또는 full-upgrade)다. yum update 와 의미가 다르다.",
+      "difficulty": 2,
+      "lessonId": "lm1-file-index",
+      "tags": [
+        "함정"
+      ]
+    },
+    {
+      "id": "lm1x-sm-13",
+      "type": "mcq",
+      "stem": "좀비 프로세스를 정리하는 올바른 방법은?",
+      "choices": [
+        "kill -9 로 종료",
+        "부모 프로세스를 종료해 init 이 회수하게 함",
+        "renice 로 우선순위 조정",
+        "swapoff 실행"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "좀비는 이미 종료된 프로세스의 잔여 엔트리이므로 시그널이 통하지 않는다.",
+      "difficulty": 2,
+      "lessonId": "lm1-file-index",
+      "tags": [
+        "함정"
+      ]
+    },
+    {
+      "id": "lm1x-sm-14",
+      "type": "mcq",
+      "stem": "용량이 남아 있는데 파일 생성이 실패할 때 확인해야 할 명령은?",
+      "choices": [
+        "df -h",
+        "df -i",
+        "du -sh",
+        "free -h"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "inode 고갈 여부를 df -i 로 확인한다. 작은 파일이 대량으로 쌓인 메일 스풀·세션 디렉터리에서 자주 발생한다.",
+      "difficulty": 3,
+      "lessonId": "lm1-file-index",
+      "tags": [
+        "함정"
+      ]
+    },
+    {
+      "id": "lm1x-sm-15",
+      "type": "mcq",
+      "stem": "rpm -ql 과 rpm -qf 의 차이로 옳은 것은?",
+      "choices": [
+        "-ql 은 파일이 속한 패키지, -qf 는 패키지의 파일 목록",
+        "-ql 은 패키지의 파일 목록, -qf 는 파일이 속한 패키지",
+        "둘 다 같은 기능",
+        "-qf 는 설치되지 않은 파일만 조회"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "방향이 반대다. 미설치 rpm 파일을 대상으로 하려면 p 를 붙여 -qlp 로 쓴다.",
+      "difficulty": 2,
+      "lessonId": "lm1-file-index",
+      "tags": [
+        "함정"
+      ]
+    },
+    {
+      "id": "lm1x-sm-16",
+      "type": "mcq",
+      "stem": "XFS 파일시스템에 대해 옳은 것은?",
+      "choices": [
+        "확장·축소 모두 가능",
+        "확장만 가능, 축소 불가",
+        "저널링 미지원",
+        "2TB 제한"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "XFS 는 xfs_growfs 로 온라인 확장만 지원한다. 축소가 필요하면 ext4 를 쓰거나 백업 후 재생성해야 한다.",
+      "difficulty": 2,
+      "lessonId": "lm1-file-index",
+      "tags": [
+        "함정"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1086 @@
+{
+ "items": [
+  {
+   "id": "sdc-op-q01",
+   "type": "assemble",
+   "lang": "python",
+   "stem": "### [OP-01] 서브시스템 하트비트 감시(워치독)\n\n> **상황** 탑재 컴퓨터(OBC)는 각 서브시스템이 보내는 **하트비트** 의 마지막 수신 시각을 기록한다. 지상 관제 SW 는 이 표를 받아 고장 의심 서브시스템을 띄운다.\n\n**요구사항** (서브시스템마다 하나만, 위에서부터 먼저 걸리는 것)\n- **REQ-1** 한 번도 수신하지 못한 서브시스템(`None`) → `\"NEVER\"`.\n- **REQ-2** 수신 시각이 `now + skew` 보다 **미래** → `\"CLOCK\"`. 시계 동기 문제다.\n- **REQ-3** `now − t` 가 `timeout` 을 **초과** → `\"TIMEOUT\"`.\n- **REQ-4** 결과는 `[[이름, 코드], ...]`. 이름 사전순. 정상인 서브시스템은 넣지 않는다.\n- 시각 `0` 은 임무 시작 시각이다. 유효한 값이다.",
+   "template": "def watchdog(last_seen, now, timeout, skew):\n    faults = []\n    for name in {{1}}:\n        t = last_seen[name]\n        if {{2}}:\n            faults.append([name, \"NEVER\"])\n        elif {{3}}:\n            faults.append([name, \"CLOCK\"])\n        elif {{4}}:\n            faults.append([name, \"TIMEOUT\"])\n    return faults\n",
+   "tiles": [
+    "sorted(last_seen)",
+    "t is None",
+    "t > now + skew",
+    "now - t > timeout",
+    "last_seen",
+    "not t",
+    "t > now",
+    "now - t >= timeout",
+    "t - now > timeout"
+   ],
+   "answer": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "entry": "watchdog",
+   "tests": [
+    {
+     "name": "유형별",
+     "args": [
+      {
+       "PAYLOAD": 100,
+       "EPS": null,
+       "ADCS": 150,
+       "COMMS": 175
+      },
+      160,
+      30,
+      5
+     ],
+     "expect": [
+      [
+       "COMMS",
+       "CLOCK"
+      ],
+      [
+       "EPS",
+       "NEVER"
+      ],
+      [
+       "PAYLOAD",
+       "TIMEOUT"
+      ]
+     ]
+    },
+    {
+     "name": "시각 0 은 유효",
+     "args": [
+      {
+       "OBC": 0
+      },
+      10,
+      30,
+      2
+     ],
+     "expect": []
+    },
+    {
+     "name": "타임아웃 경계는 정상",
+     "args": [
+      {
+       "OBC": 70
+      },
+      100,
+      30,
+      2
+     ],
+     "expect": []
+    },
+    {
+     "name": "허용 오차 안의 미래 시각",
+     "args": [
+      {
+       "OBC": 103
+      },
+      100,
+      30,
+      5
+     ],
+     "expect": []
+    },
+    {
+     "name": "허용 오차를 넘은 미래 시각",
+     "args": [
+      {
+       "OBC": 106
+      },
+      100,
+      30,
+      5
+     ],
+     "expect": [
+      [
+       "OBC",
+       "CLOCK"
+      ]
+     ]
+    },
+    {
+     "name": "이름순 정렬",
+     "args": [
+      {
+       "Z": null,
+       "A": null,
+       "M": 0
+      },
+      100,
+      30,
+      0
+     ],
+     "expect": [
+      [
+       "A",
+       "NEVER"
+      ],
+      [
+       "M",
+       "TIMEOUT"
+      ],
+      [
+       "Z",
+       "NEVER"
+      ]
+     ]
+    }
+   ],
+   "explanation": "- `not t` 는 `t == 0` 도 참이다. **임무 시작 시각 0 에 마지막 하트비트를 보낸** 서브시스템이 \"한 번도 수신 안 됨\" 으로 잘못 뜬다. 결측은 항상 `is None` 으로 판정한다.\n- 미래 시각 검사를 타임아웃보다 먼저 한다. 시계가 틀어진 서브시스템은 `now − t` 가 음수라 타임아웃에 절대 걸리지 않는다. 그러면 **고장이 숨는다.**\n- 출력 순서를 고정(`sorted`)해 두면 화면·로그·테스트가 매번 같은 순서다. 경보 목록이 갱신될 때마다 순서가 바뀌면 운용자가 변화를 놓친다.",
+   "difficulty": 2,
+   "lessonId": "sdc-ops-brief"
+  },
+  {
+   "id": "sdc-op-q02",
+   "type": "fillin",
+   "lang": "python",
+   "stem": "### [OP-02] 지수 백오프 재전송 일정\n\n> **상황** 지상국 ↔ 임무통제센터 사이 메시지 전송이 실패하면 다시 보낸다. 같은 간격으로 계속 두드리면 장애 상황에서 네트워크를 더 막는다. 그래서 대기 시간을 **두 배씩 늘린다**(지수 백오프).\n\n**요구사항**\n- **REQ-1** `k` 번째 재시도(0부터)의 대기 시간은 `base · 2^k`, 단 `cap` 을 넘지 않는다.\n- **REQ-2** 최대 `max_tries` 번까지만 시도한다.\n- **REQ-3** 대기 시간 **누적 합** 이 `deadline` 을 넘게 되는 재시도는 넣지 않고 멈춘다.\n- **REQ-4** 대기 시간 리스트를 반환한다.\n\n```python\nretry_delays(base=1, cap=8, max_tries=6, deadline=20)  # → [1, 2, 4, 8]\n# 다음은 8 → 누적 23 > 20 이라 중단\n```",
+   "template": "def retry_delays(base, cap, max_tries, deadline):\n    delays, total = [], 0\n    for k in range(max_tries):\n        d = {{1}}\n        if {{2}}:\n            break\n        delays.append(d)\n        {{3}}\n    return delays\n",
+   "answer": [
+    [
+     "min(cap, base * 2 ** k)",
+     "min(base * 2 ** k, cap)",
+     "min(cap, base * (2 ** k))"
+    ],
+    [
+     "total + d > deadline",
+     "d + total > deadline"
+    ],
+    [
+     "total += d",
+     "total = total + d"
+    ]
+   ],
+   "entry": "retry_delays",
+   "tests": [
+    {
+     "name": "문제 예시",
+     "args": [
+      1,
+      8,
+      6,
+      20
+     ],
+     "expect": [
+      1,
+      2,
+      4,
+      8
+     ]
+    },
+    {
+     "name": "cap 에 걸려 평평해짐",
+     "args": [
+      2,
+      10,
+      6,
+      100
+     ],
+     "expect": [
+      2,
+      4,
+      8,
+      10,
+      10,
+      10
+     ]
+    },
+    {
+     "name": "누적이 정확히 deadline 이면 포함",
+     "args": [
+      1,
+      100,
+      10,
+      7
+     ],
+     "expect": [
+      1,
+      2,
+      4
+     ]
+    },
+    {
+     "name": "시도 횟수 제한",
+     "args": [
+      0.5,
+      60,
+      3,
+      1000
+     ],
+     "expect": [
+      0.5,
+      1.0,
+      2.0
+     ]
+    },
+    {
+     "name": "첫 대기부터 deadline 초과",
+     "args": [
+      5,
+      10,
+      3,
+      4
+     ],
+     "expect": []
+    }
+   ],
+   "explanation": "- `2 ** k` 는 k=0 에서 1 이다. 첫 재시도는 `base` 만큼 기다린다.\n- `cap` 이 없으면 10번째 재시도에서 1024배가 된다. 위성 패스(5~10분) 안에 다시 보내지 못한다.\n- 실서비스는 여러 클라이언트가 같은 순간에 재시도하지 않도록 **무작위 지터(jitter)** 를 더한다(예: `random.uniform(0, d)`). 테스트할 때는 난수 생성기를 주입하거나 시드를 고정한다. 그래서 여기서는 결정적인 부분만 구현했다.",
+   "difficulty": 1,
+   "lessonId": "sdc-ops-brief"
+  },
+  {
+   "id": "sdc-op-q03",
+   "type": "assemble",
+   "lang": "python",
+   "stem": "### [OP-03] 온보드 AI 추론 지연 감시 — p95\n\n> **상황** 위성 탑재 AI(구름 판별 모델)는 영상 한 장을 `budget_ms` 안에 처리해야 다음 촬영에 늦지 않는다. 평균은 튀는 값을 숨긴다. 그래서 최근 `window` 개 지연 시간의 **95번째 백분위수(p95)** 로 감시한다.\n\n**요구사항**\n- **REQ-1** 최근 `window` 개만 본다. 샘플이 `window` 개 모이기 전에는 판정하지 않는다.\n- **REQ-2** p95 는 **nearest-rank** 방식이다. 정렬한 값 `s` 에서 `s[ceil(0.95·N) − 1]`.\n- **REQ-3** p95 가 `budget_ms` 를 **초과** 하면 `[인덱스, p95]` 를 경보 목록에 넣는다(초과하는 동안 매 샘플).",
+   "template": "import math\nfrom collections import deque\n\n\ndef latency_alerts(latencies, window, budget_ms):\n    buf = {{1}}\n    alerts = []\n    for i, x in enumerate(latencies):\n        buf.append(x)\n        if {{2}}:\n            continue\n        s = sorted(buf)\n        p95 = {{3}}\n        if {{4}}:\n            alerts.append([i, p95])\n    return alerts\n",
+   "tiles": [
+    "deque(maxlen=window)",
+    "len(buf) < window",
+    "s[math.ceil(0.95 * len(s)) - 1]",
+    "p95 > budget_ms",
+    "deque()",
+    "len(buf) <= window",
+    "s[int(0.95 * len(s))]",
+    "s[-1]",
+    "p95 >= budget_ms",
+    "sum(s) / len(s) > budget_ms"
+   ],
+   "answer": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "entry": "latency_alerts",
+   "tests": [
+    {
+     "name": "튀는 값 한 개는 p95 에 안 잡힘",
+     "args": [
+      [
+       100,
+       100,
+       100,
+       100,
+       100,
+       100,
+       100,
+       100,
+       100,
+       100,
+       100,
+       100,
+       100,
+       100,
+       100,
+       100,
+       100,
+       100,
+       100,
+       900
+      ],
+      20,
+      200
+     ],
+     "expect": []
+    },
+    {
+     "name": "튀는 값 두 개면 잡힘",
+     "args": [
+      [
+       100,
+       100,
+       100,
+       100,
+       100,
+       100,
+       100,
+       100,
+       100,
+       100,
+       100,
+       100,
+       100,
+       100,
+       100,
+       100,
+       100,
+       100,
+       900,
+       950
+      ],
+      20,
+      200
+     ],
+     "expect": [
+      [
+       19,
+       900
+      ]
+     ]
+    },
+    {
+     "name": "튀는 값이 창 안에 있는 동안은 계속 경보",
+     "args": [
+      [
+       100,
+       100,
+       100,
+       100,
+       100,
+       100,
+       100,
+       100,
+       100,
+       100,
+       100,
+       100,
+       100,
+       100,
+       100,
+       100,
+       100,
+       100,
+       900,
+       950,
+       100,
+       100
+      ],
+      20,
+      200
+     ],
+     "expect": [
+      [
+       19,
+       900
+      ],
+      [
+       20,
+       900
+      ],
+      [
+       21,
+       900
+      ]
+     ]
+    },
+    {
+     "name": "예산과 같으면 정상",
+     "args": [
+      [
+       200,
+       200,
+       200,
+       200,
+       200,
+       200,
+       200,
+       200,
+       200,
+       200,
+       200,
+       200,
+       200,
+       200,
+       200,
+       200,
+       200,
+       200,
+       200,
+       200
+      ],
+      20,
+      200
+     ],
+     "expect": []
+    },
+    {
+     "name": "샘플 부족",
+     "args": [
+      [
+       999,
+       999,
+       999,
+       999,
+       999
+      ],
+      20,
+      200
+     ],
+     "expect": []
+    },
+    {
+     "name": "창에서 튀는 값이 빠지면 해제",
+     "args": [
+      [
+       10,
+       50,
+       30,
+       80,
+       20,
+       20,
+       20,
+       20
+      ],
+      4,
+      60
+     ],
+     "expect": [
+      [
+       3,
+       80
+      ],
+      [
+       4,
+       80
+      ],
+      [
+       5,
+       80
+      ],
+      [
+       6,
+       80
+      ]
+     ]
+    }
+   ],
+   "explanation": "- **nearest-rank p95**: N = 20 이면 `ceil(19) − 1 = 18` 번 인덱스(19번째 값)다. `int(0.95·N)` 은 19 번(최댓값)을 가리켜 사실상 p100 이 된다. 튀는 값 하나에도 경보가 울린다.\n- 평균은 p95 보다 둔하다. 지연이 **일부 프레임에서만** 튀는 문제(메모리 단편화, 열 스로틀링)를 놓친다. 실시간 시스템 감시는 백분위수(p95/p99)와 최댓값을 함께 본다.\n- `deque(maxlen=…)` 로 창을 유지하면 오래된 샘플이 자동으로 빠진다. 창이 밀리면 경보도 자연스럽게 해제된다.",
+   "difficulty": 2,
+   "lessonId": "sdc-ops-brief"
+  },
+  {
+   "id": "sdc-op-q04",
+   "type": "fillin",
+   "lang": "python",
+   "stem": "### [OP-04] 모델 배포 매니페스트 검증\n\n> **상황** 위성으로 올릴 AI 모델 파일과 매니페스트(JSON)를 업로드 직전에 검증한다. 업링크 대역이 작아서 **잘못된 파일을 한 번 올리면 하루를 잃는다.**\n\n**요구사항**\n- **REQ-1** 파일 바이트의 **SHA-256** 16진 문자열이 `manifest[\"sha256\"]` 과 다르면 `\"HASH\"`.\n- **REQ-2** `manifest[\"version\"]`(예 `\"1.10.0\"`)이 `min_version` 보다 낮으면 `\"VERSION\"`. **숫자 단위로** 비교한다. 문자열 비교를 하면 `\"1.10.0\" < \"1.9.0\"` 이 된다.\n- **REQ-3** `manifest[\"input_shape\"]` 가 `expected_shape` 와 다르면 `\"SHAPE\"`.\n- **REQ-4** 걸린 오류 코드를 위 순서대로 리스트로 반환한다. 이상이 없으면 `[]`.",
+   "template": "import hashlib\n\n\ndef check_manifest(manifest, blob, expected_shape, min_version):\n    errors = []\n    if {{1}} != manifest[\"sha256\"]:\n        errors.append(\"HASH\")\n    ver = {{2}}\n    need = tuple(int(x) for x in min_version.split(\".\"))\n    if {{3}}:\n        errors.append(\"VERSION\")\n    if manifest[\"input_shape\"] != expected_shape:\n        errors.append(\"SHAPE\")\n    return errors\n",
+   "answer": [
+    "hashlib.sha256(bytes(blob)).hexdigest()",
+    [
+     "tuple(int(x) for x in manifest[\"version\"].split(\".\"))",
+     "tuple(map(int, manifest[\"version\"].split(\".\")))"
+    ],
+    [
+     "ver < need",
+     "need > ver"
+    ]
+   ],
+   "entry": "check_manifest",
+   "tests": [
+    {
+     "name": "정상",
+     "args": [
+      {
+       "sha256": "deddde68cfc3b9a6a90094cf99513f127975617f281ac57e2fd74f73ea6784c0",
+       "version": "1.10.0",
+       "input_shape": [
+        1,
+        3,
+        512,
+        512
+       ]
+      },
+      [
+       111,
+       110,
+       110,
+       120,
+       45,
+       109,
+       111,
+       100,
+       101,
+       108,
+       45,
+       119,
+       101,
+       105,
+       103,
+       104,
+       116,
+       115,
+       45,
+       118,
+       49,
+       46,
+       52,
+       46,
+       50
+      ],
+      [
+       1,
+       3,
+       512,
+       512
+      ],
+      "1.9.0"
+     ],
+     "expect": []
+    },
+    {
+     "name": "해시 불일치",
+     "args": [
+      {
+       "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+       "version": "2.0.0",
+       "input_shape": [
+        1,
+        3,
+        512,
+        512
+       ]
+      },
+      [
+       111,
+       110,
+       110,
+       120,
+       45,
+       109,
+       111,
+       100,
+       101,
+       108,
+       45,
+       119,
+       101,
+       105,
+       103,
+       104,
+       116,
+       115,
+       45,
+       118,
+       49,
+       46,
+       52,
+       46,
+       50
+      ],
+      [
+       1,
+       3,
+       512,
+       512
+      ],
+      "1.0.0"
+     ],
+     "expect": [
+      "HASH"
+     ]
+    },
+    {
+     "name": "버전이 낮음",
+     "args": [
+      {
+       "sha256": "deddde68cfc3b9a6a90094cf99513f127975617f281ac57e2fd74f73ea6784c0",
+       "version": "1.9.9",
+       "input_shape": [
+        1,
+        3,
+        512,
+        512
+       ]
+      },
+      [
+       111,
+       110,
+       110,
+       120,
+       45,
+       109,
+       111,
+       100,
+       101,
+       108,
+       45,
+       119,
+       101,
+       105,
+       103,
+       104,
+       116,
+       115,
+       45,
+       118,
+       49,
+       46,
+       52,
+       46,
+       50
+      ],
+      [
+       1,
+       3,
+       512,
+       512
+      ],
+      "1.10.0"
+     ],
+     "expect": [
+      "VERSION"
+     ]
+    },
+    {
+     "name": "같은 버전은 통과",
+     "args": [
+      {
+       "sha256": "deddde68cfc3b9a6a90094cf99513f127975617f281ac57e2fd74f73ea6784c0",
+       "version": "1.10.0",
+       "input_shape": [
+        1,
+        3,
+        512,
+        512
+       ]
+      },
+      [
+       111,
+       110,
+       110,
+       120,
+       45,
+       109,
+       111,
+       100,
+       101,
+       108,
+       45,
+       119,
+       101,
+       105,
+       103,
+       104,
+       116,
+       115,
+       45,
+       118,
+       49,
+       46,
+       52,
+       46,
+       50
+      ],
+      [
+       1,
+       3,
+       512,
+       512
+      ],
+      "1.10.0"
+     ],
+     "expect": []
+    },
+    {
+     "name": "전부 틀림",
+     "args": [
+      {
+       "sha256": "DEDDDE68CFC3B9A6A90094CF99513F127975617F281AC57E2FD74F73EA6784C0",
+       "version": "0.9.0",
+       "input_shape": [
+        1,
+        3,
+        256,
+        256
+       ]
+      },
+      [
+       111,
+       110,
+       110,
+       120,
+       45,
+       109,
+       111,
+       100,
+       101,
+       108,
+       45,
+       119,
+       101,
+       105,
+       103,
+       104,
+       116,
+       115,
+       45,
+       118,
+       49,
+       46,
+       52,
+       46,
+       50
+      ],
+      [
+       1,
+       3,
+       512,
+       512
+      ],
+      "1.0.0"
+     ],
+     "expect": [
+      "HASH",
+      "VERSION",
+      "SHAPE"
+     ]
+    }
+   ],
+   "explanation": "- 버전을 **정수 튜플** 로 바꾸면 파이썬이 앞자리부터 차례로 비교한다. `(1, 10, 0) > (1, 9, 0)` 이다. 문자열로 비교하면 `\"1.10.0\" < \"1.9.0\"` 이 되어 새 모델이 거부된다.\n- `hexdigest()` 는 소문자 16진이다. 매니페스트 생성 도구가 대문자로 쓰면 해시가 맞는데도 거부된다(테스트 5). 이럴 때는 비교 전에 양쪽을 `lower()` 로 맞출지 **팀 규칙으로 정한다.** 여기서는 엄격하게 거부한다.\n- 해시 검증은 전송 오류와 **바뀐 파일**(공급망 위험)을 동시에 막는다. 방산·우주 SW 의 형상관리(CM) 요구사항에 거의 항상 들어간다.",
+   "difficulty": 2,
+   "lessonId": "sdc-ops-brief"
+  },
+  {
+   "id": "sdc-op-q05",
+   "type": "code",
+   "lang": "python",
+   "entry": "validate_plan",
+   "stem": "### [OP-05] 원격명령 사전 검증 — 위험 명령 2단계 승인\n\n> **상황** 관제사가 작성한 명령 계획을 **업링크 전에** 검증한다. 추력기 점화 같은 **위험 명령** 은 먼저 `ARM` 으로 무장한 뒤 30초 안에 보내야 한다. 실수 한 번으로 위성을 잃지 않게 하는 표준 절차다.\n\n```python\nSPEC = {\n    \"SET_MODE\":       {\"values\": [\"SAFE\", \"NOMINAL\", \"PAYLOAD\"], \"hazard\": False},\n    \"SET_HEATER\":     {\"range\": [0, 100], \"hazard\": False},\n    \"THRUSTER_FIRE\":  {\"range\": [0.1, 5.0], \"hazard\": True},   # 점화 시간(초)\n    \"DEPLOY_ANTENNA\": {\"values\": [1], \"hazard\": True},\n}\n```\n\n**요구사항** (명령마다 위에서부터 처음 걸리는 사유 하나)\n- **REQ-1** `cmds` 는 `{\"t\": 초, \"cmd\": 이름, \"arg\": 값}` 리스트다(시간 오름차순). 결과는 명령마다 `\"ACCEPT\"` 또는 `\"REJECT:<사유>\"`.\n- **REQ-2** `cmd == \"ARM\"` 이면 `arg` 는 무장할 명령 이름이다. 그것이 **위험 명령** 이면 `ACCEPT` 하고 무장 시각을 기록한다(다시 ARM 하면 시각을 덮어쓴다). 아니면 `REJECT:NOT_HAZARD`.\n- **REQ-3** `SPEC` 에 없는 명령 → `REJECT:UNKNOWN`.\n- **REQ-4** 인자 검사 실패 → `REJECT:ARG`. `values` 는 목록 안에 있어야 한다. `range` 는 숫자(`int`/`float`, `bool` 제외)이고 `lo <= arg <= hi` 여야 한다.\n- **REQ-5** 위험 명령은 같은 명령의 무장 기록이 있고 `t − 무장시각 <= 30` 이어야 한다. 아니면 `REJECT:NOT_ARMED`. 승인되면 무장은 **소모** 된다(한 번 무장에 한 번 실행).\n- **REQ-6** 거부된 명령은 무장을 소모하지 않는다.",
+   "starter": "SPEC = {\n    \"SET_MODE\": {\"values\": [\"SAFE\", \"NOMINAL\", \"PAYLOAD\"], \"hazard\": False},\n    \"SET_HEATER\": {\"range\": [0, 100], \"hazard\": False},\n    \"THRUSTER_FIRE\": {\"range\": [0.1, 5.0], \"hazard\": True},\n    \"DEPLOY_ANTENNA\": {\"values\": [1], \"hazard\": True},\n}\nARM_WINDOW = 30\n\n\ndef validate_plan(cmds):\n    # TODO\n    return []\n",
+   "model": "SPEC = {\n    \"SET_MODE\": {\"values\": [\"SAFE\", \"NOMINAL\", \"PAYLOAD\"], \"hazard\": False},\n    \"SET_HEATER\": {\"range\": [0, 100], \"hazard\": False},\n    \"THRUSTER_FIRE\": {\"range\": [0.1, 5.0], \"hazard\": True},\n    \"DEPLOY_ANTENNA\": {\"values\": [1], \"hazard\": True},\n}\nARM_WINDOW = 30\n\n\ndef arg_ok(spec, arg):\n    if \"values\" in spec:\n        return arg in spec[\"values\"]\n    lo, hi = spec[\"range\"]\n    return isinstance(arg, (int, float)) and not isinstance(arg, bool) and lo <= arg <= hi\n\n\ndef validate_plan(cmds):\n    armed = {}\n    out = []\n    for c in cmds:\n        name, arg, t = c[\"cmd\"], c.get(\"arg\"), c[\"t\"]\n        if name == \"ARM\":\n            if arg in SPEC and SPEC[arg][\"hazard\"]:\n                armed[arg] = t\n                out.append(\"ACCEPT\")\n            else:\n                out.append(\"REJECT:NOT_HAZARD\")\n            continue\n        spec = SPEC.get(name)\n        if spec is None:\n            out.append(\"REJECT:UNKNOWN\")\n        elif not arg_ok(spec, arg):\n            out.append(\"REJECT:ARG\")\n        elif spec[\"hazard\"] and not (name in armed and t - armed[name] <= ARM_WINDOW):\n            out.append(\"REJECT:NOT_ARMED\")\n        else:\n            if spec[\"hazard\"]:\n                del armed[name]\n            out.append(\"ACCEPT\")\n    return out\n",
+   "tests": [
+    {
+     "name": "정상 절차",
+     "args": [
+      [
+       {
+        "t": 0,
+        "cmd": "SET_MODE",
+        "arg": "NOMINAL"
+       },
+       {
+        "t": 10,
+        "cmd": "ARM",
+        "arg": "THRUSTER_FIRE"
+       },
+       {
+        "t": 20,
+        "cmd": "THRUSTER_FIRE",
+        "arg": 2.5
+       }
+      ]
+     ],
+     "expect": [
+      "ACCEPT",
+      "ACCEPT",
+      "ACCEPT"
+     ]
+    },
+    {
+     "name": "무장 없이 위험 명령",
+     "args": [
+      [
+       {
+        "t": 0,
+        "cmd": "THRUSTER_FIRE",
+        "arg": 1.0
+       }
+      ]
+     ],
+     "expect": [
+      "REJECT:NOT_ARMED"
+     ]
+    },
+    {
+     "name": "무장 시간 초과 (31초)",
+     "args": [
+      [
+       {
+        "t": 0,
+        "cmd": "ARM",
+        "arg": "THRUSTER_FIRE"
+       },
+       {
+        "t": 31,
+        "cmd": "THRUSTER_FIRE",
+        "arg": 1.0
+       }
+      ]
+     ],
+     "expect": [
+      "ACCEPT",
+      "REJECT:NOT_ARMED"
+     ]
+    },
+    {
+     "name": "무장은 한 번만 쓸 수 있음",
+     "args": [
+      [
+       {
+        "t": 0,
+        "cmd": "ARM",
+        "arg": "DEPLOY_ANTENNA"
+       },
+       {
+        "t": 5,
+        "cmd": "DEPLOY_ANTENNA",
+        "arg": 1
+       },
+       {
+        "t": 6,
+        "cmd": "DEPLOY_ANTENNA",
+        "arg": 1
+       }
+      ]
+     ],
+     "expect": [
+      "ACCEPT",
+      "ACCEPT",
+      "REJECT:NOT_ARMED"
+     ]
+    },
+    {
+     "name": "인자 오류는 무장을 소모하지 않음",
+     "args": [
+      [
+       {
+        "t": 0,
+        "cmd": "ARM",
+        "arg": "THRUSTER_FIRE"
+       },
+       {
+        "t": 5,
+        "cmd": "THRUSTER_FIRE",
+        "arg": 9.0
+       },
+       {
+        "t": 8,
+        "cmd": "THRUSTER_FIRE",
+        "arg": 0.1
+       }
+      ]
+     ],
+     "expect": [
+      "ACCEPT",
+      "REJECT:ARG",
+      "ACCEPT"
+     ]
+    },
+    {
+     "name": "다른 명령의 무장은 무효",
+     "args": [
+      [
+       {
+        "t": 0,
+        "cmd": "ARM",
+        "arg": "DEPLOY_ANTENNA"
+       },
+       {
+        "t": 1,
+        "cmd": "THRUSTER_FIRE",
+        "arg": 1.0
+       }
+      ]
+     ],
+     "expect": [
+      "ACCEPT",
+      "REJECT:NOT_ARMED"
+     ]
+    },
+    {
+     "name": "일반 명령은 ARM 불가 / 미등록 명령",
+     "args": [
+      [
+       {
+        "t": 0,
+        "cmd": "ARM",
+        "arg": "SET_HEATER"
+       },
+       {
+        "t": 1,
+        "cmd": "SELF_DESTRUCT",
+        "arg": 1
+       },
+       {
+        "t": 2,
+        "cmd": "ARM",
+        "arg": "NO_SUCH_CMD"
+       }
+      ]
+     ],
+     "expect": [
+      "REJECT:NOT_HAZARD",
+      "REJECT:UNKNOWN",
+      "REJECT:NOT_HAZARD"
+     ]
+    },
+    {
+     "name": "인자 형식",
+     "args": [
+      [
+       {
+        "t": 0,
+        "cmd": "SET_HEATER",
+        "arg": "50"
+       },
+       {
+        "t": 1,
+        "cmd": "SET_HEATER",
+        "arg": true
+       },
+       {
+        "t": 2,
+        "cmd": "SET_HEATER",
+        "arg": 100
+       },
+       {
+        "t": 3,
+        "cmd": "SET_MODE",
+        "arg": "safe"
+       }
+      ]
+     ],
+     "expect": [
+      "REJECT:ARG",
+      "REJECT:ARG",
+      "ACCEPT",
+      "REJECT:ARG"
+     ]
+    },
+    {
+     "name": "재무장은 시각 갱신",
+     "args": [
+      [
+       {
+        "t": 0,
+        "cmd": "ARM",
+        "arg": "THRUSTER_FIRE"
+       },
+       {
+        "t": 25,
+        "cmd": "ARM",
+        "arg": "THRUSTER_FIRE"
+       },
+       {
+        "t": 50,
+        "cmd": "THRUSTER_FIRE",
+        "arg": 1.0
+       }
+      ]
+     ],
+     "expect": [
+      "ACCEPT",
+      "ACCEPT",
+      "ACCEPT"
+     ]
+    }
+   ],
+   "explanation": "- 검사 순서가 요구사항의 일부다. 인자 오류를 무장 검사보다 먼저 보기 때문에 **잘못된 인자로 무장을 날려 버리지 않는다**(테스트 5). 운용자는 인자를 고쳐 다시 보낼 수 있다.\n- 파이썬에서 `True` 는 `int` 의 하위 타입이라 `isinstance(True, int)` 가 참이다. `True` 가 히터 출력 1% 로 통과하지 않게 `bool` 을 따로 걸러야 한다. 문자열 `\"50\"` 도 숫자로 바꿔 주지 않는다. **암묵적 형변환은 명령 검증에서 금지** 가 원칙이다.\n- \"무장 → 실행 → 소모\" 는 2인 승인(two-person rule), 이중 키 같은 방산·우주 안전 설계의 소프트웨어 버전이다. 테스트 이름을 요구사항 ID 와 연결해 두면 인증 심사에서 **요구사항 추적성** 증거가 된다.",
+   "difficulty": 4,
+   "hint": "ARM 은 따로 처리. 나머지는 UNKNOWN → ARG → NOT_ARMED 순서로 검사하고, 승인된 위험 명령만 무장을 지운다.",
+   "lessonId": "sdc-ops-brief"
+  },
+  {
+   "id": "sdc-op-q06",
+   "type": "code",
+   "lang": "python",
+   "entry": "summarize",
+   "stem": "### [OP-06] 위성 로그 요약 — 가장 문제 많은 서브시스템\n\n> **상황** 하루치 탑재 로그를 내려받아 아침 운용 회의용 요약을 만든다. 로그 형식은 다음과 같다.\n> ```\n> 2026-11-10T03:12:44Z [WARN] EPS: battery low (v=6.81)\n> ```\n> `시각(Z로 끝남) [레벨] 서브시스템: 메시지`. 레벨은 `DEBUG|INFO|WARN|ERROR`, 서브시스템은 대문자·숫자·밑줄이다.\n\n**요구사항**\n- **REQ-1** 형식이 맞지 않는 줄은 `bad_lines` 로 센다. 빈 줄은 세지 않고 무시한다.\n- **REQ-2** `counts`: `WARN` 또는 `ERROR` 가 한 번이라도 나온 서브시스템만 넣는다. 값은 `{\"ERROR\": n, \"WARN\": n}` (0 포함).\n- **REQ-3** `worst`: `ERROR` 가 가장 많은 서브시스템. 같으면 `WARN` 이 많은 쪽, 그래도 같으면 이름 사전순. `counts` 가 비면 `None`.\n- **REQ-4** 반환: `{\"counts\": …, \"worst\": …, \"bad_lines\": n}`.",
+   "starter": "import re\n\n\ndef summarize(lines):\n    # TODO: 정규식으로 한 줄씩 해석\n    return {\"counts\": {}, \"worst\": None, \"bad_lines\": 0}\n",
+   "model": "import re\n\nLINE = re.compile(r\"^(\\S+Z) \\[(DEBUG|INFO|WARN|ERROR)\\] ([A-Z0-9_]+): (.*)$\")\n\n\ndef summarize(lines):\n    counts, bad = {}, 0\n    for line in lines:\n        if not line.strip():\n            continue\n        m = LINE.match(line)\n        if not m:\n            bad += 1\n            continue\n        level, sub = m.group(2), m.group(3)\n        if level in (\"WARN\", \"ERROR\"):\n            c = counts.setdefault(sub, {\"ERROR\": 0, \"WARN\": 0})\n            c[level] += 1\n    worst = None\n    if counts:\n        worst = min(counts, key=lambda s: (-counts[s][\"ERROR\"], -counts[s][\"WARN\"], s))\n    return {\"counts\": counts, \"worst\": worst, \"bad_lines\": bad}\n",
+   "tests": [
+    {
+     "name": "하루치 로그",
+     "args": [
+      [
+       "2026-11-10T03:12:44Z [WARN] EPS: battery low (v=6.81)",
+       "2026-11-10T03:12:50Z [INFO] ADCS: sun acquired",
+       "2026-11-10T03:13:02Z [ERROR] PAYLOAD: inference timeout (412 ms)",
+       "2026-11-10T03:13:05Z [ERROR] PAYLOAD: inference timeout (530 ms)",
+       "garbled \u0000\u0001 line",
+       "2026-11-10T03:14:10Z [WARN] PAYLOAD: queue 90% full",
+       "2026-11-10T03:15:00Z [ERROR] EPS: overcurrent on bus B",
+       "2026-11-10T03:15:01Z [WARN] EPS: heater duty 100%",
+       "2026-11-10T03:15:02Z [DEBUG] OBC: tick",
+       ""
+      ]
+     ],
+     "expect": {
+      "counts": {
+       "EPS": {
+        "ERROR": 1,
+        "WARN": 2
+       },
+       "PAYLOAD": {
+        "ERROR": 2,
+        "WARN": 1
+       }
+      },
+      "worst": "PAYLOAD",
+      "bad_lines": 1
+     }
+    },
+    {
+     "name": "동점은 WARN 수, 그다음 이름",
+     "args": [
+      [
+       "2026-11-10T00:00:00Z [ERROR] COMMS: lost lock",
+       "2026-11-10T00:00:01Z [ERROR] ADCS: wheel stall",
+       "2026-11-10T00:00:02Z [WARN] ADCS: rate high",
+       "2026-11-10T00:00:03Z [ERROR] BUS_B: undervoltage",
+       "2026-11-10T00:00:04Z [WARN] BUS_B: noise"
+      ]
+     ],
+     "expect": {
+      "counts": {
+       "COMMS": {
+        "ERROR": 1,
+        "WARN": 0
+       },
+       "ADCS": {
+        "ERROR": 1,
+        "WARN": 1
+       },
+       "BUS_B": {
+        "ERROR": 1,
+        "WARN": 1
+       }
+      },
+      "worst": "ADCS",
+      "bad_lines": 0
+     }
+    },
+    {
+     "name": "레벨 소문자·대괄호 누락은 형식 오류",
+     "args": [
+      [
+       "2026-11-10T00:00:00Z [warn] EPS: low",
+       "2026-11-10T00:00:00Z WARN EPS: low",
+       "2026-11-10T00:00:00 [WARN] EPS: low"
+      ]
+     ],
+     "expect": {
+      "counts": {},
+      "worst": null,
+      "bad_lines": 3
+     }
+    },
+    {
+     "name": "INFO 만 있음",
+     "args": [
+      [
+       "2026-11-10T00:00:00Z [INFO] OBC: boot"
+      ]
+     ],
+     "expect": {
+      "counts": {},
+      "worst": null,
+      "bad_lines": 0
+     }
+    }
+   ],
+   "explanation": "- 정규식에 `^…$` 를 붙여 **줄 전체** 가 형식에 맞는지 본다. 앞뒤를 안 묶으면 깨진 줄 안에 형식 비슷한 조각이 있을 때 통과한다.\n- 형식 오류 줄을 버리지 말고 **세서 보고한다.** 깨진 로그가 늘어나는 것 자체가 다운링크·저장장치 이상의 징후다.\n- 여러 기준 순위는 `min(…, key=(-오류수, -경고수, 이름))` 하나로 정리된다. 큰 값이 앞에 와야 하는 기준에는 음수를 붙인다.",
+   "difficulty": 3,
+   "lessonId": "sdc-ops-brief"
+  }
+ ]
+}

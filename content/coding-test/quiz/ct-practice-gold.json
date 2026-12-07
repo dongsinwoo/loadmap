@@ -1,0 +1,91 @@
+{
+  "items": [
+    {
+      "id": "ctpg-two-solution",
+      "type": "code",
+      "lang": "python",
+      "difficulty": 4,
+      "lessonId": "ct-gold-guide",
+      "tags": ["투포인터", "정렬", "골드5"],
+      "entry": "solve",
+      "stem": "### 두 용액 (백준 2470 유형) · 골드 5\n\n서로 다른 위치의 두 수를 골라 **합의 절댓값이 최소**가 되게 하려 한다. 고른 두 수를 **오름차순 리스트**로 반환하시오.\n\n- 원소 개수 $2 \\le N \\le 100{,}000$, 값은 $-10^9 \\sim 10^9$\n- 정답이 여러 개인 입력은 주어지지 않는다\n\n모든 쌍을 확인하면 $O(N^2)$ 이라 시간 초과다. **정렬한 뒤 양 끝에서 좁혀** 오시오.\n\n```\nsolve([-2, 4, -99, -1, 98]) → [-99, 98]   (합 -1)\n```",
+      "starter": "def solve(nums):\n    nums = sorted(nums)\n    lo, hi = 0, len(nums) - 1\n    best = abs(nums[lo] + nums[hi])\n    answer = [nums[lo], nums[hi]]\n\n    while lo < hi:\n        s = nums[lo] + nums[hi]\n        # TODO: best 갱신 후, 합의 부호를 보고 lo 나 hi 를 옮긴다\n        break  # ← TODO 를 채운 뒤 이 줄을 지우세요 (없으면 무한 루프)\n    return answer\n",
+      "tests": [
+        { "name": "예제", "args": [[-2, 4, -99, -1, 98]], "expect": [-99, 98] },
+        { "name": "원소 둘", "args": [[-5, -3]], "expect": [-5, -3] },
+        { "name": "전부 양수", "args": [[1, 2, 3]], "expect": [1, 2] },
+        { "name": "음수가 큼", "args": [[-100, 2, -3, 1]], "expect": [-3, 2] },
+        { "name": "합이 정확히 0", "args": [[-7, 10, 7, 100]], "expect": [-7, 7] }
+      ],
+      "model": "def solve(nums):\n    nums = sorted(nums)\n    lo, hi = 0, len(nums) - 1\n    best = abs(nums[lo] + nums[hi])\n    answer = [nums[lo], nums[hi]]\n\n    while lo < hi:\n        s = nums[lo] + nums[hi]\n        if abs(s) < best:\n            best = abs(s)\n            answer = [nums[lo], nums[hi]]\n        if s < 0:\n            lo += 1\n        else:\n            hi -= 1\n    return answer\n",
+      "explanation": "정렬해 두면 '합이 음수면 더 큰 수가 필요하므로 왼쪽을 오른쪽으로, 합이 양수면 오른쪽을 왼쪽으로' 라는 판단이 항상 옳아진다. 각 포인터가 한 방향으로만 움직이므로 훑기는 $O(N)$ 이고, 정렬이 지배해 전체 $O(N\\log N)$ 이다. 합이 정확히 0 이면 더 줄일 수 없으므로 그 자리에서 끝내도 된다.",
+      "hint": "합이 음수면 lo += 1, 아니면 hi -= 1."
+    },
+    {
+      "id": "ctpg-knapsack",
+      "type": "code",
+      "lang": "python",
+      "difficulty": 4,
+      "lessonId": "ct-gold-guide",
+      "tags": ["DP", "배낭", "골드5"],
+      "entry": "solve",
+      "stem": "### 평범한 배낭 (백준 12865 유형) · 골드 5\n\n최대 무게 `k` 를 버티는 가방과 물건 목록 `items`(각 원소는 `[무게, 가치]`)가 주어진다. 담을 수 있는 **가치의 최댓값**을 반환하시오. 각 물건은 **한 번만** 담을 수 있다.\n\n- 물건 수 $\\le 100$, $k \\le 100{,}000$\n\n```\nsolve(7, [[6,13],[4,8],[3,6],[5,12]]) → 14   (무게 4+3, 가치 8+6)\n```",
+      "starter": "def solve(k, items):\n    dp = [0] * (k + 1)\n    for w, v in items:\n        # TODO: 무게를 큰 쪽부터 내려오며 갱신한다\n        # 왜 역순인지 생각해 볼 것 — 정순이면 같은 물건을 여러 번 담게 된다\n        pass\n    return dp[k]\n",
+      "tests": [
+        { "name": "예제", "args": [7, [[6, 13], [4, 8], [3, 6], [5, 12]]], "expect": 14 },
+        { "name": "가방 용량 0", "args": [0, [[1, 100]]], "expect": 0 },
+        { "name": "전부 초과", "args": [3, [[5, 10], [4, 9]]], "expect": 0 },
+        { "name": "같은 물건 둘", "args": [10, [[5, 10], [5, 10]]], "expect": 20 },
+        { "name": "하나만 담김", "args": [5, [[5, 7], [5, 9]]], "expect": 9 },
+        { "name": "물건 없음", "args": [10, []], "expect": 0 }
+      ],
+      "model": "def solve(k, items):\n    dp = [0] * (k + 1)\n    for w, v in items:\n        for cap in range(k, w - 1, -1):\n            dp[cap] = max(dp[cap], dp[cap - w] + v)\n    return dp[k]\n",
+      "explanation": "`dp[cap]` 을 '용량이 cap 일 때의 최대 가치'로 정의하고 물건을 하나씩 추가한다. **무게를 큰 쪽부터 내려오는 것**이 핵심인데, 작은 쪽부터 올라가면 방금 이 물건을 넣어 갱신한 `dp[cap-w]` 를 다시 참조해 같은 물건을 여러 번 담게 되기 때문이다. 2차원 표를 쓰면 $100\\times100{,}001$ 칸이라 메모리가 부담되지만, 이전 줄만 필요하므로 1차원으로 줄일 수 있다.",
+      "hint": "for cap in range(k, w - 1, -1) 로 역순 순회한다."
+    },
+    {
+      "id": "ctpg-lis",
+      "type": "code",
+      "lang": "python",
+      "difficulty": 5,
+      "lessonId": "ct-gold-guide",
+      "tags": ["DP", "이분탐색", "골드2"],
+      "entry": "solve",
+      "stem": "### 가장 긴 증가하는 부분 수열 (백준 12015 유형) · 골드 2\n\n수열 `nums` 에서 **가장 긴 증가하는 부분 수열의 길이**를 반환하시오. 부분 수열은 연속일 필요가 없고, 증가는 **강한 증가**(같은 값 불가)다.\n\n- $|nums| \\le 1{,}000{,}000$\n\n$O(N^2)$ DP 로는 통과할 수 없다. **길이별 마지막 원소의 최솟값을 관리하며 이분탐색**하시오.\n\n```\nsolve([10, 20, 10, 30, 20, 50]) → 4   (10, 20, 30, 50)\n```",
+      "starter": "from bisect import bisect_left\n\ndef solve(nums):\n    tails = []  # tails[i] = 길이 i+1 짜리 증가 수열의 마지막 원소 중 최솟값\n    for x in nums:\n        i = bisect_left(tails, x)\n        # TODO: i 가 끝이면 길이를 늘리고, 아니면 그 자리를 x 로 낮춘다\n        pass\n    return len(tails)\n",
+      "tests": [
+        { "name": "예제", "args": [[10, 20, 10, 30, 20, 50]], "expect": 4 },
+        { "name": "빈 수열", "args": [[]], "expect": 0 },
+        { "name": "감소 수열", "args": [[5, 4, 3, 2, 1]], "expect": 1 },
+        { "name": "증가 수열", "args": [[1, 2, 3]], "expect": 3 },
+        { "name": "중복 포함", "args": [[3, 1, 4, 1, 5, 9, 2, 6]], "expect": 4 },
+        { "name": "전부 같은 값", "args": [[7, 7, 7, 7]], "expect": 1 }
+      ],
+      "model": "from bisect import bisect_left\n\ndef solve(nums):\n    tails = []\n    for x in nums:\n        i = bisect_left(tails, x)\n        if i == len(tails):\n            tails.append(x)\n        else:\n            tails[i] = x\n    return len(tails)\n",
+      "explanation": "`tails[i]` 는 '길이 $i+1$ 인 증가 수열을 만들 때 가능한 마지막 원소의 최솟값'이다. 마지막 원소가 작을수록 뒤에 이어 붙이기 유리하므로 항상 최솟값만 유지하면 된다. `tails` 는 자동으로 오름차순이라 이분탐색이 가능하고, 전체가 $O(N\\log N)$ 이 된다.\n\n주의할 점은 **`tails` 자체는 실제 부분 수열이 아니라는 것**이다. 길이만 정확하다. `bisect_left` 를 쓰면 같은 값을 덮어써 강한 증가가 되고, `bisect_right` 를 쓰면 같은 값을 허용해 약한 증가(비감소)의 길이가 나온다.",
+      "hint": "i == len(tails) 면 append, 아니면 tails[i] = x."
+    },
+    {
+      "id": "ctpg-tomato",
+      "type": "code",
+      "lang": "python",
+      "difficulty": 4,
+      "lessonId": "ct-gold-guide",
+      "tags": ["BFS", "다중시작", "골드5"],
+      "entry": "solve",
+      "stem": "### 토마토 (백준 7576 유형) · 골드 5\n\n격자 `grid` 에서 `1` 은 익은 토마토, `0` 은 안 익은 토마토, `-1` 은 토마토가 없는 칸이다. 익은 토마토는 하루가 지나면 **상하좌우로 인접한** 안 익은 토마토를 익힌다.\n\n모두 익는 데 걸리는 **최소 일수**를 반환하시오. 처음부터 모두 익어 있으면 `0`, 끝내 다 익지 못하면 `-1` 을 반환한다.\n\n- 격자 크기 $\\le 1{,}000 \\times 1{,}000$\n\n익은 토마토마다 따로 BFS 를 돌리면 시간 초과다. **처음에 익어 있는 칸을 전부 큐에 넣고 한 번만** 퍼뜨리시오.\n\n```\nsolve([[0,0,0],[0,0,0],[0,0,1]]) → 4\n```",
+      "starter": "from collections import deque\n\ndef solve(grid):\n    n, m = len(grid), len(grid[0])\n    dq = deque()\n    unripe = 0\n\n    for i in range(n):\n        for j in range(m):\n            # TODO: 익은 칸은 큐에 (i, j, 0) 으로 넣고, 안 익은 칸은 개수를 센다\n            pass\n\n    days = 0\n    dx, dy = [-1, 1, 0, 0], [0, 0, -1, 1]\n    while dq:\n        x, y, d = dq.popleft()\n        days = d\n        # TODO: 인접한 안 익은 칸을 익히고 큐에 넣는다\n\n    return days if unripe == 0 else -1\n",
+      "tests": [
+        { "name": "한 귀퉁이에서 시작", "args": [[[0, 0, 0], [0, 0, 0], [0, 0, 1]]], "expect": 4 },
+        { "name": "처음부터 다 익음", "args": [[[1, 1], [1, 1]]], "expect": 0 },
+        { "name": "벽에 막혀 못 익음", "args": [[[0, -1], [-1, 1]]], "expect": -1 },
+        { "name": "벽 우회", "args": [[[1, -1], [0, 0]]], "expect": 2 },
+        { "name": "양쪽에서 동시에", "args": [[[1, 0, 0, 0, 1]]], "expect": 2 },
+        { "name": "토마토가 없는 칸뿐", "args": [[[1, -1, -1]]], "expect": 0 }
+      ],
+      "model": "from collections import deque\n\ndef solve(grid):\n    n, m = len(grid), len(grid[0])\n    dq = deque()\n    unripe = 0\n\n    for i in range(n):\n        for j in range(m):\n            if grid[i][j] == 1:\n                dq.append((i, j, 0))\n            elif grid[i][j] == 0:\n                unripe += 1\n\n    days = 0\n    dx, dy = [-1, 1, 0, 0], [0, 0, -1, 1]\n    while dq:\n        x, y, d = dq.popleft()\n        days = d\n        for k in range(4):\n            nx, ny = x + dx[k], y + dy[k]\n            if not (0 <= nx < n and 0 <= ny < m):\n                continue\n            if grid[nx][ny] != 0:\n                continue\n            grid[nx][ny] = 1\n            unripe -= 1\n            dq.append((nx, ny, d + 1))\n\n    return days if unripe == 0 else -1\n",
+      "explanation": "**다중 시작 BFS** 다. 익은 칸을 전부 거리 0 으로 큐에 넣고 한 번만 퍼뜨리면, 각 칸에 처음 도달한 시점이 곧 '가장 가까운 익은 토마토로부터의 거리'가 된다. 큐가 거리 순으로 정렬되어 있으므로 마지막에 꺼낸 거리가 곧 답이다.\n\n안 익은 칸의 개수를 세어 두고 익힐 때마다 줄이면, 마지막에 0 인지만 확인해 도달 불가를 판정할 수 있다. 처음부터 안 익은 칸이 없으면 반복문이 거리 0 만 처리하고 끝나 자연스럽게 0 이 반환된다.",
+      "hint": "익은 칸을 모두 (i, j, 0) 으로 큐에 넣고 시작한다. 익힐 때 unripe 를 줄인다."
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "chapterId": "gt-spectral",
+  "items": [
+    {
+      "id": "gt-s-q01",
+      "type": "mcq",
+      "stem": "그래프 라플라시안 $L=D-A$ 의 이차형식 $\\mathbf{x}^TL\\mathbf{x}$ 는 무엇과 같은가?",
+      "choices": [
+        "$\\sum_i x_i^2$",
+        "$\\sum_{(i,j)\\in E}(x_i-x_j)^2$ — 인접한 정점의 값 차이 제곱합",
+        "$\\sum_i \\deg(i)x_i$",
+        "$\\text{tr}(L)$"
+      ],
+      "answer": [1],
+      "explanation": "이 한 줄에서 $L\\succeq0$, $\\lambda_1=0$(상수벡터), 연결성과 고유값의 관계가 전부 따라나온다. 스펙트럼 그래프 이론의 출발점이다.",
+      "difficulty": 3,
+      "lessonId": "gt-spectral",
+      "tags": ["라플라시안"]
+    },
+    {
+      "id": "gt-s-q02",
+      "type": "mcq",
+      "stem": "라플라시안에서 고유값 0의 중복도가 나타내는 것은?",
+      "choices": ["간선의 개수", "연결요소의 개수", "정점의 개수", "사이클의 개수"],
+      "answer": [1],
+      "explanation": "$\\mathbf{x}^TL\\mathbf{x}=0$ 이려면 연결된 정점끼리 값이 같아야 하므로, 각 연결요소의 지시벡터가 독립적인 영공간 원소가 된다. 따라서 $\\lambda_2>0 \\iff$ 연결이다.",
+      "difficulty": 3,
+      "lessonId": "gt-spectral",
+      "tags": ["연결성"]
+    },
+    {
+      "id": "gt-s-q03",
+      "type": "mcq",
+      "stem": "피들러 값 $\\lambda_2$ 가 작다는 것은 무엇을 뜻하는가?",
+      "choices": [
+        "그래프가 조밀하다",
+        "병목이 있다 — 두 덩어리가 가늘게 연결되어 있어 쉽게 분할된다",
+        "정점이 많다",
+        "간선 가중치가 작다"
+      ],
+      "answer": [1],
+      "explanation": "'대수적 연결도'라 불리는 이유다. 치거 부등식 $\\frac{\\lambda_2}{2}\\le\\phi(G)\\le\\sqrt{2\\lambda_2}$ 가 $\\lambda_2$ 와 최적 분할 품질을 양방향으로 묶어준다.",
+      "difficulty": 3,
+      "lessonId": "gt-spectral",
+      "tags": ["피들러값"]
+    },
+    {
+      "id": "gt-s-q04",
+      "type": "mcq",
+      "stem": "스펙트럼 클러스터링이 k-means 보다 나은 경우는?",
+      "choices": [
+        "데이터가 구형으로 잘 분리될 때",
+        "동심원이나 초승달처럼 **비구형·비선형으로 얽힌** 클러스터일 때",
+        "차원이 낮을 때",
+        "데이터가 매우 많을 때"
+      ],
+      "answer": [1],
+      "explanation": "k-means 는 구형 클러스터만 찾는다. 스펙트럼 방법은 고유벡터 공간으로 옮긴 뒤 클러스터링하므로 원래 공간의 비선형 구조도 분리한다. 다만 유사도 그래프 구성과 $k$ 선택이 필요하다.",
+      "difficulty": 2,
+      "lessonId": "gt-spectral",
+      "tags": ["스펙트럼클러스터링"]
+    },
+    {
+      "id": "gt-s-q05",
+      "type": "mcq",
+      "stem": "GCN 에서 층을 깊게 쌓으면 발생하는 '과평활화(over-smoothing)'의 스펙트럼적 원인은?",
+      "choices": [
+        "파라미터가 너무 많아서",
+        "그래프 컨볼루션이 **저주파 통과 필터**라 반복 적용하면 고주파(노드 간 차이) 성분이 사라져 모든 노드 표현이 비슷해지기 때문",
+        "학습률이 커서",
+        "간선이 부족해서"
+      ],
+      "answer": [1],
+      "explanation": "이웃 평균은 라플라시안의 저주파 성분만 남긴다. 잔차 연결, 정규화, 층을 얕게 유지하기, 초기 특징 재주입 등으로 완화한다. 과압축(over-squashing)은 별개의 문제로 먼 노드 정보가 병목에서 압축되는 현상이다.",
+      "difficulty": 3,
+      "lessonId": "gt-spectral",
+      "tags": ["GNN", "과평활화"]
+    },
+    {
+      "id": "gt-s-q06",
+      "type": "mcq",
+      "stem": "고유벡터 중심성 $A\\mathbf{x}=\\lambda\\mathbf{x}$ 가 표현하는 직관은?",
+      "choices": [
+        "연결이 많은 노드가 중요하다",
+        "**중요한 노드와 연결된 노드가 중요하다**는 순환적 정의",
+        "중심에 있는 노드가 중요하다",
+        "차수가 낮은 노드가 중요하다"
+      ],
+      "answer": [1],
+      "explanation": "순환적 정의가 고유값 방정식으로 정확히 표현된다. 페론-프로베니우스 정리가 연결 그래프에서 $\\lambda_{\\max}$ 의 고유벡터가 유일하고 모두 양수임을 보장한다. PageRank 는 이것의 방향 그래프·감쇠 버전이다.",
+      "difficulty": 3,
+      "lessonId": "gt-spectral",
+      "tags": ["중심성"]
+    }
+  ]
+}

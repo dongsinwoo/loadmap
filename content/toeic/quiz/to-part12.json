@@ -1,0 +1,331 @@
+{
+  "chapterId": "to-part12",
+  "items": [
+    {
+      "id": "to-p12-q01",
+      "type": "mcq",
+      "stem": "Part 2 에서 'When does the training session begin?' 이라는 질문에 대해 **확실히 오답**인 응답은?",
+      "choices": [
+        "At nine in the morning.",
+        "Yes, it does.",
+        "I'll check the schedule.",
+        "It was postponed."
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "**의문사 의문문에 Yes/No 응답은 무조건 오답**이다. 이 규칙 하나로 선택지가 즉시 소거된다. 참고로 ③은 '모른다'는 간접 응답, ④는 '연기됐다'는 정보 제공으로 둘 다 정답이 될 수 있다.",
+      "difficulty": 1,
+      "lessonId": "to-part12",
+      "tags": [
+        "Part2"
+      ]
+    },
+    {
+      "id": "to-p12-q02",
+      "type": "mcq",
+      "stem": "'Would you mind closing the window?' 에 대해 **승낙**을 뜻하는 응답은?",
+      "choices": [
+        "Yes, I would.",
+        "No, not at all.",
+        "Yes, please.",
+        "I don't mind you."
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "**mind = 꺼리다**이므로 '꺼리십니까?'에 'No(안 꺼립니다)'가 승낙이다. 한국어 감각과 반대라 자주 틀린다. 'Not at all', 'Of course not', 'Go ahead' 가 모두 승낙 표현이다.",
+      "difficulty": 3,
+      "lessonId": "to-part12",
+      "tags": [
+        "Part2",
+        "제안요청"
+      ]
+    },
+    {
+      "id": "to-p12-q03",
+      "type": "mcq",
+      "stem": "사물만 찍힌 사진(사람 없음)에서 정답이 될 가능성이 **낮은** 표현은?",
+      "choices": [
+        "Some chairs have been arranged in a row.",
+        "The documents are being reviewed.",
+        "Merchandise is displayed on shelves.",
+        "A vehicle is parked near the building."
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "**`is being p.p.`(~되고 있는 중)는 사람이 실제로 그 동작을 하고 있어야** 정답이다. 사람이 없는 사진에서는 오답이다. 반면 `have been p.p.`(~되어 있는 상태)는 사물 사진에 적합하다.",
+      "difficulty": 3,
+      "lessonId": "to-part12",
+      "tags": [
+        "Part1"
+      ]
+    },
+    {
+      "id": "to-p12-q04",
+      "type": "mcq",
+      "stem": "'Would you like coffee or tea?' 라는 선택 의문문에 대해 오답인 응답은?",
+      "choices": [
+        "Either is fine.",
+        "Yes, I would.",
+        "Tea, please.",
+        "Neither, thanks."
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "**선택 의문문(A or B)에 Yes/No 응답은 오답**이다. 둘 중 하나를 고르거나, 'Either is fine'(아무거나) / 'Neither'(둘 다 아니오)로 답한다. 후자 두 표현이 정답으로 자주 나온다.",
+      "difficulty": 2,
+      "lessonId": "to-part12",
+      "tags": [
+        "Part2",
+        "선택의문문"
+      ]
+    },
+    {
+      "id": "to-p12-q05",
+      "type": "multi",
+      "stem": "Part 2 에서 **정답 가능성이 높은 간접 응답**을 모두 고르시오.",
+      "choices": [
+        "I'm not sure — let me check.",
+        "Why don't you ask the manager?",
+        "Didn't you get the email?",
+        "The report report is ready."
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "**'모른다'는 취지의 응답과 되묻는 응답이 정답인 경우가 많다.** ④처럼 질문의 단어를 그대로 반복하는 응답은 대부분 함정이다. 간접 응답 대비는 800점 이상의 관건이다.",
+      "difficulty": 3,
+      "lessonId": "to-part12",
+      "tags": [
+        "Part2",
+        "간접응답"
+      ]
+    },
+    {
+      "id": "to-p12-q06",
+      "type": "mcq",
+      "stem": "Part 2 에서 첫 단어(의문사)를 놓쳤을 때 가장 합리적인 대응은?",
+      "choices": [
+        "질문을 다시 떠올리려 애쓴다",
+        "Yes/No 로 시작하는 선택지를 제외하고 남은 것에서 고른 뒤 즉시 다음 문제로 넘어간다",
+        "빈칸으로 두고 넘어간다",
+        "다음 문제를 듣지 않고 고민한다"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "의문사 의문문일 확률이 높으므로 Yes/No 응답을 배제하면 확률이 올라간다. **고민하다 다음 문제를 놓치는 것이 최악**이며, 감점이 없으므로 빈칸도 안 된다.",
+      "difficulty": 2,
+      "lessonId": "to-part12",
+      "tags": [
+        "Part2",
+        "전략"
+      ]
+    },
+    {
+      "id": "to-p2x-01",
+      "type": "mcq",
+      "stem": "Q: When is the quarterly report due? 에 대한 응답으로 가장 알맞은 것은?",
+      "choices": [
+        "Yes, it's ready.",
+        "By the end of this week.",
+        "In the conference room.",
+        "The finance team wrote it."
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "When 은 시점을 묻는다. 의문사 의문문에 Yes/No 응답은 불가능하며, In the conference room 은 Where, The finance team 은 Who 에 대한 답이다.",
+      "difficulty": 1,
+      "lessonId": "to-part2-patterns",
+      "tags": [
+        "Part2"
+      ]
+    },
+    {
+      "id": "to-p2x-02",
+      "type": "mcq",
+      "stem": "Q: Who's handling the Vasquez account now? 의 정답으로 가장 자연스러운 것은?",
+      "choices": [
+        "Sometime next month.",
+        "Someone from the sales team.",
+        "Yes, I handled it.",
+        "On the second floor."
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Who 는 사람·부서를 묻는다. 'Someone from ~', 'I am.', 직책 응답이 전형적이다.",
+      "difficulty": 2,
+      "lessonId": "to-part2-patterns",
+      "tags": [
+        "Part2"
+      ]
+    },
+    {
+      "id": "to-p2x-03",
+      "type": "mcq",
+      "stem": "Q: Would you mind reviewing this contract? 에 대한 수락 응답은?",
+      "choices": [
+        "Yes, I would mind.",
+        "Not at all.",
+        "No, thanks.",
+        "It's mine."
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Would you mind ~? 는 '꺼리십니까?'이므로 'Not at all.'(전혀요)이 수락이다. 매 회차 나오는 함정이다.",
+      "difficulty": 3,
+      "lessonId": "to-part2-patterns",
+      "tags": [
+        "Part2"
+      ]
+    },
+    {
+      "id": "to-p2x-04",
+      "type": "mcq",
+      "stem": "Q: Should we meet on Monday or Tuesday? 에 대한 응답으로 불가능한 것은?",
+      "choices": [
+        "Tuesday works better for me.",
+        "Either day is fine.",
+        "Yes, we should.",
+        "Let me check my calendar."
+      ],
+      "answer": [
+        2
+      ],
+      "explanation": "선택 의문문(A or B)에는 Yes/No 로 답할 수 없다. 둘 중 하나, 둘 다 좋음, 혹은 확인해 보겠다는 응답이 정답 후보다.",
+      "difficulty": 2,
+      "lessonId": "to-part2-patterns",
+      "tags": [
+        "Part2"
+      ]
+    },
+    {
+      "id": "to-p2x-05",
+      "type": "mcq",
+      "stem": "Q: The printer on the third floor isn't working. (평서문) 에 대한 응답으로 가장 알맞은 것은?",
+      "choices": [
+        "Yes, it is.",
+        "Did you report it to maintenance?",
+        "On the third floor.",
+        "I printed it yesterday."
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "평서문 유형은 되묻는 질문이 정답인 경우가 많다. 'On the third floor' 와 'printed' 는 단어 반복·연상 함정이다.",
+      "difficulty": 3,
+      "lessonId": "to-part2-patterns",
+      "tags": [
+        "Part2"
+      ]
+    },
+    {
+      "id": "to-p2x-06",
+      "type": "mcq",
+      "stem": "Part 2 에서 질문에 나온 단어가 그대로 반복되는 선지에 대한 설명으로 옳은 것은?",
+      "choices": [
+        "대부분 정답이다",
+        "대부분 오답이므로 주의해야 한다",
+        "항상 정답이다",
+        "의문사와 무관하다"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "단어 반복은 유사 발음·연상 어휘와 함께 3대 오답 함정이다. 정답은 보통 다른 표현으로 바뀐다.",
+      "difficulty": 2,
+      "lessonId": "to-part2-patterns",
+      "tags": [
+        "오답패턴"
+      ]
+    },
+    {
+      "id": "to-p2x-07",
+      "type": "mcq",
+      "stem": "다음 중 어떤 질문에도 정답이 될 가능성이 높은 응답 계열은?",
+      "choices": [
+        "Yes, of course.",
+        "I'm not sure — let me check.",
+        "It's over there.",
+        "At three o'clock."
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "'모르겠다·확인해 보겠다·아직 정해지지 않았다' 계열은 정답률이 매우 높다. 선지에 있으면 일단 남겨 둔다.",
+      "difficulty": 2,
+      "lessonId": "to-part2-patterns",
+      "tags": [
+        "Part2"
+      ]
+    },
+    {
+      "id": "to-p2x-08",
+      "type": "mcq",
+      "stem": "Part 1 사진 묘사에서 사람이 없는 사진에 대한 정답 문장으로 알맞은 형태는?",
+      "choices": [
+        "He is repairing a machine.",
+        "Some chairs have been arranged around a table.",
+        "They are boarding a bus.",
+        "She is holding a document."
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "사람이 없으면 사물 주어의 수동태·현재완료 수동(have been p.p.)이 정답이 된다. 사람 동작 묘사는 즉시 소거한다.",
+      "difficulty": 2,
+      "lessonId": "to-part12",
+      "tags": [
+        "Part1"
+      ]
+    },
+    {
+      "id": "to-p2x-09",
+      "type": "mcq",
+      "stem": "Part 1 에서 'is being displayed' 와 같은 현재진행 수동태가 정답이 되는 조건은?",
+      "choices": [
+        "사물만 있는 사진",
+        "사람이 그 동작을 실제로 수행 중인 사진",
+        "야외 사진",
+        "흑백 사진"
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "is being p.p. 는 누군가가 지금 그 동작을 하고 있어야 참이다. 물건만 놓여 있는 사진에서는 오답이다.",
+      "difficulty": 4,
+      "lessonId": "to-part12",
+      "tags": [
+        "Part1"
+      ]
+    },
+    {
+      "id": "to-p2x-10",
+      "type": "mcq",
+      "stem": "Q: Why was the shipment delayed? 의 정답으로 가장 알맞은 것은?",
+      "choices": [
+        "To the warehouse.",
+        "Because of a customs inspection.",
+        "Yes, it was.",
+        "Last Thursday."
+      ],
+      "answer": [
+        1
+      ],
+      "explanation": "Why 는 이유를 묻는다. Because ~, To 부정사, Due to ~ 가 전형적 응답이다.",
+      "difficulty": 1,
+      "lessonId": "to-part2-patterns",
+      "tags": [
+        "Part2"
+      ]
+    }
+  ]
+}

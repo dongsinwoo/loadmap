@@ -1,0 +1,133 @@
+{
+  "chapterId": "rl-control",
+  "items": [
+    {
+      "id": "rl-c-q01",
+      "type": "mcq",
+      "stem": "SARSA 와 Q-러닝의 갱신식에서 유일한 차이는?",
+      "choices": [
+        "학습률의 유무",
+        "타깃의 다음 행동 항이 실제 선택한 $Q(S',A')$ 인지, 최댓값 $\\max_a Q(S',a)$ 인지",
+        "할인율의 유무",
+        "보상 항의 부호"
+      ],
+      "answer": [1],
+      "explanation": "이 한 항 차이가 on-policy 와 off-policy 를 가른다. Q-러닝은 행동정책과 무관하게 최적 정책의 가치를 학습하므로 과거 데이터 재사용(리플레이 버퍼)이 가능해진다.",
+      "difficulty": 2,
+      "lessonId": "rl-sarsa-q",
+      "tags": ["SARSA", "Q러닝"]
+    },
+    {
+      "id": "rl-c-q02",
+      "type": "mcq",
+      "stem": "절벽 걷기(Cliff Walking) 문제에서 $\\epsilon$-탐욕으로 행동할 때 SARSA 의 실제 온라인 성능이 Q-러닝보다 좋은 이유는?",
+      "choices": [
+        "SARSA 의 수렴이 더 빠르기 때문",
+        "SARSA 는 타깃에 실제 탐험 행동을 반영하므로 '가끔 무작위로 절벽에 떨어지는' 위험을 가치에 포함해 안전한 경로를 학습하기 때문",
+        "Q-러닝이 최적 정책을 찾지 못하기 때문",
+        "SARSA 가 더 큰 할인율을 쓰기 때문"
+      ],
+      "answer": [1],
+      "explanation": "Q-러닝은 절벽 옆 최단 경로라는 진짜 최적 정책을 학습하지만, 실제 행동은 $\\epsilon$-탐욕이라 자주 추락한다. $\\epsilon\\to0$ 이면 둘은 같아진다. 실패 비용이 큰 실제 로봇에서 중요한 구분이다.",
+      "difficulty": 3,
+      "lessonId": "rl-sarsa-q",
+      "tags": ["온폴리시"]
+    },
+    {
+      "id": "rl-c-q03",
+      "type": "mcq",
+      "stem": "Expected SARSA 가 일반 SARSA 보다 안정적인 이유와, Q-러닝과의 관계는?",
+      "choices": [
+        "학습률을 자동 조절하며, Q-러닝과 무관하다",
+        "$A'$ 를 샘플링하지 않고 정책에 대한 기댓값을 취해 그 분산을 제거하며, 정책을 탐욕적으로 두면 Q-러닝이 정확히 특수 케이스가 된다",
+        "부트스트랩을 하지 않으며, Q-러닝의 근사다",
+        "off-policy 이며, SARSA 의 근사다"
+      ],
+      "answer": [1],
+      "explanation": "$\\sum_a\\pi(a|S')Q(S',a)$ 에서 $\\pi$ 가 탐욕이면 $\\max_a Q(S',a)$ 가 된다. SARSA·Q-러닝·Expected SARSA 가 하나의 틀로 통합되는 지점이다.",
+      "difficulty": 4,
+      "lessonId": "rl-sarsa-q",
+      "tags": ["ExpectedSARSA"]
+    },
+    {
+      "id": "rl-c-q04",
+      "type": "mcq",
+      "stem": "Q-러닝의 최대화 편향(maximization bias)이 발생하는 원리는?",
+      "choices": [
+        "학습률이 너무 커서",
+        "추정치에 잡음이 있을 때 $\\mathbb{E}[\\max_a\\hat Q]\\ge\\max_a\\mathbb{E}[\\hat Q]$ 이므로, 우연히 과대추정된 행동이 선택되어 그 값이 타깃으로 전파되기 때문",
+        "할인율이 1 에 가까워서",
+        "탐험이 부족해서"
+      ],
+      "answer": [1],
+      "explanation": "옌센 부등식의 결과다. 모든 행동의 참 가치가 동일해도 $Q$ 추정치가 체계적으로 부풀어 오른다. 잡음이 클수록(초기 학습, 확률적 환경) 심해진다.",
+      "difficulty": 4,
+      "lessonId": "rl-sarsa-q",
+      "tags": ["최대화편향"]
+    },
+    {
+      "id": "rl-c-q05",
+      "type": "mcq",
+      "stem": "Double Q-러닝이 최대화 편향을 줄이는 핵심 메커니즘은?",
+      "choices": [
+        "두 추정치의 평균을 사용한다",
+        "한 추정치로 행동을 선택하고 다른 추정치로 그 행동의 가치를 평가해, 선택과 평가를 분리한다",
+        "$\\max$ 대신 평균을 사용한다",
+        "학습률을 절반으로 줄인다"
+      ],
+      "answer": [1],
+      "explanation": "$Q_1$ 이 우연히 과대추정한 행동을 골라도, 독립적으로 학습된 $Q_2$ 가 같은 잡음을 가질 이유가 없어 편향이 상쇄된다. 이 아이디어가 그대로 Double DQN 으로 이어진다.",
+      "difficulty": 3,
+      "lessonId": "rl-sarsa-q",
+      "tags": ["DoubleQ"]
+    },
+    {
+      "id": "rl-c-q06",
+      "type": "multi",
+      "stem": "표(tabular) Q-러닝이 $Q^*$ 로 수렴하기 위한 조건을 **모두** 고르시오.",
+      "choices": [
+        "모든 상태-행동 쌍을 무한히 자주 방문한다",
+        "학습률이 $\\sum\\alpha_t=\\infty,\\ \\sum\\alpha_t^2<\\infty$ 를 만족한다",
+        "유한 MDP 이고 표 형태로 표현된다",
+        "행동정책이 반드시 탐욕적이어야 한다"
+      ],
+      "answer": [0, 1, 2],
+      "explanation": "Q-러닝은 off-policy 라 행동정책이 무엇이든(충분히 탐험하기만 하면) 최적 가치로 수렴한다. 반면 on-policy 인 SARSA 는 추가로 GLIE 조건($\\epsilon\\to0$)이 필요하다.",
+      "difficulty": 3,
+      "lessonId": "rl-sarsa-q",
+      "tags": ["수렴"]
+    },
+    {
+      "id": "rl-c-q07",
+      "type": "mcq",
+      "stem": "Q-러닝이 리플레이 버퍼로 과거 경험을 재사용할 수 있는 근본적인 이유는?",
+      "choices": [
+        "가치함수가 선형이기 때문",
+        "off-policy 이므로 데이터를 생성한 행동정책이 현재 정책과 달라도 최적 가치를 학습할 수 있기 때문",
+        "보상이 항상 양수이기 때문",
+        "마르코프 성질 때문"
+      ],
+      "answer": [1],
+      "explanation": "on-policy 인 SARSA 는 타깃이 현재 정책이 선택한 행동에 의존하므로 오래된 데이터를 쓰면 잘못된 정책의 가치를 학습한다. 이 성질이 DQN 의 샘플 효율을 가능하게 했다.",
+      "difficulty": 3,
+      "lessonId": "rl-sarsa-q",
+      "tags": ["오프폴리시"]
+    },
+    {
+      "id": "rl-c-q08",
+      "type": "mcq",
+      "stem": "표 표현에서 증명된 Q-러닝의 수렴 보장이 심층 신경망 함수근사에도 그대로 적용되는가?",
+      "choices": [
+        "그렇다, 신경망은 보편근사기이므로",
+        "아니다 — 함수근사·부트스트랩·off-policy 가 결합되면(치명적 삼중주) 발산할 수 있고 어떤 수렴 보장도 없다",
+        "그렇다, 학습률만 충분히 작으면",
+        "아니다, 다만 선형 함수근사에서는 항상 보장된다"
+      ],
+      "answer": [1],
+      "explanation": "표 표현의 보장은 각 상태-행동이 독립적으로 갱신된다는 전제에 기댄다. 함수근사에서는 한 갱신이 다른 상태의 값을 흔들어 자기강화 발산이 가능하며, 선형 근사에서도 off-policy 면 발산 예제가 존재한다(베어드의 반례).",
+      "difficulty": 4,
+      "lessonId": "rl-sarsa-q",
+      "tags": ["함수근사"]
+    }
+  ]
+}

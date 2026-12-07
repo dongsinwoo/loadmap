@@ -1,0 +1,119 @@
+{
+  "chapterId": "pt-training",
+  "items": [
+    {
+      "id": "pt-tr-q01",
+      "type": "order",
+      "stem": "학습 루프 한 스텝의 올바른 실행 순서로 배열하세요.",
+      "choices": [
+        "optimizer.zero_grad()",
+        "pred = model(xb)",
+        "loss = criterion(pred, yb)",
+        "loss.backward()",
+        "optimizer.step()"
+      ],
+      "answer": [0, 1, 2, 3, 4],
+      "explanation": "**zero_grad → forward → loss → backward → step**. `zero_grad()` 는 `backward()` 앞이면 어디든 되지만 관례상 맨 앞에 둔다. `backward()` 뒤에 두면 **계산한 기울기를 지우고 갱신**하게 되어 학습이 전혀 되지 않는다. `step()` 을 `backward()` 앞에 두면 기울기가 없어 아무 일도 일어나지 않는다.",
+      "difficulty": 1,
+      "lessonId": "pt-training-loop",
+      "tags": ["학습루프"]
+    },
+    {
+      "id": "pt-tr-q02",
+      "type": "mcq",
+      "stem": "다음 코드의 문제는?\n\n```python\nlogits = model(x)\nprobs = F.softmax(logits, dim=1)\nloss = nn.CrossEntropyLoss()(probs, y)\n```",
+      "choices": [
+        "차원이 맞지 않아 에러가 난다",
+        "CrossEntropyLoss 가 내부적으로 LogSoftmax 를 적용하므로 softmax 가 두 번 걸린다",
+        "y 를 one-hot 으로 바꿔야 한다",
+        "dim=0 이어야 한다"
+      ],
+      "answer": [1],
+      "explanation": "`CrossEntropyLoss` = `LogSoftmax` + `NLLLoss` 다. 밖에서 softmax 를 또 씌우면 분포가 뭉개져 **학습이 느려지거나 멈추는데 에러는 나지 않는다.** 원칙은 **\"모델은 로짓만 뱉고 활성함수는 손실 함수에 맡긴다\"** 이고, softmax 는 추론할 때만 붙인다.",
+      "difficulty": 2,
+      "lessonId": "pt-training-loop",
+      "tags": ["손실함수"]
+    },
+    {
+      "id": "pt-tr-q03",
+      "type": "mcq",
+      "stem": "이진 분류에서 `sigmoid + BCELoss` 대신 `BCEWithLogitsLoss` 를 쓰라고 하는 이유는?",
+      "choices": [
+        "코드가 짧아져서",
+        "log-sum-exp 트릭으로 수치적으로 안정화되어 로짓이 클 때 nan 이 발생하지 않는다",
+        "속도가 두 배 빨라서",
+        "GPU 에서만 동작해서"
+      ],
+      "answer": [1],
+      "explanation": "`sigmoid` 출력이 0 또는 1에 극단적으로 가까워지면 `log(0)` 이 되어 `nan` 이 발생한다. `BCEWithLogitsLoss` 는 두 연산을 하나로 합치면서 **log-sum-exp 트릭으로 안정화**한다. 실무에서는 예외 없이 이쪽을 쓴다.",
+      "difficulty": 2,
+      "lessonId": "pt-training-loop",
+      "tags": ["손실함수", "수치안정성"]
+    },
+    {
+      "id": "pt-tr-q04",
+      "type": "mcq",
+      "stem": "정규화(weight decay)를 쓰려는데 `Adam(weight_decay=0.01)` 대신 `AdamW` 를 권하는 이유는?",
+      "choices": [
+        "AdamW 가 항상 더 빠르다",
+        "Adam 은 weight decay 를 기울기에 더해 적응적 스케일링에 함께 휩쓸리지만, AdamW 는 감쇠를 분리해 파라미터에 직접 적용한다",
+        "Adam 은 weight_decay 인자를 지원하지 않는다",
+        "AdamW 가 메모리를 덜 쓴다"
+      ],
+      "answer": [1],
+      "explanation": "Adam 은 기울기를 파라미터별로 적응적으로 스케일하는데, weight decay 를 기울기에 더하면 **그 스케일링에 함께 휩쓸려 의도한 정규화 강도가 나오지 않는다.** AdamW(decoupled weight decay)는 감쇠를 기울기와 분리한다. **정규화를 쓸 거면 AdamW** 가 기본 선택이다.",
+      "difficulty": 3,
+      "lessonId": "pt-training-loop",
+      "tags": ["옵티마이저"]
+    },
+    {
+      "id": "pt-tr-q05",
+      "type": "numeric",
+      "stem": "10개 클래스 분류 모델을 막 초기화하고 첫 배치의 손실(CrossEntropy)을 찍어 보았다. 모델이 정상이라면 이 값은 대략 얼마여야 하는가? 소수점 둘째 자리까지 입력하세요.",
+      "answer": { "value": 2.3, "tol": 0.05 },
+      "explanation": "초기 모델은 아무것도 모르므로 모든 클래스에 균등한 확률 $1/10$ 을 준다. 따라서 $-\\ln(1/10) = \\ln 10 \\approx 2.303$ 이다. **이 검산은 학습 시작 전 1초 만에 큰 버그를 잡아낸다** — 값이 0.5 나 8.0 이면 라벨 인코딩이나 출력 차원이 잘못됐다는 뜻이다.",
+      "difficulty": 2,
+      "lessonId": "pt-training-loop",
+      "tags": ["디버깅", "초기손실"],
+      "hint": "균등 확률 1/C 일 때의 교차엔트로피입니다."
+    },
+    {
+      "id": "pt-tr-q06",
+      "type": "cloze",
+      "stem": "검증 함수에서 손실 평균을 구하는 부분이다. 빈칸을 채우세요.\n\n```python\ntotal, n = 0.0, 0\nfor xb, yb in loader:\n    loss = criterion(model(xb), yb)\n    total += loss.(1)_____() * xb.size(0)   # 배치 크기로 가중\n    n += xb.size(0)\nreturn total / n\n```\n\n(1) 메서드명 (괄호 제외)",
+      "answer": ["item"],
+      "explanation": "**`.item()`** 으로 파이썬 float 을 꺼내지 않고 텐서째 누적하면 계산 그래프가 계속 쌓여 메모리가 샌다. 또한 **배치 크기로 가중**해야 하는 이유는 마지막 배치가 작을 수 있기 때문이다 — 단순 평균은 마지막 배치를 과대평가한다.",
+      "difficulty": 2,
+      "lessonId": "pt-training-loop",
+      "tags": ["검증"]
+    },
+    {
+      "id": "pt-tr-q07",
+      "type": "short",
+      "stem": "학습 손실이 전혀 줄지 않는다. 하이퍼파라미터를 만지기 전에 가장 먼저 해야 할 진단 테스트의 이름을 한국어로 쓰세요. (\"~개 샘플 ...\" 형태, 8과 '과적합'을 포함)",
+      "answer": [
+        "8개 샘플 과적합 테스트",
+        "8개 샘플 과적합",
+        "샘플 8개 과적합 테스트",
+        "8개 샘플 과적합 실험"
+      ],
+      "explanation": "샘플 8개만 뽑아 수백 스텝 반복 학습시켜 손실이 0 근처로 떨어지는지 본다. **안 떨어지면 하이퍼파라미터 문제가 아니라 모델·손실·데이터 파이프라인의 버그**다. 이 테스트를 통과하기 전에 학습률을 만지는 것은 시간 낭비다.",
+      "difficulty": 2,
+      "lessonId": "pt-training-loop",
+      "tags": ["디버깅"],
+      "hint": "아주 적은 데이터에 일부러 과적합시켜 봅니다."
+    },
+    {
+      "id": "pt-tr-q08",
+      "type": "code",
+      "lang": "python",
+      "stem": "### 학습 한 에폭 함수 작성\n\n한 에폭을 학습하고 **가중 평균 손실**을 반환하는 함수를 작성하시오.\n\n요구사항:\n- 모델을 학습 모드로 전환\n- 배치를 device 로 이동 (입력과 라벨 모두)\n- 다섯 줄 순서를 지킬 것\n- 기울기 클리핑(max_norm=1.0)을 `backward` 와 `step` 사이에 적용\n- 손실은 배치 크기로 가중해 누적하고, 마지막에 전체 샘플 수로 나눠 반환",
+      "starter": "import torch\n\ndef train_one_epoch(model, loader, criterion, optimizer, device):\n    # TODO\n    pass\n",
+      "model": "import torch\n\ndef train_one_epoch(model, loader, criterion, optimizer, device):\n    model.train()\n    total, n = 0.0, 0\n    for xb, yb in loader:\n        xb = xb.to(device, non_blocking=True)\n        yb = yb.to(device, non_blocking=True)\n\n        optimizer.zero_grad(set_to_none=True)\n        loss = criterion(model(xb), yb)\n        loss.backward()\n        torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=1.0)\n        optimizer.step()\n\n        total += loss.item() * xb.size(0)\n        n += xb.size(0)\n    return total / n\n",
+      "explanation": "체크 포인트 네 가지: ① **`model.train()`** — 검증 후 되돌리는 걸 잊는 실수가 잦다. ② **라벨도 device 로** 옮긴다. ③ 클리핑은 **기울기가 계산된 뒤(backward), 갱신 전(step)** 에 들어간다. ④ 손실은 `.item()` 으로 꺼내 **배치 크기로 가중**한다. `set_to_none=True` 는 최신 기본값으로 약간 더 빠르다.",
+      "difficulty": 3,
+      "lessonId": "pt-training-loop",
+      "tags": ["구현", "학습루프"]
+    }
+  ]
+}

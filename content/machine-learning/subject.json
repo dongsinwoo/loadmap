@@ -1,0 +1,17 @@
+{
+  "title": "머신러닝",
+  "tagline": "일반화란 무엇인가 — 모델·손실·검증을 한 틀로",
+  "about": "라이브러리 사용법이 아니라, 왜 그 손실함수인지·왜 과적합하는지·무엇을 검증해야 하는지를 다룬다.",
+  "chapters": [
+    { "id": "ml-intro", "title": "1. 학습 문제의 정식화", "desc": "지도/비지도, 손실, 위험최소화, 일반화" },
+    { "id": "ml-linear", "title": "2. 선형회귀", "desc": "최소제곱, 정규방정식, 릿지/라쏘, 편향-분산" },
+    { "id": "ml-classification", "title": "3. 분류", "desc": "로지스틱 회귀, 판별분석, 다중분류" },
+    { "id": "ml-eval", "title": "4. 모델 평가와 검증", "desc": "교차검증, ROC/PR, 데이터 누수, 지표 선택" },
+    { "id": "ml-svm-kernel", "title": "5. SVM과 커널", "desc": "마진 최대화, 쌍대문제, 커널 트릭" },
+    { "id": "ml-tree", "title": "6. 트리와 앙상블", "desc": "결정트리, 배깅, 랜덤포레스트, 부스팅" },
+    { "id": "ml-unsupervised", "title": "7. 비지도학습", "desc": "군집화, PCA, 매니폴드, 이상탐지" },
+    { "id": "ml-probabilistic", "title": "8. 확률적 모델", "desc": "나이브베이즈, GMM/EM, 베이지안 관점" },
+    { "id": "ml-feature", "title": "9. 특징공학과 파이프라인", "desc": "스케일링, 인코딩, 불균형 데이터 처리" },
+    { "id": "ml-practice", "title": "10. 실전 워크플로", "desc": "실험 관리, 하이퍼파라미터 탐색, 배포 고려사항" }
+  ]
+}

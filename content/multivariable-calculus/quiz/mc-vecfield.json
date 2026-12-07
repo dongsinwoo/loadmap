@@ -1,0 +1,91 @@
+{
+  "chapterId": "mc-vecfield",
+  "items": [
+    {
+      "id": "mc-vf-q01",
+      "type": "mcq",
+      "stem": "벡터 선적분 $\\int_C\\mathbf{F}\\cdot d\\mathbf{r}$ 와 스칼라 선적분 $\\int_C f\\,ds$ 의 차이로 옳은 것은?",
+      "choices": [
+        "둘 다 경로 방향에 무관하다",
+        "벡터 선적분은 방향을 뒤집으면 부호가 바뀌지만 스칼라 선적분은 그대로다",
+        "스칼라 선적분만 부호가 바뀐다",
+        "둘 다 방향을 뒤집으면 부호가 바뀐다"
+      ],
+      "answer": [1],
+      "explanation": "$ds=\\|\\mathbf{r}'\\|dt$ 는 항상 양수(길이)라 방향과 무관하지만, $d\\mathbf{r}=\\mathbf{r}'dt$ 는 방향 벡터라 뒤집으면 부호가 바뀐다.",
+      "difficulty": 2,
+      "lessonId": "mc-line-integral",
+      "tags": ["선적분"]
+    },
+    {
+      "id": "mc-vf-q02",
+      "type": "multi",
+      "stem": "$\\mathbf{F}$ 가 보존장일 때 **항상** 성립하는 것을 모두 고르시오.",
+      "choices": [
+        "$\\mathbf{F}=\\nabla f$ 인 퍼텐셜 $f$ 가 존재한다",
+        "선적분이 경로에 무관하다",
+        "닫힌 경로 적분이 0이다",
+        "$\\nabla\\cdot\\mathbf{F}=0$ 이다"
+      ],
+      "answer": [0, 1, 2],
+      "explanation": "앞의 셋은 서로 동치다. 발산이 0인 것과는 무관하다 — 예를 들어 $\\mathbf{F}=(x,y)=\\nabla(\\frac{x^2+y^2}{2})$ 는 보존장이지만 발산이 2다. 보존장과 관련된 것은 **회전**이 0이라는 조건이다.",
+      "difficulty": 3,
+      "lessonId": "mc-line-integral",
+      "tags": ["보존장"]
+    },
+    {
+      "id": "mc-vf-q03",
+      "type": "mcq",
+      "stem": "$P_y=Q_x$ 를 만족하는데도 보존장이 아닌 경우가 생기는 이유는?",
+      "choices": [
+        "계산 실수 때문",
+        "정의역이 단순연결(구멍 없음)이 아니면 충분조건이 되지 않기 때문",
+        "$P_y=Q_x$ 는 보존장과 무관하기 때문",
+        "3차원에서만 성립하기 때문"
+      ],
+      "answer": [1],
+      "explanation": "$\\mathbf{F}=\\left(\\frac{-y}{x^2+y^2},\\frac{x}{x^2+y^2}\\right)$ 는 $P_y=Q_x$ 이지만 원점을 감싸는 원에서 적분값이 $2\\pi\\ne0$ 이다. 원점이 정의역에서 빠져 구멍이 생겼기 때문이며, 이 예가 복소해석의 유수정리로 이어진다.",
+      "difficulty": 3,
+      "lessonId": "mc-line-integral",
+      "tags": ["보존장", "단순연결"]
+    },
+    {
+      "id": "mc-vf-q04",
+      "type": "mcq",
+      "stem": "$\\nabla\\times(\\nabla f)=\\mathbf{0}$ 과 $\\nabla\\cdot(\\nabla\\times\\mathbf{F})=0$ 이 성립하는 근본 이유는?",
+      "choices": [
+        "벡터의 외적 성질 때문",
+        "편미분의 순서를 바꿀 수 있기 때문 (클레로 정리)",
+        "발산과 회전이 서로 역연산이기 때문",
+        "$f$ 가 상수이기 때문"
+      ],
+      "answer": [1],
+      "explanation": "전개하면 $f_{xy}-f_{yx}$ 형태의 항들이 나오는데 클레로 정리로 모두 0이 된다. 두 항등식은 각각 '보존장은 비회전'과 '자기 단극자 없음($\\nabla\\cdot\\mathbf{B}=0$)'의 수학적 근거다.",
+      "difficulty": 3,
+      "lessonId": "mc-line-integral",
+      "tags": ["벡터항등식"]
+    },
+    {
+      "id": "mc-vf-q05",
+      "type": "mcq",
+      "stem": "$\\nabla\\cdot\\mathbf{F}<0$ 인 점의 물리적 의미는?",
+      "choices": ["샘(source)", "싱크(sink) — 빨려 들어감", "소용돌이", "평형"],
+      "answer": [1],
+      "explanation": "발산이 양수면 샘, 음수면 싱크, 0이면 비압축성(유입=유출)이다. 소용돌이는 회전(curl)이 담당한다.",
+      "difficulty": 1,
+      "lessonId": "mc-line-integral",
+      "tags": ["발산"]
+    },
+    {
+      "id": "mc-vf-q06",
+      "type": "short",
+      "stem": "$\\mathbf{F}=(2xy+3,\\ x^2-2y)$ 의 퍼텐셜 함수 $f$ 를 구하시오. (상수 생략, 예: x^2y+3x-y^2)",
+      "answer": ["x^2y+3x-y^2", "x^2*y+3x-y^2", "x^2y + 3x - y^2", "x²y+3x-y²"],
+      "explanation": "$f_x=2xy+3$ 을 $x$ 로 적분하면 $f=x^2y+3x+g(y)$. 이를 $y$ 로 미분하면 $x^2+g'(y)=x^2-2y$ 이므로 $g(y)=-y^2$. 따라서 $f=x^2y+3x-y^2+C$.",
+      "difficulty": 3,
+      "lessonId": "mc-line-integral",
+      "tags": ["퍼텐셜"],
+      "hint": "한 변수로 적분한 뒤 나머지 변수로 미분해 맞춥니다."
+    }
+  ]
+}

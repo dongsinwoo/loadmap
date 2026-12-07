@@ -1,0 +1,86 @@
+{
+  "chapterId": "op-classes",
+  "items": [
+    {
+      "id": "op-cl-q01",
+      "type": "mcq",
+      "stem": "선형계획(LP)의 최적해에 대해 항상 참인 것은?",
+      "choices": [
+        "실행가능 영역의 내부에 있다",
+        "실행가능 영역이 비어 있지 않고 유계이면 최적해가 **꼭짓점**에 존재한다",
+        "항상 유일하다",
+        "항상 정수다"
+      ],
+      "answer": [1],
+      "explanation": "목적함수가 선형이므로 최적값은 경계, 그중 꼭짓점에서 달성된다. 이것이 심플렉스법(꼭짓점 순회)의 근거다. 최적해가 여러 개면 모서리나 면 전체가 최적일 수 있다.",
+      "difficulty": 2,
+      "lessonId": "op-problem-classes",
+      "tags": ["LP"]
+    },
+    {
+      "id": "op-cl-q02",
+      "type": "mcq",
+      "stem": "$\\min\\|A\\mathbf{x}-\\mathbf{b}\\|_\\infty$ 를 표준형으로 바꾸면 어떤 문제가 되는가?",
+      "choices": ["SDP", "보조변수 $t$ 를 도입한 LP", "비볼록 문제", "정수계획"],
+      "answer": [1],
+      "explanation": "$\\min t$ s.t. $-t\\le(A\\mathbf{x}-\\mathbf{b})_i\\le t$ 로 쓰면 LP 다. **'최댓값 최소화'는 보조변수로 선형화**하는 것이 최적화 모델링의 기본 기술이며, $L_1$ 노름도 같은 방식으로 LP 화된다.",
+      "difficulty": 3,
+      "lessonId": "op-problem-classes",
+      "tags": ["LP", "정식화"]
+    },
+    {
+      "id": "op-cl-q03",
+      "type": "mcq",
+      "stem": "QP $\\min\\frac12\\mathbf{x}^TP\\mathbf{x}+\\mathbf{q}^T\\mathbf{x}$ 가 볼록이려면?",
+      "choices": ["$P$ 가 대칭이면 충분", "$P\\succeq0$ (양반정치)", "$P$ 가 가역", "$\\mathbf{q}=\\mathbf{0}$"],
+      "answer": [1],
+      "explanation": "$P$ 가 부정부호면 비볼록이고 일반적으로 NP-난해다. 볼록 QP 와 비볼록 QP 의 난이도 차이가 극적이므로, 모델링 시 $P\\succeq0$ 인지 반드시 확인해야 한다.",
+      "difficulty": 2,
+      "lessonId": "op-problem-classes",
+      "tags": ["QP"]
+    },
+    {
+      "id": "op-cl-q04",
+      "type": "mcq",
+      "stem": "강건 최적화에서 불확실성 집합이 타원체일 때 문제는 어떤 표준형이 되는가?",
+      "choices": ["LP", "SOCP", "SDP", "정수계획"],
+      "answer": [1],
+      "explanation": "$\\mathbf{a}^T\\mathbf{x}\\le b\\ \\forall\\mathbf{a}\\in\\mathcal{E}$ 가 $\\bar{\\mathbf{a}}^T\\mathbf{x}+\\|P\\mathbf{x}\\|_2\\le b$ 로 바뀐다. **불확실성이 노름 항으로 흡수**되어 SOCP 가 되며, 이것이 SOCP 가 실무에서 중요한 대표적 이유다.",
+      "difficulty": 3,
+      "lessonId": "op-problem-classes",
+      "tags": ["SOCP", "강건최적화"]
+    },
+    {
+      "id": "op-cl-q05",
+      "type": "mcq",
+      "stem": "행렬 완성(Netflix 문제)에서 rank 최소화 대신 핵노름(특이값의 합)을 쓰는 이유는?",
+      "choices": [
+        "핵노름이 계산하기 쉬워서",
+        "핵노름이 rank 의 볼록 완화이며 SDP 로 풀 수 있기 때문",
+        "rank 가 정의되지 않아서",
+        "핵노름이 rank 와 같아서"
+      ],
+      "answer": [1],
+      "explanation": "rank 최소화는 조합적 문제다. 핵노름은 그 볼록 포락으로, $L_1$ 이 $L_0$ 의 완화인 것과 정확히 같은 구조다. 일정 조건 하에서 두 해가 일치함이 증명되어 있다.",
+      "difficulty": 3,
+      "lessonId": "op-problem-classes",
+      "tags": ["SDP", "핵노름"]
+    },
+    {
+      "id": "op-cl-q06",
+      "type": "mcq",
+      "stem": "변수에 정수 제약이 붙으면 목적함수가 볼록이어도 어려워지는 이유는?",
+      "choices": [
+        "미분이 불가능해서",
+        "실행가능 집합이 이산이라 볼록성이 깨지고 미분 기반 방법을 쓸 수 없기 때문",
+        "제약이 많아져서",
+        "변수가 많아져서"
+      ],
+      "answer": [1],
+      "explanation": "$x\\in\\{0,1\\}$ 는 'OR' 형태 조건이라 볼록집합이 아니다. 실무에서는 LP 완화로 하한을 얻고 분기한정법으로 탐색하며, 상용 MILP 솔버는 변수 수십만 개까지 실용적으로 처리한다.",
+      "difficulty": 2,
+      "lessonId": "op-problem-classes",
+      "tags": ["정수계획"]
+    }
+  ]
+}

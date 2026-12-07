@@ -1,0 +1,17 @@
+{
+  "title": "자연어처리",
+  "tagline": "기호에서 분포로, 분포에서 행동으로",
+  "about": "이산 기호열인 언어를 연속 표현으로 옮기는 과정과 그 대가를 추적한다. n-그램에서 트랜스포머·사전학습·정렬·검색증강까지, 각 단계가 어떤 문제를 풀려고 도입되었고 어떤 새로운 실패모드를 남겼는지를 중심으로 다룬다.",
+  "chapters": [
+    { "id": "nlp-foundation", "title": "1. 언어 데이터의 기초", "desc": "토크나이제이션, BPE, 언어의 통계, n-그램과 퍼플렉서티" },
+    { "id": "nlp-embedding", "title": "2. 분산 표현", "desc": "분포 가설, word2vec/GloVe, 문맥 임베딩, 문장 표현" },
+    { "id": "nlp-sequence", "title": "3. 시퀀스 모델링과 구조 예측", "desc": "RNN·seq2seq, 어텐션의 등장, HMM/CRF, 태깅과 파싱" },
+    { "id": "nlp-transformer", "title": "4. 트랜스포머 심층", "desc": "위치 인코딩과 RoPE, 정규화 배치, 효율적 어텐션, 긴 문맥" },
+    { "id": "nlp-pretrain", "title": "5. 사전학습 패러다임", "desc": "MLM 인코더, 자기회귀 디코더, 스케일링 법칙과 데이터" },
+    { "id": "nlp-generation", "title": "6. 생성과 디코딩", "desc": "빔서치·샘플링·제약 디코딩, 생성 평가, 환각" },
+    { "id": "nlp-align", "title": "7. 정렬과 지시 학습", "desc": "SFT, RLHF, DPO, 프롬프팅과 인컨텍스트 학습, 추론 사슬" },
+    { "id": "nlp-retrieval", "title": "8. 검색과 지식", "desc": "BM25, 밀집 검색, ANN 색인, RAG 설계와 실패모드" },
+    { "id": "nlp-application", "title": "9. 응용과 다국어", "desc": "정보추출, 구조화 출력, 다국어·한국어 처리의 특수성" },
+    { "id": "nlp-practice", "title": "10. 실무 파인튜닝과 서빙", "desc": "PEFT, KV 캐시, 양자화, 배칭, 평가와 오류 분석" }
+  ]
+}
